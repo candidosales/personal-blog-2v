@@ -118,13 +118,13 @@
   .bar-wrap {
     position: fixed;
     inset-inline: 0;
-    inset-block-end: max(1rem, env(safe-area-inset-bottom));
+    inset-block-end: max(1.3125rem, env(safe-area-inset-bottom));
     z-index: 40;
     display: flex;
     justify-content: center;
     align-items: flex-end;
     gap: 0.5rem;
-    padding-inline: 0.75rem;
+    padding-inline: 1.3125rem;
     pointer-events: none;
   }
   .bar-wrap > * {
@@ -143,10 +143,12 @@
     justify-content: center;
     gap: 2px;
     /* Share the screen left after wrap padding, gap, Ask button and bar padding; cap at 68px. */
-    inline-size: min(4.25rem, (100vw - 1.5rem - 0.5rem - 3.875rem - 8px) / var(--n));
+    inline-size: min(4.25rem, (100vw - 2.625rem - 0.5rem - 3.875rem - 8px) / var(--n));
     block-size: 3.375rem;
     border-radius: 999px;
-    font-size: 11px;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.2;
     color: var(--color-slate-600);
     overflow: hidden;
     transition:
@@ -154,6 +156,10 @@
       opacity 0.25s,
       background-color 0.2s,
       scale 0.15s;
+  }
+  .tabs :global(svg) {
+    inline-size: 1.625rem;
+    block-size: 1.625rem;
   }
   .tabs [aria-current='page'],
   .tabs .current {
