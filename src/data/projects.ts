@@ -1,12 +1,12 @@
-export const volunteerData = (t: any) => {
+export const projectsData = (t: any) => {
   return [
     {
       image: {
-        url: "/volunteer/megui.webp",
-        alt: t("volunteer.6.title"),
+        url: "/projects/megui.webp",
+        alt: t("projects.6.title"),
       },
-      title: t("volunteer.6.title"),
-      description: t("volunteer.6.description"),
+      title: t("projects.6.title"),
+      description: t("projects.6.description"),
       url: "https://www.megui.app/",
       background: "bg-amber-100",
       techs: [
@@ -38,11 +38,11 @@ export const volunteerData = (t: any) => {
     },
     {
       image: {
-        url: "/volunteer/turismo-piaui.webp",
-        alt: t("volunteer.1.title"),
+        url: "/projects/turismo-piaui.webp",
+        alt: t("projects.1.title"),
       },
-      title: t("volunteer.1.title"),
-      description: t("volunteer.1.description"),
+      title: t("projects.1.title"),
+      description: t("projects.1.description"),
       url: "https://www.turismopiaui.com/",
       background: "bg-amber-100",
       techs: [
@@ -82,11 +82,11 @@ export const volunteerData = (t: any) => {
     },
     {
       image: {
-        url: "/volunteer/geleia-total.webp",
-        alt: t("volunteer.2.title"),
+        url: "/projects/geleia-total.webp",
+        alt: t("projects.2.title"),
       },
-      title: t("volunteer.2.title"),
-      description: t("volunteer.2.description"),
+      title: t("projects.2.title"),
+      description: t("projects.2.description"),
       url: "https://www.geleiatotal.com.br/",
       background: "bg-slate-100",
       techs: [
@@ -110,11 +110,11 @@ export const volunteerData = (t: any) => {
     },
     {
       image: {
-        url: "/volunteer/mapa-aborto-legal.png",
-        alt: t("volunteer.3.title"),
+        url: "/projects/mapa-aborto-legal.png",
+        alt: t("projects.3.title"),
       },
-      title: t("volunteer.3.title"),
-      description: t("volunteer.3.description"),
+      title: t("projects.3.title"),
+      description: t("projects.3.description"),
       url: "https://mapaabortolegal.org/",
       background: "bg-violet-100",
       techs: [
@@ -130,11 +130,11 @@ export const volunteerData = (t: any) => {
     },
     {
       image: {
-        url: "/volunteer/celpip-countdown.png",
-        alt: t("volunteer.4.title"),
+        url: "/projects/celpip-countdown.png",
+        alt: t("projects.4.title"),
       },
-      title: t("volunteer.4.title"),
-      description: t("volunteer.4.description"),
+      title: t("projects.4.title"),
+      description: t("projects.4.description"),
       url: "https://celpip-speaking-timer.vercel.app/",
       background: "bg-slate-100",
       techs: [
@@ -153,6 +153,42 @@ export const volunteerData = (t: any) => {
         {
           icon: "vercel",
           name: "Vercel",
+        },
+      ],
+    },
+    {
+      image: {
+        url: "/projects/receituario-medico-2.webp",
+        alt: t("projects.7.title"),
+      },
+      title: t("projects.7.title"),
+      description: t("projects.7.description"),
+      url: "https://receituariomedico.app/",
+      background: "bg-teal-100",
+      techs: [
+        {
+          icon: "tanstack",
+          name: "TanStack",
+        },
+        {
+          icon: "vite-8",
+          name: "Vite 8",
+        },
+        {
+          icon: "chakra-ui-3",
+          name: "Chakra UI",
+        },
+        {
+          icon: "meilisearch",
+          name: "Meilisearch",
+        },
+        {
+          icon: "vercel",
+          name: "Vercel",
+        },
+        {
+          icon: "pwa",
+          name: "PWA",
         },
       ],
     },

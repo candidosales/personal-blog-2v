@@ -1,8 +1,8 @@
 // One knowledge source for the chat (/api/chat) and the MCP server (/mcp). English only.
 import llms from "../../public/llms.txt?raw";
 import { featuredData } from "@data/featured";
-import { portfolioData } from "@data/portfolio";
-import { volunteerData } from "@data/volunteer";
+import { openSourceData } from "@data/openSource";
+import { projectsData } from "@data/projects";
 import { extrasData } from "@data/extras";
 import { posts as externalPosts } from "@data/posts";
 import { presentations } from "@data/presentations";
@@ -34,8 +34,8 @@ type Source = Omit<Project, "slug" | "techs"> & { slug?: string; techs: { name: 
 
 const PROJECTS: Project[] = [
   ...featuredData(t).map((p) => ({ ...p, group: "featured" })),
-  ...portfolioData(t).map((p) => ({ ...p, group: "open source" })),
-  ...volunteerData(t).map((p) => ({ ...p, group: "volunteer" })),
+  ...openSourceData(t).map((p) => ({ ...p, group: "open source" })),
+  ...projectsData(t).map((p) => ({ ...p, group: "projects" })),
   ...extrasData(t).map((p) => ({ ...p, group: "extras" })),
 ]
   .filter((p, i, all) => all.findIndex((x) => x.url === p.url) === i)

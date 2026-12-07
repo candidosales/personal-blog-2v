@@ -3,9 +3,9 @@ import Layout from '@layouts/Layout.astro';
 import Hero from '@components/Hero.astro';
 import Card from '@components/Card.astro';
 
-import { portfolioData } from '@data/portfolio';
+import { openSourceData } from '@data/openSource';
 import { extrasData } from '@data/extras';
-import { volunteerData } from '@data/volunteer';
+import { projectsData } from '@data/projects';
 
 import TitleSection from '@components/TitleSection.astro';
 import Quotes from '@components/Quotes.astro';
@@ -16,8 +16,8 @@ import Header from './Header.svelte';
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-const portfolio = portfolioData(t);
-const volunteer = volunteerData(t);
+const openSource = openSourceData(t);
+const projects = projectsData(t);
 const extras = extrasData(t);
 ---
 
@@ -26,23 +26,23 @@ const extras = extrasData(t);
 	<main class='relative pbe-36 mx-auto max-w-6xl'>
 		<Hero />
 
-		<div class='my-16 px-4 portfolio animate-fade-in-portfolio'>
+		<div class='my-16 px-4 animate-fade-in-projects'>
 			<TitleSection
-				title={t('portfolio')}
-				subtitle={t('portfolio.subtitle')}
+				title={t('projects')}
+				subtitle={t('projects.subtitle')}
 			/>
 			<div
 				class='space-y-12 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-8 sm:space-y-0 lg:grid-cols-3 lg:gap-x-8 mbe-16'
 			>
 				{
-					portfolio.map((p, index) => (
+					projects.map((p) => (
 						<Card
 							title={p.title}
 							description={p.description}
 							href={p.url}
 							image={p.image}
 							techs={p.techs}
-							loadingImage={'eager'}
+							loadingImage='eager'
 							background={p.background}
 							linkLabel={t('checkItOut')}
 						/>
@@ -50,14 +50,14 @@ const extras = extrasData(t);
 				}
 			</div>
 			<TitleSection
-				title={t('volunteer')}
-				subtitle={t('volunteer.subtitle')}
+				title={t('openSource')}
+				subtitle={t('openSource.subtitle')}
 			/>
 			<div
 				class='space-y-12 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-8 sm:space-y-0 lg:grid-cols-3 lg:gap-x-8 mbe-16'
 			>
 				{
-					volunteer.map((p) => (
+					openSource.map((p, index) => (
 						<Card
 							title={p.title}
 							description={p.description}
