@@ -36,63 +36,62 @@ export const ui = {
     "hero.title1": "A multidisciplinary engineer focusing on",
     "hero.title2": "digital experiences",
     "hero.title2.alt": "agent interfaces",
-    portfolio: "Portfolio",
-    "portfolio.subtitle":
-      "Here are a few open source projects that I have created and continue to manage",
-    "portifolio.1.title": "Cisco ChatGPT Security Advisories",
-    "portifolio.1.description":
+    openSource: "Open Source",
+    "openSource.subtitle": "Libraries, plugins, and templates I built and share for free on GitHub",
+    "openSource.1.title": "Cisco ChatGPT Security Advisories",
+    "openSource.1.description":
       "This is an AI chatbot that uses Security Advisories data to interact with the natural language",
-    "portifolio.2.title": "Svelte Shopify Polaris Icons",
-    "portifolio.2.description": "A set of Shopify Polaris Icons to use in your Svelte project",
-    "portifolio.3.title": "Material Time Picker",
-    "portifolio.3.description": "A simple time picker component using Angular Material",
-    "portifolio.4.title": "Svelte Google Translate",
-    "portifolio.4.description": "Google Translate component for Svelte",
-    "portifolio.5.title": "Format Code",
-    "portifolio.5.description":
+    "openSource.2.title": "Svelte Shopify Polaris Icons",
+    "openSource.2.description": "A set of Shopify Polaris Icons to use in your Svelte project",
+    "openSource.3.title": "Material Time Picker",
+    "openSource.3.description": "A simple time picker component using Angular Material",
+    "openSource.4.title": "Svelte Google Translate",
+    "openSource.4.description": "Google Translate component for Svelte",
+    "openSource.5.title": "Format Code",
+    "openSource.5.description":
       "A Figma plugin designed to allow you to format and syntax highlight code",
-    "portifolio.6.title": "Landing Page Book 2v",
-    "portifolio.6.description":
+    "openSource.6.title": "Landing Page Book 2v",
+    "openSource.6.description":
       "Landing page for advertising and sales of books to independent authors",
-    "portifolio.7.title": "API in GO to create Cloud Function",
-    "portifolio.7.description": "🐹 An API for deploying Google Cloud Functions in Go",
-    "portifolio.8.title": "Figma plugin boilerplate",
-    "portifolio.8.description":
+    "openSource.7.title": "API in GO to create Cloud Function",
+    "openSource.7.description": "🐹 An API for deploying Google Cloud Functions in Go",
+    "openSource.8.title": "Figma plugin boilerplate",
+    "openSource.8.description":
       "A boilerplate for creating Figma plugins with Svelte, Tailwind, Vite and Typescript",
-    "portifolio.9.title": "Dependencies report",
-    "portifolio.9.description": `Analyze the consistency of the dependencies in your company's frontend projects`,
-    "portifolio.10.title": "Personal Portfolio 2v",
-    "portifolio.10.description": "Landing page for your personal portfolio",
-    "portifolio.11.title": "Personal Portfolio 1v",
-    "portifolio.11.description": "Landing page for your personal portfolio",
-    "portifolio.12.title": "WP Agent Tool",
-    "portifolio.12.description":
+    "openSource.9.title": "Dependencies report",
+    "openSource.9.description": `Analyze the consistency of the dependencies in your company's frontend projects`,
+    "openSource.10.title": "Personal Portfolio 2v",
+    "openSource.10.description": "Landing page for your personal portfolio",
+    "openSource.11.title": "Personal Portfolio 1v",
+    "openSource.11.description": "Landing page for your personal portfolio",
+    "openSource.12.title": "WP Agent Tool",
+    "openSource.12.description":
       "A Rust-based CLI tool for comprehensive WordPress diagnostics and maintenance.",
-    volunteer: "Volunteer",
-    "volunteer.subtitle":
-      "I voluntarily develop and maintain projects that align with my beliefs in education, culture, art, public health, and sustainability",
-    "volunteer.1.title": "Tourism Piauí",
-    "volunteer.1.description":
+    projects: "Projects",
+    "projects.subtitle":
+      "Products I build and run for causes I believe in: education, culture, art, public health, and sustainability",
+    "projects.1.title": "Tourism Piauí",
+    "projects.1.description":
       "Preserve and discover our Cuisine, History, Ecotourism in Piauí - 🇧🇷",
-    "volunteer.2.title": "Geleia Total",
-    "volunteer.2.description": "Promote the culture and art of the state of Piauí - 🇧🇷",
-    "volunteer.3.title": "Legal Abortion Map",
-    "volunteer.3.description":
+    "projects.2.title": "Geleia Total",
+    "projects.2.description": "Promote the culture and art of the state of Piauí - 🇧🇷",
+    "projects.3.title": "Legal Abortion Map",
+    "projects.3.description":
       "All about legal abortion in 🇧🇷 - What situations are allowed, what is needed",
-    "volunteer.4.title": "CELPIP Speaking Countdown",
-    "volunteer.4.description": "Tool to help training for the CELPIP speaking test",
-    "volunteer.5.title": "Companies using Angular in Brazil",
-    "volunteer.5.description": "Repository of companies in 🇧🇷 that use Angular in their projects",
-    "volunteer.6.title": "Megui",
-    "volunteer.6.description": "The mental health guide for you and your family",
+    "projects.4.title": "CELPIP Speaking Countdown",
+    "projects.4.description": "Tool to help training for the CELPIP speaking test",
+    "projects.5.title": "Companies using Angular in Brazil",
+    "projects.5.description": "Repository of companies in 🇧🇷 that use Angular in their projects",
+    "projects.6.title": "Megui",
+    "projects.6.description": "The mental health guide for you and your family",
     extras: "Extras",
     "extras.subtitle":
       "In my free time, I work on various projects to explore new resources and technologies",
     "extras.0.title": "Do you know yourself",
     "extras.0.description":
       "A new way to explore self-knowledge through interactive questionnaires.",
-    "extras.1.title": "SUS Medical Prescription",
-    "extras.1.description":
+    "projects.7.title": "SUS Medical Prescription",
+    "projects.7.description":
       "It helps doctors from the Brazilian public health system make medical prescriptions",
     "extras.2.title": "Social template",
     "extras.2.description":
@@ -218,66 +217,65 @@ export const ui = {
     "hero.title1": "Engenheiro multidisciplinar focado em",
     "hero.title2": "experiências digitais",
     "hero.title2.alt": "interfaces de agentes",
-    portfolio: "Portfólio",
-    "portfolio.subtitle":
-      "Aqui estão alguns projetos de código aberto que criei e continuo a manter",
-    "portifolio.1.title": "Cisco ChatGPT Avisos de segurança",
-    "portifolio.1.description":
+    openSource: "Open Source",
+    "openSource.subtitle":
+      "Bibliotecas, plugins e templates que criei e compartilho de graça no GitHub",
+    "openSource.1.title": "Cisco ChatGPT Avisos de segurança",
+    "openSource.1.description":
       "Chatbot IA que utiliza os dados dos avisos de segurança para interagir com a linguagem natural",
-    "portifolio.2.title": "Ícones Polaris Svelte Shopify",
-    "portifolio.2.description":
+    "openSource.2.title": "Ícones Polaris Svelte Shopify",
+    "openSource.2.description":
       "Um conjunto de ícones Polaris do Shopify para utilizar no seu projeto Svelte",
-    "portifolio.3.title": "Material Time Picker",
-    "portifolio.3.description": "Um componente simples de seleção de tempo usando Angular Material",
-    "portifolio.4.title": "Svelte Google Translate",
-    "portifolio.4.description": "Componente do Google Translate para o Svelte",
-    "portifolio.5.title": "Format Code",
-    "portifolio.5.description":
+    "openSource.3.title": "Material Time Picker",
+    "openSource.3.description": "Um componente simples de seleção de tempo usando Angular Material",
+    "openSource.4.title": "Svelte Google Translate",
+    "openSource.4.description": "Componente do Google Translate para o Svelte",
+    "openSource.5.title": "Format Code",
+    "openSource.5.description":
       "Um plugin Figma concebido para lhe permitir formatar e realçar a sintaxe do código",
-    "portifolio.6.title": "Landing Page Book 2v",
-    "portifolio.6.description":
+    "openSource.6.title": "Landing Page Book 2v",
+    "openSource.6.description":
       "Landing page para publicidade e venda de livros a autores independentes",
-    "portifolio.7.title": "API em GO para criar Cloud Function",
-    "portifolio.7.description": "🐹 Uma API para implantar o Google Cloud Functions em Go",
-    "portifolio.8.title": "Figma plugin boilerplate",
-    "portifolio.8.description":
+    "openSource.7.title": "API em GO para criar Cloud Function",
+    "openSource.7.description": "🐹 Uma API para implantar o Google Cloud Functions em Go",
+    "openSource.8.title": "Figma plugin boilerplate",
+    "openSource.8.description":
       "Um boilerplate para criar plugins Figma com Svelte, Tailwind, Vite e Typescript",
-    "portifolio.9.title": "Relatório de dependências",
-    "portifolio.9.description": `Analise a consistência das dependências nos projetos front-end da sua empresa`,
-    "portifolio.10.title": "Portfólio Pessoal 2v",
-    "portifolio.10.description": "Projeto open source para seu portfólio pessoal",
-    "portifolio.11.title": "Portfólio Pessoal 1v",
-    "portifolio.11.description": "Projeto open source para seu portfólio pessoal",
-    "portifolio.12.title": "WP Agent Tool",
-    "portifolio.12.description":
+    "openSource.9.title": "Relatório de dependências",
+    "openSource.9.description": `Analise a consistência das dependências nos projetos front-end da sua empresa`,
+    "openSource.10.title": "Portfólio Pessoal 2v",
+    "openSource.10.description": "Projeto open source para seu portfólio pessoal",
+    "openSource.11.title": "Portfólio Pessoal 1v",
+    "openSource.11.description": "Projeto open source para seu portfólio pessoal",
+    "openSource.12.title": "WP Agent Tool",
+    "openSource.12.description":
       "Uma ferramenta CLI em Rust para diagnósticos e manutenção abrangentes do WordPress.",
-    volunteer: "Voluntariado",
-    "volunteer.subtitle":
-      "Desenvolvo e mantenho voluntariamente projetos que se alinham com meus valores em educação, cultura, arte, saúde pública e sustentabilidade",
-    "volunteer.1.title": "Turismo Piauí",
-    "volunteer.1.description":
+    projects: "Projetos",
+    "projects.subtitle":
+      "Produtos que construo e mantenho por causas em que acredito: educação, cultura, arte, saúde pública e sustentabilidade",
+    "projects.1.title": "Turismo Piauí",
+    "projects.1.description":
       "Preserve e descubra nossa Gastronomia, História, Ecoturismo no Piauí - 🇧🇷",
-    "volunteer.2.title": "Geleia Total",
-    "volunteer.2.description": "Promover a cultura e a arte do estado do Piauí - 🇧🇷",
-    "volunteer.3.title": "Mapa do Aborto Legal",
-    "volunteer.3.description":
+    "projects.2.title": "Geleia Total",
+    "projects.2.description": "Promover a cultura e a arte do estado do Piauí - 🇧🇷",
+    "projects.3.title": "Mapa do Aborto Legal",
+    "projects.3.description":
       "Tudo sobre o aborto legal em 🇧🇷 - Quais situações são permitidas, o que é necessário",
-    "volunteer.4.title": "CELPIP Speaking Countdown",
-    "volunteer.4.description":
+    "projects.4.title": "CELPIP Speaking Countdown",
+    "projects.4.description":
       "Ferramenta para auxiliar no treinamento para o teste de conversação CELPIP",
-    "volunteer.5.title": "Empresas que usam Angular no Brasil",
-    "volunteer.5.description":
-      "Repositório de empresas em 🇧🇷 que utilizam Angular em seus projetos",
-    "volunteer.6.title": "Megui",
-    "volunteer.6.description": "O guia de saúde mental para você e sua família",
+    "projects.5.title": "Empresas que usam Angular no Brasil",
+    "projects.5.description": "Repositório de empresas em 🇧🇷 que utilizam Angular em seus projetos",
+    "projects.6.title": "Megui",
+    "projects.6.description": "O guia de saúde mental para você e sua família",
     extras: "Extra",
     "extras.subtitle":
       "No meu tempo livre, trabalho em vários projetos para explorar novos recursos e tecnologias",
     "extras.0.title": "Você se conhece?",
     "extras.0.description":
       "Uma nova forma de explorar o autoconhecimento por meio de questionários interativos.",
-    "extras.1.title": "Receituário Médico SUS",
-    "extras.1.description":
+    "projects.7.title": "Receituário Médico SUS",
+    "projects.7.description":
       "Ajuda os médicos do sistema público de saúde brasileiro a fazer prescrições médicas",
     "extras.2.title": "Social template",
     "extras.2.description":

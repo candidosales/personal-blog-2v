@@ -29,42 +29,6 @@ export const extrasData = (t: any) => {
     },
     {
       image: {
-        url: "/extras/receituario-medico-2.webp",
-        alt: t("extras.1.title"),
-      },
-      title: t("extras.1.title"),
-      description: t("extras.1.description"),
-      url: "https://receituariomedico.app/",
-      background: "bg-teal-100",
-      techs: [
-        {
-          icon: "tanstack",
-          name: "TanStack",
-        },
-        {
-          icon: "vite-8",
-          name: "Vite 8",
-        },
-        {
-          icon: "chakra-ui-3",
-          name: "Chakra UI",
-        },
-        {
-          icon: "meilisearch",
-          name: "Meilisearch",
-        },
-        {
-          icon: "vercel",
-          name: "Vercel",
-        },
-        {
-          icon: "pwa",
-          name: "PWA",
-        },
-      ],
-    },
-    {
-      image: {
         url: "/extras/template-social-generator.png",
         alt: t("extras.2.title"),
       },

@@ -21,8 +21,8 @@ export const featuredData = (t: any) => [
   },
   {
     slug: "turismo-piaui",
-    title: t("volunteer.1.title"),
-    description: t("volunteer.1.description"),
+    title: t("projects.1.title"),
+    description: t("projects.1.description"),
     url: "https://www.turismopiaui.com/",
     techs: [
       { icon: "svelte", name: "Svelte" },
@@ -32,7 +32,7 @@ export const featuredData = (t: any) => [
       { icon: "vercel", name: "Vercel" },
       { icon: "flyio", name: "Fly.io" },
     ],
-    story: `Turismo Piauí is a travel guide to Piauí, Brazil, Candido's home state: cities, attractions, food, history, ecotourism and an events calendar. Candido founded it and builds it as a volunteer.
+    story: `Turismo Piauí is a travel guide to Piauí, Brazil, Candido's home state: cities, attractions, food, history, ecotourism and an events calendar. Candido founded it and builds it.
 - Stack: SvelteKit, Vite, shadcn-svelte, Tailwind, Strapi CMS on Fly.io, Meilisearch, Vercel.
 - Every content page has a markdown version (.md) and the site publishes an llms.txt.
 - Agent-ready: a public MCP server at https://www.turismopiaui.com/mcp (Streamable HTTP, stateless, no auth). About 250 lines: an 18-line route and five tools: search (Meilisearch federated search across all indexes), get_city, get_place, list_events (205 events from a bundled calendar, accent-insensitive city match) and list_nearby (Meilisearch geo filter, nearest first).
@@ -41,8 +41,8 @@ export const featuredData = (t: any) => [
   },
   {
     slug: "megui",
-    title: t("volunteer.6.title"),
-    description: t("volunteer.6.description"),
+    title: t("projects.6.title"),
+    description: t("projects.6.description"),
     url: "https://www.megui.app/",
     techs: [
       { icon: "react", name: "React" },
@@ -52,7 +52,7 @@ export const featuredData = (t: any) => [
       { icon: "vercel", name: "Vercel" },
       { icon: "posthog", name: "PostHog" },
     ],
-    story: `Megui is a mental health guide for individuals and families, built as a mobile app. Candido builds it as a volunteer.
+    story: `Megui is a mental health guide for individuals and families, built as a mobile app.
 - Stack: React, Expo (iOS and Android), PayloadCMS on Fly.io, Vercel, PostHog.`,
   },
 ];

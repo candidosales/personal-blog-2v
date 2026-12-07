@@ -230,11 +230,11 @@ const currentPath = Astro.url.pathname;
     /* Hero entrance: each later block starts lower and blurrier, 60ms apart (ambrosino.io pattern). */
     .animate-fade-in-up:nth-child(2) { --i: 1; }
     .animate-fade-in-up:nth-child(3) { --i: 2; }
-    .animate-fade-in-portfolio { --i: 3; }
+    .animate-fade-in-projects { --i: 3; }
 
     @media (prefers-reduced-motion: no-preference) {
         .animate-fade-in-up,
-        .animate-fade-in-portfolio {
+        .animate-fade-in-projects {
             animation: fade-in-up 500ms var(--ease-out) both;
             animation-delay: calc(var(--i, 0) * 60ms);
         }
@@ -242,7 +242,7 @@ const currentPath = Astro.url.pathname;
 
     @media (prefers-reduced-motion: reduce) {
         .animate-fade-in-up,
-        .animate-fade-in-portfolio {
+        .animate-fade-in-projects {
             animation: fade-in 200ms ease both;
         }
     }

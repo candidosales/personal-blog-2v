@@ -1,12 +1,12 @@
-export const portfolioData = (t: any) => {
+export const openSourceData = (t: any) => {
   return [
     {
       image: {
-        url: "/portfolio/wp-agent-tool-1.webp",
-        alt: t("portifolio.12.title"),
+        url: "/open-source/wp-agent-tool-1.webp",
+        alt: t("openSource.12.title"),
       },
-      title: t("portifolio.12.title"),
-      description: t("portifolio.12.description"),
+      title: t("openSource.12.title"),
+      description: t("openSource.12.description"),
       url: "https://github.com/candidosales/wp-agent-tool",
       techs: [
         {
@@ -22,11 +22,11 @@ export const portfolioData = (t: any) => {
     },
     {
       image: {
-        url: "/portfolio/format-code-1.webp",
-        alt: t("portifolio.5.title"),
+        url: "/open-source/format-code-1.webp",
+        alt: t("openSource.5.title"),
       },
-      title: t("portifolio.5.title"),
-      description: t("portifolio.5.description"),
+      title: t("openSource.5.title"),
+      description: t("openSource.5.description"),
       url: "https://www.figma.com/community/plugin/891351519501239645/Format-Code",
       techs: [
         {
@@ -54,11 +54,11 @@ export const portfolioData = (t: any) => {
     },
     {
       image: {
-        url: "/portfolio/landing-page-book-2v-1.webp",
-        alt: t("portifolio.6.title"),
+        url: "/open-source/landing-page-book-2v-1.webp",
+        alt: t("openSource.6.title"),
       },
-      title: t("portifolio.6.title"),
-      description: t("portifolio.6.description"),
+      title: t("openSource.6.title"),
+      description: t("openSource.6.description"),
       url: "https://github.com/candidosales/landing-page-book-astro-tailwind",
       background: "bg-amber-100",
       techs: [
@@ -86,11 +86,11 @@ export const portfolioData = (t: any) => {
     },
     {
       image: {
-        url: "/portfolio/svelte-shopify-polaris-icons-1.webp",
-        alt: t("portifolio.2.title"),
+        url: "/open-source/svelte-shopify-polaris-icons-1.webp",
+        alt: t("openSource.2.title"),
       },
-      title: t("portifolio.2.title"),
-      description: t("portifolio.2.description"),
+      title: t("openSource.2.title"),
+      description: t("openSource.2.description"),
       url: "https://svelte-shopify-polaris-icons.vercel.app",
       techs: [
         {
@@ -110,11 +110,11 @@ export const portfolioData = (t: any) => {
     },
     {
       image: {
-        url: "/portfolio/figma-plugin-svelte-vite-1.webp",
-        alt: t("portifolio.8.title"),
+        url: "/open-source/figma-plugin-svelte-vite-1.webp",
+        alt: t("openSource.8.title"),
       },
-      title: t("portifolio.8.title"),
-      description: t("portifolio.8.description"),
+      title: t("openSource.8.title"),
+      description: t("openSource.8.description"),
       url: "https://github.com/candidosales/figma-plugin-svelte-vite",
       background: "bg-orange-100",
       techs: [
@@ -142,11 +142,11 @@ export const portfolioData = (t: any) => {
     },
     {
       image: {
-        url: "/portfolio/material-time-picker-1.webp",
-        alt: t("portifolio.3.title"),
+        url: "/open-source/material-time-picker-1.webp",
+        alt: t("openSource.3.title"),
       },
-      title: t("portifolio.3.title"),
-      description: t("portifolio.3.description"),
+      title: t("openSource.3.title"),
+      description: t("openSource.3.description"),
       url: "https://github.com/candidosales/material-time-picker",
       techs: [
         {
@@ -162,11 +162,11 @@ export const portfolioData = (t: any) => {
     },
     {
       image: {
-        url: "/portfolio/svelte-google-translate-1.webp",
-        alt: t("portifolio.4.title"),
+        url: "/open-source/svelte-google-translate-1.webp",
+        alt: t("openSource.4.title"),
       },
-      title: t("portifolio.4.title"),
-      description: t("portifolio.4.description"),
+      title: t("openSource.4.title"),
+      description: t("openSource.4.description"),
       url: "https://github.com/candidosales/svelte-google-translate",
       techs: [
         {
@@ -182,11 +182,11 @@ export const portfolioData = (t: any) => {
     },
     {
       image: {
-        url: "/portfolio/cloud-function-go-1.webp",
-        alt: t("portifolio.7.title"),
+        url: "/open-source/cloud-function-go-1.webp",
+        alt: t("openSource.7.title"),
       },
-      title: t("portifolio.7.title"),
-      description: t("portifolio.7.description"),
+      title: t("openSource.7.title"),
+      description: t("openSource.7.description"),
       url: "https://github.com/candidosales/cloud-function-go",
       background: "bg-sky-100",
       techs: [
@@ -202,11 +202,11 @@ export const portfolioData = (t: any) => {
     },
     {
       image: {
-        url: "/portfolio/dependency-report.webp",
-        alt: t("portifolio.9.title"),
+        url: "/open-source/dependency-report.webp",
+        alt: t("openSource.9.title"),
       },
-      title: t("portifolio.9.title"),
-      description: t("portifolio.9.description"),
+      title: t("openSource.9.title"),
+      description: t("openSource.9.description"),
       url: "https://github.com/candidosales/dependency-report",
       background: "bg-red-100",
       techs: [
@@ -230,11 +230,11 @@ export const portfolioData = (t: any) => {
     },
     {
       image: {
-        url: "/portfolio/personal-portfolio-2v-1.webp",
-        alt: t("portifolio.10.title"),
+        url: "/open-source/personal-portfolio-2v-1.webp",
+        alt: t("openSource.10.title"),
       },
-      title: t("portifolio.10.title"),
-      description: t("portifolio.10.description"),
+      title: t("openSource.10.title"),
+      description: t("openSource.10.description"),
       url: "https://github.com/candidosales/personal-blog-2v",
       background: "bg-slate-100",
       techs: [
@@ -266,11 +266,11 @@ export const portfolioData = (t: any) => {
     },
     {
       image: {
-        url: "/portfolio/personal-portfolio-1v.webp",
-        alt: t("portifolio.11.title"),
+        url: "/open-source/personal-portfolio-1v.webp",
+        alt: t("openSource.11.title"),
       },
-      title: t("portifolio.11.title"),
-      description: t("portifolio.11.description"),
+      title: t("openSource.11.title"),
+      description: t("openSource.11.description"),
       url: "https://github.com/candidosales/personal-blog",
       background: "bg-slate-100",
       techs: [
