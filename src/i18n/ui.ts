@@ -90,6 +90,8 @@ export const ui = {
     "extras.0.title": "Do you know yourself",
     "extras.0.description":
       "A new way to explore self-knowledge through interactive questionnaires.",
+    "projects.8.title": "Tatu",
+    "projects.8.description": "Deploy Docker Compose apps to your own server with a Git push.",
     "projects.7.title": "SUS Medical Prescription",
     "projects.7.description":
       "It helps doctors from the Brazilian public health system make medical prescriptions",
@@ -274,6 +276,8 @@ export const ui = {
     "extras.0.title": "Você se conhece?",
     "extras.0.description":
       "Uma nova forma de explorar o autoconhecimento por meio de questionários interativos.",
+    "projects.8.title": "Tatu",
+    "projects.8.description": "Publique apps Docker Compose no seu servidor com um git push.",
     "projects.7.title": "Receituário Médico SUS",
     "projects.7.description":
       "Ajuda os médicos do sistema público de saúde brasileiro a fazer prescrições médicas",
