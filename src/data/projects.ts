@@ -110,6 +110,23 @@ export const projectsData = (t: any) => {
     },
     {
       image: {
+        url: "/projects/tatu-docs.png",
+        alt: t("projects.8.title"),
+      },
+      title: t("projects.8.title"),
+      titleClass: "text-[#2b2620]",
+      description: t("projects.8.description"),
+      url: "https://candidosales.github.io/tatu/",
+      background: "bg-orange-50",
+      techs: [
+        { icon: "rust", name: "Rust" },
+        { icon: "tanstack", name: "TanStack" },
+        { icon: "tailwind", name: "Tailwind CSS" },
+        { icon: "docker", name: "Docker Compose" },
+      ],
+    },
+    {
+      image: {
         url: "/projects/mapa-aborto-legal.png",
         alt: t("projects.3.title"),
       },
