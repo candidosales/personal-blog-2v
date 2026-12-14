@@ -4,6 +4,7 @@ import ArrowRight from './icons/ArrowRight.svelte';
 
 export interface Props {
   title: string;
+  titleClass?: string;
   description: string;
   image: {
     url: string;
@@ -19,6 +20,7 @@ export interface Props {
 const {
   href,
   title,
+  titleClass = 'text-slate-800',
   description,
   image,
   techs,
@@ -109,7 +111,7 @@ const {
     <div
       class='text-lg leading-6 font-medium space-y-1 mbe-2 md:mbe-4 pe-6 md:pe-8'
     >
-      <h3 class='text-slate-800'>{title}</h3>
+      <h3 class={titleClass}>{title}</h3>
       <p class='text-slate-800/80 text-sm font-normal'>{description}</p>
     </div>
     <div class='relative h-6'>
