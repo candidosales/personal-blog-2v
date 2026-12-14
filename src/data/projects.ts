@@ -110,14 +110,13 @@ export const projectsData = (t: any) => {
     },
     {
       image: {
-        url: "/projects/tatu.png",
+        url: "/projects/tatu-docs.png",
         alt: t("projects.8.title"),
       },
       title: t("projects.8.title"),
       description: t("projects.8.description"),
       url: "https://candidosales.github.io/tatu/",
-      background:
-        "bg-orange-50 aspect-4/5 [&>img]:absolute [&>img]:bottom-0 [&>img]:h-3/5 [&>img]:object-contain",
+      background: "bg-orange-50",
       techs: [
         { icon: "rust", name: "Rust" },
         { icon: "react", name: "React" },
