@@ -1,0 +1,240 @@
+---
+layout: ../../layouts/MarkdownPostLayout.astro
+title: "I built my own artifacts system in two days"
+pubDate: 2026-12-17
+author: "Candido Gomes"
+description: "How a single Cloudflare Worker, a D1 database, an R2 bucket and one Claude Code skill turned agent output into shareable pages with comments, versions, private dashboards and a refresh button."
+image:
+  url: "/blog/my-own-artifacts-system/thumbnail.webp"
+  alt: "Architecture of a personal artifacts system on Cloudflare"
+tags: ["ai", "claude code", "skills", "cloudflare", "artifacts"]
+---
+
+On December 16, Anthropic published [How the Claude Code team uses artifacts](https://claude.com/resources/articles/how-the-claude-code-team-uses-artifacts). I read it with a strange feeling, because that same week I had built the same idea for myself: a place where everything my agent produces on my personal projects becomes a link I can open anywhere.
+
+This post covers why I built it, how it works, what broke along the way, and how you can build yours in an afternoon.
+
+## The problem
+
+I keep few personal projects: apps, WordPress sites, small services. Each one sits on a different stack, and new vulnerabilities in languages, libraries and frameworks show up every week. I wanted one global view of what is exposed across all of them.
+
+My agent can audit each project and collect that data. But the result ends up in a terminal or a Markdown file, and I wanted a page I can open on my phone and check again later.
+
+I didn't want to put that page on someone else's platform. A list of the vulnerable plugins on my servers is exactly the kind of data I want to control: where it is stored, who can open it, and when it gets deleted. So I decided to build my own artifacts system, on my own domain, with private pages behind my own login.
+
+## How it started
+
+Before the dashboard, I tested the idea on a smaller task. I was working on a mobile app. I asked the agent to research how popular apps collect in-app feedback by audio and text, and to bring redesign options. It came back with four options and a recommendation.
+
+Then I asked for an artifact in the cloud: one page with everything I needed to decide.
+
+It generated an HTML page with phone mockups, a comparison of the options, and a final section with checkboxes and a "Copy summary" button that copies my choices so I can paste them back to the agent. It deployed the page to Cloudflare and sent me the link.
+
+I liked it so much that in the same session I asked for three more things:
+
+1. Turn this into a skill, so any future "make an artifact" request publishes to Cloudflare.
+2. Let me select a passage of the page and comment on it, with a comment history.
+3. Keep versions, because the page changes as I decide.
+
+That became the `publicar-artefato` skill ("publish artifact" in Portuguese). Everything below grew out of real requests over the next two days.
+
+## Architecture
+
+The whole system is one Cloudflare [Worker](https://www.cloudflare.com/products/workers/), one [D1](https://www.cloudflare.com/products/d1/) database, one [R2](https://www.cloudflare.com/products/r2/) bucket and two shell scripts.
+
+<iframe src="/blog/my-own-artifacts-system/iso/publish.html" title="Animated diagram: the agent publishes a page, the Worker stores the version, I open it in the browser" loading="lazy" style="width:100%;aspect-ratio:540/330;border:0"></iframe>
+
+_The agent publishes, the Worker stores the version, I open the link and comment_
+
+Three ideas carry most of the weight.
+
+### 1. Each version is stored, not deployed
+
+Every publish writes the HTML to R2 as `<slug>/v<n>.html.gz` and inserts a row into a `versions` table: slug, version number, title, and a note about what changed. There is no build step and no deploy per page. Publishing takes about a second.
+
+```sql
+CREATE TABLE versions (
+  slug TEXT NOT NULL,
+  n INTEGER NOT NULL,
+  title TEXT NOT NULL,
+  note TEXT NOT NULL,
+  private INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL,
+  PRIMARY KEY (slug, n)
+);
+```
+
+`/<slug>` always serves the latest version, so the link I sent on Monday still works on Friday. `/<slug>/v/2` stays frozen forever. The version note becomes the changelog in the page's "Versions" tab, so I write it for the reader: "Option B now has a 30-day rule", not "fix css".
+
+### 2. The Worker injects the comments overlay
+
+The page the agent writes knows nothing about comments. When the Worker serves a version, it inserts an overlay right before `</body>`:
+
+```js
+const i = v.html.lastIndexOf("</body>");
+return new Response(v.html.slice(0, i) + overlay + v.html.slice(i), ...);
+```
+
+This keeps every artifact simple. The agent only has to write one self-contained HTML file, and every page gets the same comment and version UI for free.
+
+The overlay lets the reader select text and click "💬 Comment". The comment stores the selected quote plus 32 characters before and after it, the same idea as the W3C [TextQuoteSelector](https://www.w3.org/TR/annotation-model/). When a new version is published, the overlay searches for that quote in the new text. If it finds it, the comment stays attached and highlighted with the [CSS Custom Highlight API](https://developer.mozilla.org/en-US/docs/Web/API/CSS_Custom_Highlight_API). If the passage was rewritten, the comment shows a "passage changed" label.
+
+That rule had a consequence I didn't expect: the agent must keep unchanged passages word for word when it revises a page. If it rewrites a paragraph just to polish it, every comment on that paragraph becomes an orphan. That rule is now in the skill.
+
+<iframe src="/blog/my-own-artifacts-system/iso/versions.html" title="Animated diagram: versions stack up and a comment follows its quote until the passage changes" loading="lazy" style="width:100%;aspect-ratio:540/330;border:0"></iframe>
+
+_Each publish stacks a version. The comment stays on its quote until v3 rewrites the passage_
+
+### 3. One Worker, two hosts
+
+The first version only had public pages. Then I built the page that started all this: a dashboard of every WordPress site I maintain, with plugin versions, known vulnerabilities and inactive plugins. That data cannot be public.
+
+Instead of a second system, I added a second custom domain to the same Worker and put [Cloudflare Access](https://www.cloudflare.com/products/access/) in front of it, with a one-time code sent to my email. A page published with `PRIVADO=1` gets `private = 1` in the database. From then on, the public host answers 404 on every route for that slug, including old versions and the API. Once private, always private.
+
+Publishing still goes through the public host, because the bearer token authenticates it. Everything else about a private page only exists behind the login.
+
+## What grew from real use
+
+None of the features below were planned. Each one came from a request in the middle of other work.
+
+A UX questionnaire needed a printable version for in-person interviews. The first print left a huge blank space after question A12, so the agent opened the print preview in Chrome and fixed the page breaks.
+
+For a redesign of a tax reform website, I asked for three design proposals on one artifact. The first round looked heavy, and one line of feedback was enough to get version 2.
+
+The WordPress dashboard first only listed problems. I asked for each problem to link straight to the screen where it gets fixed, like `wp-admin/plugins.php?s=<plugin>`, instead of the site's home page.
+
+After updating plugins, I wanted the dashboard to check again without asking the agent, so it got a refresh button. The page posts to `/api/<slug>/refresh`. A `launchd` job on my Mac polls `/refresh/claim` every 30 seconds. When it finds a pending request, it SSHes into the servers, builds the new HTML and publishes the next version, and the page reloads when the version number goes up. The collector runs on my Mac because the SSH keys never leave it.
+
+After a few artifacts, I wanted one private page listing all of them, with search, a delete button and a live thumbnail of each page. The thumbnail is the real page in a scaled-down sandboxed iframe, loaded with `?preview` so the overlay doesn't show. Private thumbnails are blurred in case I share my screen. I asked for three designs for this index, picked one, and later removed the big-number stats because they didn't help me find anything.
+
+<iframe src="/blog/my-own-artifacts-system/iso/refresh.html" title="Animated diagram: the refresh button wakes the Mac collector, which checks the servers and publishes a new version" loading="lazy" style="width:100%;aspect-ratio:540/330;border:0"></iframe>
+
+_The Refresh button: the Mac claims the request, checks the servers and publishes the next version_
+
+## What broke along the way
+
+The first version kept the full HTML in D1, one row per version. That was simple: one query returned the page, and deleting an artifact cleared everything. Then a page with five embedded photos reached 1.47 MB per version. D1 rejects rows above 2 MB, so the next page with a few more images would fail to publish.
+
+Now the HTML goes to R2, gzipped. When a page is published, the Worker extracts base64 images of 2 KB or more, stores each one in R2 under its hash, and points the HTML to `/<slug>/img/<hash>.jpg`. Two versions of that page share the same five files, and each HTML file dropped to 13 KB. D1 keeps only the metadata and the comments.
+
+Cloudflare takes a moment after each change. Right after deploying the Worker or changing Access, some routes returned 404, or 200 without login, for 20 to 30 seconds. The skill now tells the agent to wait before checking.
+
+Creating the Access app needed a token Wrangler doesn't have. Its OAuth login has no Zero Trust scope, so I reconnected the Cloudflare MCP server with `teams.write`.
+
+macOS blocked the refresh job. `launchd` cannot read `~/Documents`, and the job failed with "Operation not permitted" until it ran from a copy in `~/.local/share`.
+
+Chrome refuses `file://` pages in browser automation, so the agent previews a page by serving it with `python3 -m http.server` on localhost.
+
+Anyone with a link can open a public page, so I kept search engines out. The Worker serves a `robots.txt` that blocks everything and sends `X-Robots-Tag: noindex` on every response. The `workers.dev` URL is off, so there is no unprotected copy of the private host.
+
+The WordPress dashboard is built from command output, and login protects the page but not a screenshot of it or the database. Every collected string goes through HTML escaping and a regex that replaces emails with `[e-mail]`. The skill forbids passwords and tokens even on private pages.
+
+## What the Anthropic article added
+
+The article splits artifacts into two kinds, and asks one question before building anything: "How long will this artifact remain relevant?"
+
+Ephemeral artifacts serve one moment: a meeting brief, a review brief, a mockup. Nobody opens them next week, and that is fine. Living artifacts serve ongoing work, like a project tracker or a dashboard. They need an owner and a routine that keeps them current, and they should show when the data was last refreshed.
+
+Looking at my own five artifacts, the split was already there. The feedback proposal, the questionnaire and the redesign options were ephemeral. The WordPress dashboard is living. But my skill never asked the question, so the dashboard didn't show its refresh time, and nothing told the agent to treat the two kinds differently.
+
+I made four changes to the skill.
+
+The agent now decides the lifetime before v1, because it changes what goes on the page. Living pages show "Updated at" at the top, written by the collector and not by the browser.
+
+The article also says: "Before you let an ephemeral artifact go, check whether the prompt or the layout are worth keeping." My skill was born that way, from one decision page I liked enough to reuse. Now the agent offers to save a format as a template when I like it.
+
+Decision pages now carry evidence. Each open decision gets context, a concrete example of each option, and the agent's recommendation with the evidence behind it. A recommendation is easier to argue with when its evidence is on the page.
+
+Before revising, the agent reads the comments from the API, or from D1 for private pages, applies what makes sense, and credits it in the version note.
+
+## Build your own
+
+You don't need my code. You need four pieces.
+
+The first is somewhere to store and serve HTML. Any edge function with object storage and a small database works: Cloudflare Workers with R2 and D1, Deno Deploy with KV, or a small VPS with SQLite and a folder. Store each publish under `(slug, version)`, and keep images out of the database rows.
+
+The second is a publish script your agent can call. Mine is 15 lines of bash that read the file, build the JSON and `curl` it with a bearer token. The token lives in `~/.config`, never in the skill.
+
+The third is a skill with the rules, and it matters most. Mine says to write one self-contained HTML file in my language, with no taglines. It reuses the slug for revisions and keeps unchanged text identical. It decides public or private, and ephemeral or living, before v1. It never includes secrets, and it links to the screen where each problem gets fixed.
+
+The fourth is injection instead of templates. Anything every page should have, like comments, a version banner or a feedback button, goes into the server response and not into the agent's HTML. The agent keeps writing simple pages, and one change to the Worker improves all of them.
+
+Then add features only when a real request asks for them. Private pages, the refresh button and the index each came from a moment where I needed them, and each took less than an hour because the base was small: about 210 lines for the Worker, 260 for the overlay, and three tables.
+
+## The prompt to build the same system
+
+If you want the whole thing in one go, paste this into Claude Code. Replace the two domains with your own. You need a Cloudflare account with your domain on it.
+
+```text
+Build me a personal artifacts system on Cloudflare, so that every HTML page my agent writes becomes a versioned link I can open on my phone and comment on.
+
+Architecture:
+- One Cloudflare Worker with one D1 database and one R2 bucket. No build step and no deploy per page.
+- R2 stores the HTML of each version gzipped at <slug>/v<n>.html.gz.
+- On publish, the Worker extracts base64 images of 2 KB or more into R2 at <slug>/img/<sha256>.<ext> and rewrites the HTML to point to /<slug>/img/<file>. Repeated images across versions are stored once.
+- D1 stores only metadata and comments, so no row gets near the 2 MB D1 row limit.
+- Two custom domains on the same Worker:
+  - artifact.example.com is public.
+  - artifact-private.example.com sits behind Cloudflare Access with a one-time code sent to my email.
+  - Turn off the workers.dev URL.
+- D1 tables:
+  - versions(slug, n, title, note, private, created_at), primary key (slug, n).
+  - comments(id, slug, version, parent_id, quote, prefix, suffix, body, author, created_at).
+  - refresh(slug, requested_at, claimed_at).
+
+Routes:
+- GET /<slug> serves the latest version. GET /<slug>/v/<n> serves a frozen version.
+- POST /api/<slug>/versions creates the next version. It needs a bearer token stored as a Worker secret.
+- GET /<slug>/img/<file> serves an extracted image.
+- GET and POST /api/<slug>/comments. GET /api/<slug>/versions.
+- A private page (private = 1) answers 404 on every public-host route, including old versions and the API. Once private, always private.
+- On the private host only:
+  - GET / is an index of all artifacts, with search, delete and a live thumbnail of each page. Delete removes the rows in D1 and the slug's objects in R2.
+  - The thumbnail is the page in a scaled-down sandboxed iframe loaded with ?preview. Blur the private ones.
+- Serve a robots.txt that blocks everything and send X-Robots-Tag: noindex on every response.
+
+Comments overlay:
+- The Worker injects the overlay right before </body> when it serves a page, and skips it when ?preview is present. The page the agent writes knows nothing about comments.
+- Selecting text shows a "Comment" button. Store the quote plus 32 characters before and after it, like the W3C TextQuoteSelector.
+- On a new version, search the new text for each quote:
+  - If found, highlight it with the CSS Custom Highlight API.
+  - If not, show the comment with a "passage changed" label.
+- Add a "Versions" tab that lists each version note as a changelog.
+
+Publishing:
+- A publish.sh script that reads an HTML file, builds the JSON (slug, title, note, private) and curls it with the token.
+- Keep the token in ~/.config, never in the repo or the skill.
+
+Skill:
+- Create a Claude Code skill called publish-artifact that tells the agent these rules:
+  - Write one self-contained HTML file, in my language, with no taglines.
+  - Reuse the slug for revisions and keep unchanged passages word for word, so comments stay attached.
+  - Before v1, decide public or private, and ephemeral or living. Living pages show "Updated at" at the top.
+  - Before revising, read the comments and credit them in the version note.
+  - Never include secrets, emails, IPs or client data.
+  - Decision pages show the evidence behind each option and the agent's recommendation.
+
+Optional refresh loop for living dashboards:
+- A Refresh button on the page posts to /api/<slug>/refresh (private host only).
+- A launchd job on my Mac polls POST /api/<slug>/refresh/claim every 30 seconds with the token, rebuilds the page locally and publishes the next version.
+- The page polls the versions API and reloads when the number goes up.
+- Run the job from ~/.local/share, because launchd cannot read ~/Documents.
+
+Steps: create the D1 database and schema and the R2 bucket, write and deploy the Worker, set up both domains and the Access app, write publish.sh, write the skill. Then publish a test page and open it on both hosts to prove it works.
+```
+
+## References
+
+- [How the Claude Code team uses artifacts — Anthropic](https://claude.com/resources/articles/how-the-claude-code-team-uses-artifacts)
+- [Claude Code skills](https://code.claude.com/docs/en/skills)
+- [Cloudflare Workers](https://www.cloudflare.com/products/workers/)
+- [Cloudflare D1](https://www.cloudflare.com/products/d1/) and its [limits](https://developers.cloudflare.com/d1/platform/limits/)
+- [Cloudflare R2](https://developers.cloudflare.com/r2/)
+- [Cloudflare Access policies](https://developers.cloudflare.com/cloudflare-one/policies/access/)
+- [W3C Web Annotation: Text Quote Selector](https://www.w3.org/TR/annotation-model/#text-quote-selector)
+- [CSS Custom Highlight API — MDN](https://developer.mozilla.org/en-US/docs/Web/API/CSS_Custom_Highlight_API)
+- [CompressionStream — MDN](https://developer.mozilla.org/en-US/docs/Web/API/CompressionStream)
+- [Go vs Rust — PlanetScale](https://planetscale.com/blog/go-vs-rust), the animated isometric diagrams that inspired the ones in this post
+- [Isometric diagrams thread — @smintfy](https://x.com/smintfy/status/2132859655898767645)
+- [Isometric diagrams — @anthonyshew](https://x.com/anthonyshew/status/2133647919295418614)
+- [isometric-mono kit — Meng To](https://github.com/MengTo/Skills) (MIT), the props in the diagrams
