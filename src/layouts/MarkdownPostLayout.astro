@@ -25,15 +25,14 @@ const lang = getLangFromUrl(Astro.url);
     <header class="mbe-8 prose prose-h1:font-medium prose-h1:mbe-2 max-w-none">
       <h1 class="text-balance mbe-0 text-blue-800">{frontmatter.title}</h1>
       <div class="text-base text-blue-800/80">
-        <time datetime={frontmatter.pubDate.toString()}
-          >{
-            new Date(frontmatter.pubDate).toLocaleDateString(lang, {
-              year: "numeric",
-              month: "short",
-              day: "numeric",
-            })
-          }</time
-        > by <span>{frontmatter.author}</span>
+        <time datetime={frontmatter.pubDate.toString()}>
+          {new Date(frontmatter.pubDate).toLocaleDateString(lang, {
+            year: "numeric",
+            month: "short",
+            day: "numeric",
+          })}
+        </time>{" "}
+        by <span>{frontmatter.author}</span>
       </div>
     </header>
     <img
@@ -44,31 +43,20 @@ const lang = getLangFromUrl(Astro.url);
     />
 
     <!-- Mobile TOC (shown only on small screens) -->
-    <nav
-      id="contents-mobile"
-      class="lg:hidden p-4 mbe-6 text-sm bg-white/40 rounded-lg"
-    >
+    <nav id="contents-mobile" class="lg:hidden p-4 mbe-6 text-sm bg-white/40 rounded-lg">
       <h3 class="mbe-2 mbs-0 text-base font-medium text-slate-600">Contents</h3>
       <ul class="list-none ps-0 space-y-1">
-        {
-          headings.map((heading) => (
-            <li
-              style={
-                heading.depth > 2
-                  ? `padding-left: ${(heading.depth - 2) * 12}px`
-                  : ""
-              }
+        {headings.map((heading) => (
+          <li style={heading.depth > 2 ? `padding-left: ${(heading.depth - 2) * 12}px` : ""}>
+            <a
+              href={`#${heading.slug}`}
+              class="toc-link-mobile block py-0.5 text-slate-500 hover:text-blue-600 no-underline transition-colors duration-200"
+              data-slug={heading.slug}
             >
-              <a
-                href={`#${heading.slug}`}
-                class="toc-link-mobile block py-0.5 text-slate-500 hover:text-blue-600 no-underline transition-colors duration-200"
-                data-slug={heading.slug}
-              >
-                {heading.text}
-              </a>
-            </li>
-          ))
-        }
+              {heading.text}
+            </a>
+          </li>
+        ))}
       </ul>
     </nav>
 
@@ -77,54 +65,34 @@ const lang = getLangFromUrl(Astro.url);
       <!-- Article content -->
       <article
         id="article-content"
-        class="prose prose-slate max-w-none
-              prose-h1:font-medium prose-h1:mbe-2
-              prose-a:text-blue-600
-              prose-img:rounded-xl
-              prose-code:text-sm
-              prose-pre:leading-6 prose-pre:mbs-0
-              prose-h2:text-blue-800
-              prose-h3:text-blue-800
-              flex-1 min-w-0
-              [word-break:break-word]"
+        class="prose prose-slate max-w-none prose-h1:font-medium prose-h1:mbe-2 prose-a:text-blue-600 prose-img:rounded-xl prose-code:text-sm prose-pre:leading-6 prose-pre:mbs-0 prose-h2:text-blue-800 prose-h3:text-blue-800 flex-1 min-w-0 [word-break:break-word]"
       >
         <slot />
       </article>
 
       <!-- Desktop TOC sidebar (hidden on mobile) -->
-      {
-        headings.length > 0 && (
-          <aside
-            id="toc-wrapper"
-            class="hidden lg:block w-56 shrink-0 self-start sticky inset-bs-24"
-          >
-            <nav class="text-sm">
-              <p class="mbe-3 mbs-0 text-xs font-semibold uppercase tracking-wider text-slate-400">
-                On this page
-              </p>
-              <ul class="list-none ps-0 space-y-1">
-                {headings.map((heading) => (
-                  <li
-                    style={
-                      heading.depth > 2
-                        ? `padding-left: ${(heading.depth - 2) * 12}px`
-                        : ""
-                    }
+      {headings.length > 0 && (
+        <aside id="toc-wrapper" class="hidden lg:block w-56 shrink-0 self-start sticky inset-bs-24">
+          <nav class="text-sm">
+            <p class="mbe-3 mbs-0 text-xs font-semibold uppercase tracking-wider text-slate-400">
+              On this page
+            </p>
+            <ul class="list-none ps-0 space-y-1">
+              {headings.map((heading) => (
+                <li style={heading.depth > 2 ? `padding-left: ${(heading.depth - 2) * 12}px` : ""}>
+                  <a
+                    href={`#${heading.slug}`}
+                    class="toc-link block py-1 text-slate-400 hover:text-blue-600 no-underline leading-snug transition-colors duration-200"
+                    data-slug={heading.slug}
                   >
-                    <a
-                      href={`#${heading.slug}`}
-                      class="toc-link block py-1 text-slate-400 hover:text-blue-600 no-underline leading-snug transition-colors duration-200"
-                      data-slug={heading.slug}
-                    >
-                      {heading.text}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </aside>
-        )
-      }
+                    {heading.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </aside>
+      )}
     </div>
     <ShareSection title={frontmatter.title} url={Astro.url.href} />
   </main>
@@ -168,22 +136,21 @@ const lang = getLangFromUrl(Astro.url);
     font-weight: 500;
   }
 
-  astro-embed-tweet, lite-youtube {
+  astro-embed-tweet,
+  lite-youtube {
     display: flex;
     justify-content: center;
     margin: auto;
   }
 
   #article-content a::after {
-    content: ' ↗';
+    content: " ↗";
   }
 </style>
 
 <script>
   function initTOC() {
-    const allTocLinks = document.querySelectorAll<HTMLAnchorElement>(
-      ".toc-link, .toc-link-mobile",
-    );
+    const allTocLinks = document.querySelectorAll<HTMLAnchorElement>(".toc-link, .toc-link-mobile");
     if (allTocLinks.length === 0) return;
 
     const headingElements = Array.from(
@@ -263,7 +230,10 @@ const lang = getLangFromUrl(Astro.url);
   }
 
   // Run on initial load and on Astro page transitions
-  document.addEventListener("astro:page-load", () => { initTOC(); initTweetEmbeds(); });
+  document.addEventListener("astro:page-load", () => {
+    initTOC();
+    initTweetEmbeds();
+  });
   initTOC();
   initTweetEmbeds();
 </script>

@@ -102,9 +102,7 @@ const t = useTranslations(lang);
     >
       <div class="flex items-center justify-center mbe-8">
         <div class="polaroid-stack relative w-full max-w-md h-96 sm:h-115">
-          <div
-            class="polaroid-slot pointer-events-none absolute inset-s-1/2 inset-bs-1/2 z-10 -translate-x-1/2 -translate-y-1/2"
-          >
+          <div class="polaroid-slot pointer-events-none absolute inset-s-1/2 inset-bs-1/2 z-10 -translate-x-1/2 -translate-y-1/2">
             <figure
               data-role="back"
               class="w-72 h-85 polaroid pointer-events-auto cursor-pointer bg-white p-3 pbe-2 rounded-md shadow-xl"
@@ -117,16 +115,12 @@ const t = useTranslations(lang);
                 src="/me-banff-500.webp"
                 loading={"eager"}
               />
-              <figcaption
-                class="polaroid-caption mbs-2 text-center text-slate-600"
-              >
+              <figcaption class="polaroid-caption mbs-2 text-center text-slate-600">
                 Banff National Park, Canada
               </figcaption>
             </figure>
           </div>
-          <div
-            class="polaroid-slot pointer-events-none absolute inset-s-1/2 inset-bs-1/2 z-20 -translate-x-1/2 -translate-y-1/2"
-          >
+          <div class="polaroid-slot pointer-events-none absolute inset-s-1/2 inset-bs-1/2 z-20 -translate-x-1/2 -translate-y-1/2">
             <figure
               data-role="front"
               class="w-72 h-85 polaroid pointer-events-auto cursor-pointer bg-white p-3 pbe-2 rounded-md shadow-2xl"
@@ -139,9 +133,7 @@ const t = useTranslations(lang);
                 src="/me-amazon-500.webp"
                 loading={"eager"}
               />
-              <figcaption
-                class="polaroid-caption mbs-2 text-center text-slate-600"
-              >
+              <figcaption class="polaroid-caption mbs-2 text-center text-slate-600">
                 Amazon rainforest, Brazil
               </figcaption>
             </figure>
@@ -150,8 +142,7 @@ const t = useTranslations(lang);
       </div>
       <div class="space-y-4 text-blue-800 text-lg">
         <p>
-          {t("about.piece1")}{" "}
-          {t("about.piece2")}
+          {t("about.piece1")} {t("about.piece2")}
         </p>
         <p>
           {t("about.piece6")}{" "}
@@ -159,9 +150,11 @@ const t = useTranslations(lang);
             class="underline underline-offset-4 after:content-['_↗']"
             href="https://www.smile.io/"
             title="Visit Smile.io"
-            target="_blank">Smile.io</a
+            target="_blank"
           >
-          {" "}{t("about.piece7")}{" "}
+            Smile.io
+          </a>{" "}
+          {t("about.piece7")}{" "}
         </p>
 
         <p>
@@ -170,22 +163,29 @@ const t = useTranslations(lang);
             class="underline underline-offset-4 after:content-['_↗']"
             href="https://geleiatotal.com.br/"
             title="Visit Geleia Total"
-            target="_blank">Geleia Total</a
+            target="_blank"
           >
-          {" "}{t("about.and")}{" "}
+            Geleia Total
+          </a>{" "}
+          {t("about.and")}{" "}
           <a
             class="underline underline-offset-4 after:content-['_↗']"
             href="https://www.turismopiaui.com/"
             title="Visit Turismo Piauí"
-            target="_blank">Turismo Piauí</a
+            target="_blank"
           >
-          {" "}{t("about.piece9")}{" "}
+            Turismo Piauí
+          </a>{" "}
+          {t("about.piece9")}{" "}
           <a
             class="underline underline-offset-4 after:content-['_↗']"
             href="https://adplist.org/mentors/candido-sales-gomes"
             title="Visit my ADPList profile"
-            target="_blank">ADPList</a
-          >.
+            target="_blank"
+          >
+            ADPList
+          </a>
+          .
         </p>
         <p>
           {t("about.piece10")}{" "}
@@ -193,16 +193,15 @@ const t = useTranslations(lang);
             class="underline underline-offset-4 after:content-['_↗']"
             href="https://github.com/candidosales"
             title="Visit my Github profile"
-            target="_blank">open-source</a
+            target="_blank"
           >
-          {" "}
+            open-source
+          </a>{" "}
           {t("about.piece11")}
         </p>
       </div>
     </div>
-    <h2
-      class="text-3xl leading-8 font-medium tracking-tight text-blue-800 sm:text-4xl mbs-20 slide-fade-in"
-    >
+    <h2 class="text-3xl leading-8 font-medium tracking-tight text-blue-800 sm:text-4xl mbs-20 slide-fade-in">
       {t("about.title2")}
     </h2>
     <div
@@ -210,14 +209,13 @@ const t = useTranslations(lang);
       data-globe
       data-places={JSON.stringify(places)}
     >
-    <div class="globe-stage relative hidden md:block aspect-square w-full md:order-last md:sticky md:inset-bs-24">
-      <canvas class="size-full cursor-grab active:cursor-grabbing touch-pan-y"></canvas>
-      <svg class="pointer-events-none absolute inset-0 size-full overflow-visible fill-none stroke-blue-600 [stroke-linecap:round]">
-        <path data-track stroke-width="1.5" stroke-dasharray="2 5" opacity=".4" />
-        <path data-fill stroke-width="2" />
-      </svg>
-      {
-        Object.entries(places).map(([id, p]) => (
+      <div class="globe-stage relative hidden md:block aspect-square w-full md:order-last md:sticky md:inset-bs-24">
+        <canvas class="size-full cursor-grab active:cursor-grabbing touch-pan-y"></canvas>
+        <svg class="pointer-events-none absolute inset-0 size-full overflow-visible fill-none stroke-blue-600 [stroke-linecap:round]">
+          <path data-track stroke-width="1.5" stroke-dasharray="2 5" opacity=".4" />
+          <path data-fill stroke-width="2" />
+        </svg>
+        {Object.entries(places).map(([id, p]) => (
           <span
             class="globe-pill"
             data-pin={id}
@@ -225,14 +223,10 @@ const t = useTranslations(lang);
           >
             {p.city}
           </span>
-        ))
-      }
-    </div>
-    <ol
-      class="timeline relative"
-    >
-      {
-        experience.map((e, i) => (
+        ))}
+      </div>
+      <ol class="timeline relative">
+        {experience.map((e, i) => (
           <li class="job relative z-1 flex gap-6 py-5 cursor-pointer" data-place={e.place}>
             <button
               type="button"
@@ -265,25 +259,26 @@ const t = useTranslations(lang);
               <p class="text-sm text-slate-500 tabular-nums">{e.period}</p>
             </div>
           </li>
-        ))
-      }
-      <li class="job relative z-1 py-5" data-place="the">
-        <a
-          href="https://www.linkedin.com/in/candidosales/"
-          target="_blank"
-          class="flex items-center gap-6 text-lg font-medium text-blue-700 hover:text-blue-900"
-        >
-          <span class="size-12 flex-none grid place-items-center rounded-full bg-blue-700 text-white"><Linkedin class="size-4" /></span>
-          <span class="underline underline-offset-4 after:content-['_↗']">{t("about.seeMoreLinkedin")}</span>
-        </a>
-      </li>
-    </ol>
+        ))}
+        <li class="job relative z-1 py-5" data-place="the">
+          <a
+            href="https://www.linkedin.com/in/candidosales/"
+            target="_blank"
+            class="flex items-center gap-6 text-lg font-medium text-blue-700 hover:text-blue-900"
+          >
+            <span class="size-12 flex-none grid place-items-center rounded-full bg-blue-700 text-white">
+              <Linkedin class="size-4" />
+            </span>
+            <span class="underline underline-offset-4 after:content-['_↗']">
+              {t("about.seeMoreLinkedin")}
+            </span>
+          </a>
+        </li>
+      </ol>
     </div>
     <div class="my-16 mx-auto max-w-6xl slide-fade-in">
       <div class="p-6">
-        <div
-          class="flex flex-col md:flex-row mx-auto justify-center items-center md:items-start"
-        >
+        <div class="flex flex-col md:flex-row mx-auto justify-center items-center md:items-start">
           <Image
             src="/quotes/anthony-bourdain.webp"
             width={56}
@@ -302,7 +297,17 @@ const t = useTranslations(lang);
         </div>
       </div>
       <div class="p-6 max-w-150 mx-auto">
-        <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/1pz0KD8By0ydKRDB3VFycG?utm_source=generator&si=28ceadfdec244b0b" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        <iframe
+          data-testid="embed-iframe"
+          style="border-radius: 12px"
+          src="https://open.spotify.com/embed/track/1pz0KD8By0ydKRDB3VFycG?utm_source=generator&si=28ceadfdec244b0b"
+          width="100%"
+          height="152"
+          frameBorder="0"
+          allowfullscreen=""
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"
+        ></iframe>
       </div>
     </div>
     <Contact />
@@ -357,7 +362,9 @@ const t = useTranslations(lang);
     inherits: true;
     initial-value: 1;
   }
-  .timeline li > button { position: relative; }
+  .timeline li > button {
+    position: relative;
+  }
   .timeline li > button::before {
     content: "";
     position: absolute;
@@ -369,9 +376,13 @@ const t = useTranslations(lang);
       var(--color-blue-100) 0 calc(360deg - var(--fill) * 180deg),
       var(--color-blue-500) 0
     );
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
   }
-  .timeline li > button[aria-pressed="true"] { box-shadow: 0 0 0 6px rgb(59 130 246 / .2); }
+  .timeline li > button[aria-pressed="true"] {
+    box-shadow: 0 0 0 6px rgb(59 130 246 / 0.2);
+  }
 
   /* Anchored to cobe's marker divs via CSS anchor positioning. */
   .globe-pill {
@@ -384,23 +395,36 @@ const t = useTranslations(lang);
     border-radius: 999px;
     background: var(--color-blue-700);
     color: white;
-    font-size: .875rem;
+    font-size: 0.875rem;
     font-weight: 500;
     white-space: nowrap;
-    box-shadow: 0 6px 20px rgb(29 78 216 / .3);
-    scale: .6;
-    transition: opacity .3s, scale .3s;
+    box-shadow: 0 6px 20px rgb(29 78 216 / 0.3);
+    scale: 0.6;
+    transition:
+      opacity 0.3s,
+      scale 0.3s;
   }
-  .globe-pill:not([data-on]) { visibility: hidden; }
-  .globe-pill[data-on] { scale: 1; }
+  .globe-pill:not([data-on]) {
+    visibility: hidden;
+  }
+  .globe-pill[data-on] {
+    scale: 1;
+  }
   @keyframes grow {
-    from { scale: 1 0; }
+    from {
+      scale: 1 0;
+    }
   }
   @keyframes fill {
-    from { --fill: 0; }
+    from {
+      --fill: 0;
+    }
   }
   @keyframes reveal {
-    from { opacity: 0; translate: 0 1rem; }
+    from {
+      opacity: 0;
+      translate: 0 1rem;
+    }
   }
   @font-face {
     font-family: "Caveat";
@@ -450,7 +474,6 @@ const t = useTranslations(lang);
     }
   }
 </style>
-
 
 <script>
   import { animate } from "motion";
@@ -509,29 +532,37 @@ const t = useTranslations(lang);
     // math: a quadratic Bézier lifted above the globe, projected orthographically.
     const R = 0.81; // cobe globe radius 0.8 + markerElevation
     const vec = ([lat, lon]: LatLon) => {
-      const a = (lat * Math.PI) / 180, o = (lon * Math.PI) / 180 - Math.PI;
+      const a = (lat * Math.PI) / 180,
+        o = (lon * Math.PI) / 180 - Math.PI;
       return [-Math.cos(a) * Math.cos(o), Math.sin(a), Math.cos(a) * Math.sin(o)];
     };
     const legs = journey.slice(1).map((id, i) => {
-      const a = vec(places[journey[i]].loc), b = vec(places[id].loc);
+      const a = vec(places[journey[i]].loc),
+        b = vec(places[id].loc);
       const m = a.map((v, k) => v + b[k]);
       const lift = (R + 0.3) / Math.hypot(...m); // + cobe arcHeight
       return [a.map((v) => v * R), m.map((v) => v * lift), b.map((v) => v * R)];
     });
     // u runs 0..legs.length along the journey; returns [x, y, visible] in canvas fractions.
     const at = (u: number) => {
-      const l = Math.min(Math.floor(u), legs.length - 1), t = u - l;
+      const l = Math.min(Math.floor(u), legs.length - 1),
+        t = u - l;
       const [a, c, b] = legs[l];
       const [x, y, z] = a.map((v, k) => (1 - t) ** 2 * v + 2 * (1 - t) * t * c[k] + t * t * b[k]);
-      const cp = Math.cos(phi), sp = Math.sin(phi), ct = Math.cos(theta), st = Math.sin(theta);
-      const px = cp * x + sp * z, py = sp * st * x + ct * y - cp * st * z;
+      const cp = Math.cos(phi),
+        sp = Math.sin(phi),
+        ct = Math.cos(theta),
+        st = Math.sin(theta);
+      const px = cp * x + sp * z,
+        py = sp * st * x + ct * y - cp * st * z;
       const front = -sp * ct * x + st * y + cp * ct * z >= 0 || px * px + py * py >= 0.64;
       return [(px + 1) / 2, (1 - py) / 2, front] as const;
     };
     const [track, fillPath] = root.querySelectorAll<SVGPathElement>("svg path");
     const line = (from: number, to: number) => {
       const w = canvas.offsetWidth;
-      let d = "", pen = false;
+      let d = "",
+        pen = false;
       const n = Math.ceil((to - from) * 50);
       for (let i = 0; i <= n; i++) {
         const [x, y, front] = at(from + ((to - from) * i) / n);
@@ -541,7 +572,8 @@ const t = useTranslations(lang);
       return d;
     };
     // Fill grows from Kitchener back along the journey as you scroll down the timeline.
-    let fill = 0, fillTarget = 0;
+    let fill = 0,
+      fillTarget = 0;
     const draw = () => {
       track.setAttribute("d", line(0, legs.length));
       fillPath.setAttribute("d", fill > 1e-3 ? line(legs.length - fill, legs.length) : "");
@@ -549,15 +581,21 @@ const t = useTranslations(lang);
 
     let raf = 0;
     const tick = () => {
-      const dPhi = ((((target.phi - phi + Math.PI) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2)) - Math.PI;
+      const dPhi =
+        ((((target.phi - phi + Math.PI) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2)) - Math.PI;
       phi += dPhi * 0.07;
       theta += (target.theta - theta) * 0.07;
       fill += (fillTarget - fill) * 0.07;
       globe.update({ phi, theta });
       draw();
-      raf = Math.abs(dPhi) + Math.abs(target.theta - theta) + Math.abs(fillTarget - fill) > 1e-4 ? requestAnimationFrame(tick) : 0;
+      raf =
+        Math.abs(dPhi) + Math.abs(target.theta - theta) + Math.abs(fillTarget - fill) > 1e-4
+          ? requestAnimationFrame(tick)
+          : 0;
     };
-    const run = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    const run = () => {
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
 
     const jobs = [...root.querySelectorAll<HTMLElement>(".job")];
     let active: HTMLElement | undefined;
@@ -569,8 +607,10 @@ const t = useTranslations(lang);
       fillTarget = legs.length - journey.indexOf(place);
       if (reduce) ({ phi, theta, fill } = { ...target, fill: fillTarget });
       globe.update({ markers: markers(place) });
-      for (const pin of root.querySelectorAll<HTMLElement>("[data-pin]")) pin.toggleAttribute("data-on", pin.dataset.pin === place);
-      for (const j of jobs) j.querySelector("button")?.setAttribute("aria-pressed", String(j === job));
+      for (const pin of root.querySelectorAll<HTMLElement>("[data-pin]"))
+        pin.toggleAttribute("data-on", pin.dataset.pin === place);
+      for (const j of jobs)
+        j.querySelector("button")?.setAttribute("aria-pressed", String(j === job));
       run();
     };
 
@@ -594,18 +634,29 @@ const t = useTranslations(lang);
     // Nearby cities (Kitchener/Toronto) share one hit area.
     const pickCity = (x: number, y: number) => {
       const visible = getComputedStyle(canvas);
-      const pins = [...canvas.parentElement!.querySelectorAll<HTMLElement>(":scope > div")].flatMap((m) => {
-        const id = m.style.cssText.match(/--cobe-([\w-]+)/)?.[1];
-        const r = m.getBoundingClientRect();
-        return id && visible.getPropertyValue(`--cobe-visible-${id}`) ? [{ id, x: r.x, y: r.y }] : [];
-      });
-      const near = pins.toSorted((a, b) => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y))[0];
+      const pins = [...canvas.parentElement!.querySelectorAll<HTMLElement>(":scope > div")].flatMap(
+        (m) => {
+          const id = m.style.cssText.match(/--cobe-([\w-]+)/)?.[1];
+          const r = m.getBoundingClientRect();
+          return id && visible.getPropertyValue(`--cobe-visible-${id}`)
+            ? [{ id, x: r.x, y: r.y }]
+            : [];
+        },
+      );
+      const near = pins.toSorted(
+        (a, b) => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y),
+      )[0];
       if (!near || Math.hypot(near.x - x, near.y - y) > 32) return;
-      const hit = new Set(pins.filter((p) => Math.hypot(p.x - near.x, p.y - near.y) < 8).map((p) => p.id));
+      const hit = new Set(
+        pins.filter((p) => Math.hypot(p.x - near.x, p.y - near.y) < 8).map((p) => p.id),
+      );
       const here = jobs.filter((j) => hit.has(j.dataset.place!));
       const job = here[(here.indexOf(active!) + 1) % here.length];
       select(job);
-      scrollBy({ top: job.getBoundingClientRect().top - reach() + job.offsetHeight - 8, behavior: reduce ? "auto" : "smooth" });
+      scrollBy({
+        top: job.getBoundingClientRect().top - reach() + job.offsetHeight - 8,
+        behavior: reduce ? "auto" : "smooth",
+      });
     };
 
     // Drag spins the globe; a press without movement is a click.
@@ -625,7 +676,8 @@ const t = useTranslations(lang);
       run();
     });
     canvas.addEventListener("pointerup", (e) => {
-      if (start && Math.hypot(e.clientX - start.clientX, e.clientY - start.clientY) < 5) pickCity(e.clientX, e.clientY);
+      if (start && Math.hypot(e.clientX - start.clientX, e.clientY - start.clientY) < 5)
+        pickCity(e.clientX, e.clientY);
       start = last = null;
     });
     canvas.addEventListener("pointercancel", () => (start = last = null));
@@ -671,9 +723,7 @@ const t = useTranslations(lang);
   function bringToFront(clicked: HTMLElement) {
     if (animating || clicked.dataset.role === "front") return;
     const stack = clicked.closest(".polaroid-stack");
-    const other = stack?.querySelector<HTMLElement>(
-      '.polaroid[data-role="front"]',
-    );
+    const other = stack?.querySelector<HTMLElement>('.polaroid[data-role="front"]');
     if (!other) return;
 
     const clickedSlot = clicked.parentElement as HTMLElement;

@@ -1,19 +1,19 @@
 ---
-import Layout from '@layouts/Layout.astro';
-import ResultCup from '@components/ResultCup.svelte';
+import Layout from "@layouts/Layout.astro";
+import ResultCup from "@components/ResultCup.svelte";
 
-const deleteR = Astro.url.searchParams.get('delete') || '';
+const deleteR = Astro.url.searchParams.get("delete") || "";
 
-console.log('astro delete', deleteR);
+console.log("astro delete", deleteR);
 ---
 
 <Layout
-	title={'Resultados'}
-	description={'Resultados da opinião sobre apresentação'}
-	withSun={false}
-	withTopBarBlur={false}
+  title={"Resultados"}
+  description={"Resultados da opinião sobre apresentação"}
+  withSun={false}
+  withTopBarBlur={false}
 >
-	<main class='relative px-6 mx-auto max-w-6xl'>
-		<ResultCup client:load />
-	</main>
+  <main class="relative px-6 mx-auto max-w-6xl">
+    <ResultCup client:load />
+  </main>
 </Layout>
