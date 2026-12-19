@@ -1,62 +1,134 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>B · Versions and anchored comments</title>
-<style>
-  body { margin: 0; font: 15px/1.5 ui-sans-serif, system-ui, sans-serif; color: #171717; background: transparent; }
-  main { margin: 0; }
-  h1 { font-size: 22px; margin: 0 0 18px; letter-spacing: -0.03em; font-weight: 500; }
-  .card { background: #fff; border: 1px solid #eaeaea; border-radius: 12px; }
-  svg { display: block; width: 100%; height: auto; }
-  .part > g { transition: opacity .35s; }
-  .part .c { opacity: 0; }
-  .part.on .c { opacity: 1; }
-  .part.on .g { opacity: 0; }
-  .lbl { font: 500 9px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #4d4d4d; }
-  .lbl.b { fill: #171717; }
-  .pill { fill: #fff; stroke: #eaeaea; stroke-width: .6; }
-  .lead { stroke: #a1a1a1; stroke-width: .6; fill: none; }
-  .bub rect, .bub path { fill: #f35815; } .bub.off rect, .bub.off path { fill: #a1a1a1; }
-</style>
-</head>
-<body>
-<main>
-  <div class="card"><svg id="s" viewBox="-30 20 540 330"></svg></div>
-</main>
-<script src="parts-bc.js"></script><script src="iso.js"></script>
-<script>
-const svg = document.getElementById("s"), S = scene(svg);
-S.flat(PB.floor);
-const db = S.part(PB.db), bucket = S.part(PB.bucket);
-const sheets = PB.sheets.map(p => S.part(p));
-const quotes = PB.quotes.map(p => S.flat(p));
-S.label(AB.db, "D1 · comments", -30, -40, true);
-S.label(AB.bucket, "R2 · HTML per version", -40, 50, true);
-const names = ["v1 · /slug/v/1", "v2 · /slug/v/2", "v3 · /slug"];
-const lbls = AB.sheets.map((a, i) => S.label(a, names[i], 60, 18));
-const pin = S.bubble(), note = S.add('<rect class="pill" x="24" y="-15" width="88" height="13" rx="4"/><text class="lbl" x="28" y="-6">passage changed</text>');
-S.finish();
-const starts = [0.04, 0.3, 0.56];
-play(svg, 9000, t => {
-  const top = starts.filter(a => t >= a).length - 1;
-  const fade = 1 - seg(t, 0.94, 1);
-  sheets.forEach((s, i) => {
-    const e = ease(seg(t, starts[i], starts[i] + 0.1));
-    s.style.opacity = e * fade; at(s, 0, (1 - e) * -30);
-    on(s, i === top && e === 1 && t < starts[i] + 0.2);
-    quotes[i].style.opacity = i === top && i < 2 && e === 1 ? fade : 0;
-    lbls[i].parentNode.style.opacity = e * fade;
-  });
-  on(bucket, starts.some(a => t > a && t < a + 0.12));
-  on(db, t > 0.12 && t < 0.22);
-  const orphan = top === 2 && t > starts[2] + 0.1;
-  const [px, py] = AB.pin[Math.max(0, top)];
-  at(pin, px - 4, py - (orphan ? 26 : 2)); pin.classList.toggle("off", orphan);
-  pin.style.opacity = top >= 0 && t > 0.12 ? fade : 0;
-  at(note, px - 4, py - 26); note.style.opacity = orphan ? fade : 0;
-}, 0.8);
-</script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>B · Versions and anchored comments</title>
+    <style>
+      body {
+        margin: 0;
+        font:
+          15px/1.5 ui-sans-serif,
+          system-ui,
+          sans-serif;
+        color: #171717;
+        background: transparent;
+      }
+      main {
+        margin: 0;
+      }
+      h1 {
+        font-size: 22px;
+        margin: 0 0 18px;
+        letter-spacing: -0.03em;
+        font-weight: 500;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid #eaeaea;
+        border-radius: 12px;
+      }
+      svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .part > g {
+        transition: opacity 0.35s;
+      }
+      .part .c {
+        opacity: 0;
+      }
+      .part.on .c {
+        opacity: 1;
+      }
+      .part.on .g {
+        opacity: 0;
+      }
+      .lbl {
+        font:
+          500 9px ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+        fill: #4d4d4d;
+      }
+      .lbl.b {
+        fill: #171717;
+      }
+      .pill {
+        fill: #fff;
+        stroke: #eaeaea;
+        stroke-width: 0.6;
+      }
+      .lead {
+        stroke: #a1a1a1;
+        stroke-width: 0.6;
+        fill: none;
+      }
+      .bub rect,
+      .bub path {
+        fill: #f35815;
+      }
+      .bub.off rect,
+      .bub.off path {
+        fill: #a1a1a1;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="card"><svg id="s" viewBox="-30 20 540 330"></svg></div>
+    </main>
+    <script src="parts-bc.js"></script>
+    <script src="iso.js"></script>
+    <script>
+      const svg = document.getElementById("s"),
+        S = scene(svg);
+      S.flat(PB.floor);
+      const db = S.part(PB.db),
+        bucket = S.part(PB.bucket);
+      const sheets = PB.sheets.map((p) => S.part(p));
+      const quotes = PB.quotes.map((p) => S.flat(p));
+      S.label(AB.db, "D1 · comments", -30, -40, true);
+      S.label(AB.bucket, "R2 · HTML per version", -40, 50, true);
+      const names = ["v1 · /slug/v/1", "v2 · /slug/v/2", "v3 · /slug"];
+      const lbls = AB.sheets.map((a, i) => S.label(a, names[i], 60, 18));
+      const pin = S.bubble(),
+        note = S.add(
+          '<rect class="pill" x="24" y="-15" width="88" height="13" rx="4"/><text class="lbl" x="28" y="-6">passage changed</text>',
+        );
+      S.finish();
+      const starts = [0.04, 0.3, 0.56];
+      play(
+        svg,
+        9000,
+        (t) => {
+          const top = starts.filter((a) => t >= a).length - 1;
+          const fade = 1 - seg(t, 0.94, 1);
+          sheets.forEach((s, i) => {
+            const e = ease(seg(t, starts[i], starts[i] + 0.1));
+            s.style.opacity = e * fade;
+            at(s, 0, (1 - e) * -30);
+            on(s, i === top && e === 1 && t < starts[i] + 0.2);
+            quotes[i].style.opacity = i === top && i < 2 && e === 1 ? fade : 0;
+            lbls[i].parentNode.style.opacity = e * fade;
+          });
+          on(
+            bucket,
+            starts.some((a) => t > a && t < a + 0.12),
+          );
+          on(db, t > 0.12 && t < 0.22);
+          const orphan = top === 2 && t > starts[2] + 0.1;
+          const [px, py] = AB.pin[Math.max(0, top)];
+          at(pin, px - 4, py - (orphan ? 26 : 2));
+          pin.classList.toggle("off", orphan);
+          pin.style.opacity = top >= 0 && t > 0.12 ? fade : 0;
+          at(note, px - 4, py - 26);
+          note.style.opacity = orphan ? fade : 0;
+        },
+        0.8,
+      );
+    </script>
+  </body>
 </html>

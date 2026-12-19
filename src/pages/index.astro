@@ -1,28 +1,28 @@
 ---
-import PageIndex from '@components/PageIndex.astro';
+import PageIndex from "@components/PageIndex.astro";
 ---
 
 <PageIndex />
 <script>
-	if (navigator && navigator.language.includes('pt')) {
-		console.log('navigator.language', navigator.language);
+  if (navigator && navigator.language.includes("pt")) {
+    console.log("navigator.language", navigator.language);
 
-		if (window) {
-			window.location = '/pt-br';
-		}
-	}
+    if (window) {
+      window.location = "/pt-br";
+    }
+  }
 
-	// Display a custom message in the browser console
-	console.log(
-		'%c👋 Welcome to my portfolio ☀️!',
-		'color: rgb(30, 66, 159); font-size: 20px; font-weight: bold; font-family: "Inclusive Sans", sans-serif',
-	);
-	// console.log(
-	// 	`%cI'm open to new opportunities 😃`,
-	// 	'color: rgb(30, 66, 159); font-size: 20px; font-weight: bold; font-family: "Inclusive Sans", sans-serif',
-	// );
-	console.log(
-		`%c😊 Let's chat https://www.linkedin.com/in/candidosales/`,
-		'color: rgb(30, 66, 159); font-size: 20px; font-weight: bold; font-family: "Inclusive Sans", sans-serif',
-	);
+  // Display a custom message in the browser console
+  console.log(
+    "%c👋 Welcome to my portfolio ☀️!",
+    'color: rgb(30, 66, 159); font-size: 20px; font-weight: bold; font-family: "Inclusive Sans", sans-serif',
+  );
+  // console.log(
+  // 	`%cI'm open to new opportunities 😃`,
+  // 	'color: rgb(30, 66, 159); font-size: 20px; font-weight: bold; font-family: "Inclusive Sans", sans-serif',
+  // );
+  console.log(
+    `%c😊 Let's chat https://www.linkedin.com/in/candidosales/`,
+    'color: rgb(30, 66, 159); font-size: 20px; font-weight: bold; font-family: "Inclusive Sans", sans-serif',
+  );
 </script>

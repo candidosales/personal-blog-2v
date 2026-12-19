@@ -6,115 +6,110 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
 export interface Quote {
-    authorImage: string;
-    authorName: string;
-    quote: string;
+  authorImage: string;
+  authorName: string;
+  quote: string;
 }
 
 const quotes: Quote[] = [
-    {
-        authorImage: "/quotes/jose-mujica-400.webp",
-        authorName: "José Mujica",
-        quote: t("quote.joseMujica"),
-    },
-    {
-        authorImage: "/quotes/rubem-alves.jpeg",
-        authorName: "Rubem Alves",
-        quote: t("quote.rubemAlves"),
-    },
-    {
-        authorImage: "/quotes/jota-mombaca.webp",
-        authorName: "Jota Mombaça",
-        quote: t("quote.jotaMombaca"),
-    },
-    {
-        authorImage: "/quotes/fernando-pessoa.jpg",
-        authorName: "Fernando Pessoa",
-        quote: t("quote.fernandoPessoa"),
-    },
-    {
-        authorImage: "/quotes/sobonfu-some.webp",
-        authorName: "Sobonfu Somé",
-        quote: t("quote.sobonfuSome"),
-    },
-    {
-        authorImage: "/quotes/khalil-gibran.webp",
-        authorName: "Khalil Gibran",
-        quote: t("quote.khalilGibran"),
-    },
-    {
-        authorImage: "/quotes/yoda.webp",
-        authorName: "Yoda",
-        quote: t("quote.yoda"),
-    },
-    {
-        authorImage: "/quotes/alexandre-patricio.jpg",
-        authorName: "Alexandre Patrício",
-        quote: t("quote.alexandrePatricio"),
-    },
-    {
-        authorImage: "/quotes/ai-weiwei.webp",
-        authorName: "Ai Weiwei",
-        quote: t("quote.aiWeiwei"),
-    },
-    {
-        authorImage: "/quotes/malcom-x.webp",
-        authorName: "Malcom X",
-        quote: t("quote.malcomX"),
-    },
-    {
-        authorImage: "/quotes/carl-sagan.webp",
-        authorName: "Carl Sagan",
-        quote: t("quote.carlSagan"),
-    },
-    {
-        authorImage: "/quotes/spinoza.webp",
-        authorName: "Baruch Spinoza",
-        quote: t("quote.spinoza"),
-    },{
-        authorImage: "/quotes/freud.webp",
-        authorName: "Sigmund Freud",
-        quote: t("quote.freud"),
-    },
-    {
-        authorImage: "/quotes/rita-von-hunty.webp",
-        authorName: "Rita Von Hunty",
-        quote: t("quote.ritaVonHunty"),
-    },
+  {
+    authorImage: "/quotes/jose-mujica-400.webp",
+    authorName: "José Mujica",
+    quote: t("quote.joseMujica"),
+  },
+  {
+    authorImage: "/quotes/rubem-alves.jpeg",
+    authorName: "Rubem Alves",
+    quote: t("quote.rubemAlves"),
+  },
+  {
+    authorImage: "/quotes/jota-mombaca.webp",
+    authorName: "Jota Mombaça",
+    quote: t("quote.jotaMombaca"),
+  },
+  {
+    authorImage: "/quotes/fernando-pessoa.jpg",
+    authorName: "Fernando Pessoa",
+    quote: t("quote.fernandoPessoa"),
+  },
+  {
+    authorImage: "/quotes/sobonfu-some.webp",
+    authorName: "Sobonfu Somé",
+    quote: t("quote.sobonfuSome"),
+  },
+  {
+    authorImage: "/quotes/khalil-gibran.webp",
+    authorName: "Khalil Gibran",
+    quote: t("quote.khalilGibran"),
+  },
+  {
+    authorImage: "/quotes/yoda.webp",
+    authorName: "Yoda",
+    quote: t("quote.yoda"),
+  },
+  {
+    authorImage: "/quotes/alexandre-patricio.jpg",
+    authorName: "Alexandre Patrício",
+    quote: t("quote.alexandrePatricio"),
+  },
+  {
+    authorImage: "/quotes/ai-weiwei.webp",
+    authorName: "Ai Weiwei",
+    quote: t("quote.aiWeiwei"),
+  },
+  {
+    authorImage: "/quotes/malcom-x.webp",
+    authorName: "Malcom X",
+    quote: t("quote.malcomX"),
+  },
+  {
+    authorImage: "/quotes/carl-sagan.webp",
+    authorName: "Carl Sagan",
+    quote: t("quote.carlSagan"),
+  },
+  {
+    authorImage: "/quotes/spinoza.webp",
+    authorName: "Baruch Spinoza",
+    quote: t("quote.spinoza"),
+  },
+  {
+    authorImage: "/quotes/freud.webp",
+    authorName: "Sigmund Freud",
+    quote: t("quote.freud"),
+  },
+  {
+    authorImage: "/quotes/rita-von-hunty.webp",
+    authorName: "Rita Von Hunty",
+    quote: t("quote.ritaVonHunty"),
+  },
 ];
 
 function getRandomQuote(quotes: Quote[]) {
-    const randomIndex = Math.floor(Math.random() * quotes.length);
-    return quotes[randomIndex];
+  const randomIndex = Math.floor(Math.random() * quotes.length);
+  return quotes[randomIndex];
 }
 
 const quoteSelected = getRandomQuote(quotes);
 ---
 
 <div class="my-16 mx-auto max-w-6xl slide-fade-in">
-    <div class="p-6">
-        <div
-            class="flex flex-col md:flex-row mx-auto justify-center items-center md:items-start"
-        >
-            <Image
-                src={quoteSelected.authorImage}
-                width={56}
-                height={56}
-                alt=""
-                class="w-14 h-14 rounded-full mbe-2 md:mbe-0 me-0 md:me-4"
-                loading="lazy"
-                decoding="async"
-            />
-            <blockquote class="text-center md:text-left font-inclusive">
-                <p class="text-blue-800 mbe-2 md:mbe-0">
-                    {quoteSelected.authorName}
-                </p>
-                <p
-                    class="mx-auto text-xl font-medium text-blue-600 max-w-[480px]"
-                >
-                    “<Fragment set:html={quoteSelected.quote} />”
-                </p>
-            </blockquote>
-        </div>
+  <div class="p-6">
+    <div class="flex flex-col md:flex-row mx-auto justify-center items-center md:items-start">
+      <Image
+        src={quoteSelected.authorImage}
+        width={56}
+        height={56}
+        alt=""
+        class="w-14 h-14 rounded-full mbe-2 md:mbe-0 me-0 md:me-4"
+        loading="lazy"
+        decoding="async"
+      />
+      <blockquote class="text-center md:text-left font-inclusive">
+        <p class="text-blue-800 mbe-2 md:mbe-0">{quoteSelected.authorName}</p>
+        <p class="mx-auto text-xl font-medium text-blue-600 max-w-[480px]">
+          “<Fragment set:html={quoteSelected.quote} />”
+        </p>
+      </blockquote>
     </div>
+  </div>
 </div>

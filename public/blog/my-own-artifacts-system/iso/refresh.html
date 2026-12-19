@@ -1,70 +1,147 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>C · Refresh button</title>
-<style>
-  body { margin: 0; font: 15px/1.5 ui-sans-serif, system-ui, sans-serif; color: #171717; background: transparent; }
-  main { margin: 0; }
-  h1 { font-size: 22px; margin: 0 0 18px; letter-spacing: -0.03em; font-weight: 500; }
-  .card { background: #fff; border: 1px solid #eaeaea; border-radius: 12px; }
-  svg { display: block; width: 100%; height: auto; }
-  .part > g { transition: opacity .35s; }
-  .part .c { opacity: 0; }
-  .part.on .c { opacity: 1; }
-  .part.on .g { opacity: 0; }
-  .lbl { font: 500 9px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #4d4d4d; }
-  .lbl.b { fill: #171717; }
-  .pill { fill: #fff; stroke: #eaeaea; stroke-width: .6; }
-  .lead { stroke: #a1a1a1; stroke-width: .6; fill: none; }
-  .bub rect, .bub path { fill: #f35815; }
-</style>
-</head>
-<body>
-<main>
-  <div class="card"><svg id="s" viewBox="-30 20 540 330"></svg></div>
-</main>
-<script src="parts.js"></script><script src="parts-bc.js"></script><script src="iso.js"></script>
-<script>
-const svg = document.getElementById("s"), S = scene(svg);
-S.flat(PC.floor);
-const db = S.part(PC.db), bucket = S.part(PC.bucket);
-const racks = PC.racks.map(p => S.part(p));
-const mac = S.part(PC.mac);
-const dash = S.part(PC.dash), barsA = S.flat(PC.barsA), barsB = S.flat(PC.barsB), btn = S.part(PC.btn);
-const page = S.part(PC.page); page.classList.add("on");
-const dot = S.add('<circle r="4" fill="#f35815"/>');
-const ssh = PC.racks.map(() => S.add('<circle r="3" fill="#f35815"/>'));
-S.label(AC.dash, "Private dashboard", -40, -60, true);
-const ts = S.label(AC.btn, "updated 15:41", -40, 30);
-S.label(AC.db, "D1 · refresh request", -40, -30, true);
-S.label(AC.bucket, "R2 · new version", 50, -50, true);
-S.label(AC.mac, "Mac collector", 50, -40, true);
-S.label(AC.racks[0], "WordPress servers", -50, 90, true);
-S.finish();
-const fly = (g, a, b, s, lift, off = [0, 0]) => at(g, a[0] + (b[0] - a[0]) * s - off[0], a[1] + (b[1] - a[1]) * s - Math.sin(Math.PI * s) * lift - off[1]);
-play(svg, 10000, t => {
-  on(btn, t > 0.02 && t < 0.1); at(btn, 0, t > 0.02 && t < 0.08 ? 1.5 : 0);
-  dot.style.opacity = t > 0.08 && t < 0.22 ? 1 : 0; fly(dot, AC.btn, AC.db, ease(seg(t, 0.08, 0.22)), 40);
-  on(db, (t > 0.2 && t < 0.34) || (t > 0.3 && t < 0.36));
-  on(bucket, t > 0.72 && t < 0.8);
-  on(mac, t > 0.3 && t < 0.66);
-  ssh.forEach((d, i) => {
-    const s = seg(t, 0.36 + i * 0.04, 0.56 + i * 0.04), k = ease(s < 0.5 ? s * 2 : 2 - s * 2);
-    d.style.opacity = s > 0 && s < 1 ? 1 : 0; fly(d, AC.mac, AC.racks[i], k, 10);
-    on(racks[i], s > 0.4 && s < 0.65);
-  });
-  const legs = [[AC.mac, AC.bucket, 0.64, 0.74], [AC.bucket, AC.dash, 0.78, 0.88]];
-  const leg = legs.find(([, , a, b]) => t >= a && t <= b);
-  page.style.opacity = leg ? 1 : 0;
-  if (leg) fly(page, leg[0], leg[1], ease(seg(t, leg[2], leg[3])), 40, AC.page0);
-  const s = seg(t, 0.88, 0.92);
-  barsA.style.opacity = 1 - s; barsB.style.opacity = s * (1 - seg(t, 0.97, 1));
-  barsA.style.opacity = Math.max(1 - s, seg(t, 0.97, 1));
-  on(dash, t > 0.88 && t < 0.96);
-  ts.textContent = t > 0.9 ? "updated 15:42" : "updated 15:41";
-}, 0.93);
-</script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>C · Refresh button</title>
+    <style>
+      body {
+        margin: 0;
+        font:
+          15px/1.5 ui-sans-serif,
+          system-ui,
+          sans-serif;
+        color: #171717;
+        background: transparent;
+      }
+      main {
+        margin: 0;
+      }
+      h1 {
+        font-size: 22px;
+        margin: 0 0 18px;
+        letter-spacing: -0.03em;
+        font-weight: 500;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid #eaeaea;
+        border-radius: 12px;
+      }
+      svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .part > g {
+        transition: opacity 0.35s;
+      }
+      .part .c {
+        opacity: 0;
+      }
+      .part.on .c {
+        opacity: 1;
+      }
+      .part.on .g {
+        opacity: 0;
+      }
+      .lbl {
+        font:
+          500 9px ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+        fill: #4d4d4d;
+      }
+      .lbl.b {
+        fill: #171717;
+      }
+      .pill {
+        fill: #fff;
+        stroke: #eaeaea;
+        stroke-width: 0.6;
+      }
+      .lead {
+        stroke: #a1a1a1;
+        stroke-width: 0.6;
+        fill: none;
+      }
+      .bub rect,
+      .bub path {
+        fill: #f35815;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="card"><svg id="s" viewBox="-30 20 540 330"></svg></div>
+    </main>
+    <script src="parts.js"></script>
+    <script src="parts-bc.js"></script>
+    <script src="iso.js"></script>
+    <script>
+      const svg = document.getElementById("s"),
+        S = scene(svg);
+      S.flat(PC.floor);
+      const db = S.part(PC.db),
+        bucket = S.part(PC.bucket);
+      const racks = PC.racks.map((p) => S.part(p));
+      const mac = S.part(PC.mac);
+      const dash = S.part(PC.dash),
+        barsA = S.flat(PC.barsA),
+        barsB = S.flat(PC.barsB),
+        btn = S.part(PC.btn);
+      const page = S.part(PC.page);
+      page.classList.add("on");
+      const dot = S.add('<circle r="4" fill="#f35815"/>');
+      const ssh = PC.racks.map(() => S.add('<circle r="3" fill="#f35815"/>'));
+      S.label(AC.dash, "Private dashboard", -40, -60, true);
+      const ts = S.label(AC.btn, "updated 15:41", -40, 30);
+      S.label(AC.db, "D1 · refresh request", -40, -30, true);
+      S.label(AC.bucket, "R2 · new version", 50, -50, true);
+      S.label(AC.mac, "Mac collector", 50, -40, true);
+      S.label(AC.racks[0], "WordPress servers", -50, 90, true);
+      S.finish();
+      const fly = (g, a, b, s, lift, off = [0, 0]) =>
+        at(
+          g,
+          a[0] + (b[0] - a[0]) * s - off[0],
+          a[1] + (b[1] - a[1]) * s - Math.sin(Math.PI * s) * lift - off[1],
+        );
+      play(
+        svg,
+        10000,
+        (t) => {
+          on(btn, t > 0.02 && t < 0.1);
+          at(btn, 0, t > 0.02 && t < 0.08 ? 1.5 : 0);
+          dot.style.opacity = t > 0.08 && t < 0.22 ? 1 : 0;
+          fly(dot, AC.btn, AC.db, ease(seg(t, 0.08, 0.22)), 40);
+          on(db, (t > 0.2 && t < 0.34) || (t > 0.3 && t < 0.36));
+          on(bucket, t > 0.72 && t < 0.8);
+          on(mac, t > 0.3 && t < 0.66);
+          ssh.forEach((d, i) => {
+            const s = seg(t, 0.36 + i * 0.04, 0.56 + i * 0.04),
+              k = ease(s < 0.5 ? s * 2 : 2 - s * 2);
+            d.style.opacity = s > 0 && s < 1 ? 1 : 0;
+            fly(d, AC.mac, AC.racks[i], k, 10);
+            on(racks[i], s > 0.4 && s < 0.65);
+          });
+          const legs = [
+            [AC.mac, AC.bucket, 0.64, 0.74],
+            [AC.bucket, AC.dash, 0.78, 0.88],
+          ];
+          const leg = legs.find(([, , a, b]) => t >= a && t <= b);
+          page.style.opacity = leg ? 1 : 0;
+          if (leg) fly(page, leg[0], leg[1], ease(seg(t, leg[2], leg[3])), 40, AC.page0);
+          const s = seg(t, 0.88, 0.92);
+          barsA.style.opacity = 1 - s;
+          barsB.style.opacity = s * (1 - seg(t, 0.97, 1));
+          barsA.style.opacity = Math.max(1 - s, seg(t, 0.97, 1));
+          on(dash, t > 0.88 && t < 0.96);
+          ts.textContent = t > 0.9 ? "updated 15:42" : "updated 15:41";
+        },
+        0.93,
+      );
+    </script>
+  </body>
 </html>

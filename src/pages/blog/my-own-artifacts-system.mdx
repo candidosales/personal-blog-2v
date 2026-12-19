@@ -42,7 +42,12 @@ That became the `publicar-artefato` skill ("publish artifact" in Portuguese). Ev
 
 The whole system is one Cloudflare [Worker](https://www.cloudflare.com/products/workers/), one [D1](https://www.cloudflare.com/products/d1/) database, one [R2](https://www.cloudflare.com/products/r2/) bucket and two shell scripts.
 
-<iframe src="/blog/my-own-artifacts-system/iso/publish.html" title="Animated diagram: the agent publishes a page, the Worker stores the version, I open it in the browser" loading="lazy" style="width:100%;aspect-ratio:540/330;border:0"></iframe>
+<iframe
+  src="/blog/my-own-artifacts-system/iso/publish.html"
+  title="Animated diagram: the agent publishes a page, the Worker stores the version, I open it in the browser"
+  loading="lazy"
+  style="width:100%;aspect-ratio:540/330;border:0"
+></iframe>
 
 _The agent publishes, the Worker stores the version, I open the link and comment_
 
@@ -81,7 +86,12 @@ The overlay lets the reader select text and click "💬 Comment". The comment st
 
 That rule had a consequence I didn't expect: the agent must keep unchanged passages word for word when it revises a page. If it rewrites a paragraph just to polish it, every comment on that paragraph becomes an orphan. That rule is now in the skill.
 
-<iframe src="/blog/my-own-artifacts-system/iso/versions.html" title="Animated diagram: versions stack up and a comment follows its quote until the passage changes" loading="lazy" style="width:100%;aspect-ratio:540/330;border:0"></iframe>
+<iframe
+  src="/blog/my-own-artifacts-system/iso/versions.html"
+  title="Animated diagram: versions stack up and a comment follows its quote until the passage changes"
+  loading="lazy"
+  style="width:100%;aspect-ratio:540/330;border:0"
+></iframe>
 
 _Each publish stacks a version. The comment stays on its quote until v3 rewrites the passage_
 
@@ -107,7 +117,12 @@ After updating plugins, I wanted the dashboard to check again without asking the
 
 After a few artifacts, I wanted one private page listing all of them, with search, a delete button and a live thumbnail of each page. The thumbnail is the real page in a scaled-down sandboxed iframe, loaded with `?preview` so the overlay doesn't show. Private thumbnails are blurred in case I share my screen. I asked for three designs for this index, picked one, and later removed the big-number stats because they didn't help me find anything.
 
-<iframe src="/blog/my-own-artifacts-system/iso/refresh.html" title="Animated diagram: the refresh button wakes the Mac collector, which checks the servers and publishes a new version" loading="lazy" style="width:100%;aspect-ratio:540/330;border:0"></iframe>
+<iframe
+  src="/blog/my-own-artifacts-system/iso/refresh.html"
+  title="Animated diagram: the refresh button wakes the Mac collector, which checks the servers and publishes a new version"
+  loading="lazy"
+  style="width:100%;aspect-ratio:540/330;border:0"
+></iframe>
 
 _The Refresh button: the Mac claims the request, checks the servers and publishes the next version_
 

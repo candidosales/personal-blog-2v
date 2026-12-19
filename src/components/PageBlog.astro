@@ -1,88 +1,77 @@
 ---
-import Layout from '@layouts/Layout.astro';
-import Header from '@components/Header.svelte';
-import { posts } from '@data/posts';
+import Layout from "@layouts/Layout.astro";
+import Header from "@components/Header.svelte";
+import { posts } from "@data/posts";
 
-import { getLangFromUrl } from '@i18n/utils';
+import { getLangFromUrl } from "@i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
 
-const mdPostsEn = import.meta.glob('../pages/blog/*.mdx', { eager: true });
-const mdPostsPt = import.meta.glob('../pages/pt-br/blog/*.mdx', { eager: true });
+const mdPostsEn = import.meta.glob("../pages/blog/*.mdx", { eager: true });
+const mdPostsPt = import.meta.glob("../pages/pt-br/blog/*.mdx", { eager: true });
 
-const postsMap = lang === 'pt-br' ? mdPostsPt : mdPostsEn;
+const postsMap = lang === "pt-br" ? mdPostsPt : mdPostsEn;
 const mdPosts = Object.entries(postsMap).map(([path, post]: [string, any]) => {
-	const url = path
-		.replace('../pages', '')
-		.replace(/\.mdx?$/, '')
-		.replace('/index', '');
-	return {
-		...post,
-		url,
-	};
+  const url = path
+    .replace("../pages", "")
+    .replace(/\.mdx?$/, "")
+    .replace("/index", "");
+  return {
+    ...post,
+    url,
+  };
 });
 
 const allPosts = [
-	...posts,
-	...mdPosts.map((post: any) => ({
-		title: post.frontmatter.title,
-		description: post.frontmatter.description || '',
-		href: post.url,
-		publishDate: post.frontmatter.pubDate,
-		image: post.frontmatter.image,
-	})),
-].sort(
-	(a, b) =>
-		new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime(),
-);
+  ...posts,
+  ...mdPosts.map((post: any) => ({
+    title: post.frontmatter.title,
+    description: post.frontmatter.description || "",
+    href: post.url,
+    publishDate: post.frontmatter.pubDate,
+    image: post.frontmatter.image,
+  })),
+].sort((a, b) => new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime());
 ---
 
-<Layout title={'Blog'} >
-	<Header client:only='svelte' />
-	<main class='relative pbe-36 mx-auto max-w-5xl mbs-16 mbe-16 px-4'>
-		<h1
-			class='text-3xl leading-8 font-medium tracking-tight text-blue-800 sm:text-4xl mbs-10'
-			transition:name='hero'
-		>
-			Blog
-		</h1>
-		<div
-			class='md:grid md:grid-cols-2 lg:grid lg:grid-cols-2 gap-6 mbs-10'
-			transition:name='content'
-		>
-			{
-				allPosts.map((p) => (
-					<a
-						href={p.href}
-						title={p.title}
-						target={p.href?.startsWith('http') ? '_blank' : '_self'}
-						class='card-link bg-white/50 block h-420px relative overflow-clip cursor-pointer mbe-8 p-2 md:p-4 rounded-lg'
-					>
-						<div class='relative rounded-lg overflow-clip w-full mx-auto mbe-4 h-36 md:h-48'>
-							<div
-								class={`relative w-full h-36 md:h-48 bg-cover bg-no-repeat bg-center`}
-								style={`background-image: url(${p.image.url});`}
-							/>
-						</div>
+<Layout title={"Blog"}>
+  <Header client:only="svelte" />
+  <main class="relative pbe-36 mx-auto max-w-5xl mbs-16 mbe-16 px-4">
+    <h1
+      class="text-3xl leading-8 font-medium tracking-tight text-blue-800 sm:text-4xl mbs-10"
+      transition:name="hero"
+    >
+      Blog
+    </h1>
+    <div
+      class="md:grid md:grid-cols-2 lg:grid lg:grid-cols-2 gap-6 mbs-10"
+      transition:name="content"
+    >
+      {allPosts.map((p) => (
+        <a
+          href={p.href}
+          title={p.title}
+          target={p.href?.startsWith("http") ? "_blank" : "_self"}
+          class="card-link bg-white/50 block h-420px relative overflow-clip cursor-pointer mbe-8 p-2 md:p-4 rounded-lg"
+        >
+          <div class="relative rounded-lg overflow-clip w-full mx-auto mbe-4 h-36 md:h-48">
+            <div
+              class={`relative w-full h-36 md:h-48 bg-cover bg-no-repeat bg-center`}
+              style={`background-image: url(${p.image.url});`}
+            />
+          </div>
 
-						<h3 class='text-blue-800 text-lg font-medium leading-6 mbe-1 line-clamp-2'>
-							{p.title}
-						</h3>
-						<p class='text-blue-800/80 text-md font-normal mbe-4 line-clamp-2'>
-							{p.description}
-						</p>
-						<p class='text-blue-800/80 text-xs font-normal'>
-							{
-								new Date(p.publishDate).toLocaleDateString(lang, {
-									year: 'numeric',
-									month: 'short',
-									day: 'numeric',
-								})
-							}
-						</p>
-					</a>
-				))
-			}
-		</div>
-	</main>
+          <h3 class="text-blue-800 text-lg font-medium leading-6 mbe-1 line-clamp-2">{p.title}</h3>
+          <p class="text-blue-800/80 text-md font-normal mbe-4 line-clamp-2">{p.description}</p>
+          <p class="text-blue-800/80 text-xs font-normal">
+            {new Date(p.publishDate).toLocaleDateString(lang, {
+              year: "numeric",
+              month: "short",
+              day: "numeric",
+            })}
+          </p>
+        </a>
+      ))}
+    </div>
+  </main>
 </Layout>

@@ -1,547 +1,538 @@
 ---
-import Contact from '@components/Contact.svelte';
-import ContactModal from '@components/ContactModal.astro';
-import { getLangFromUrl, useTranslations } from '@i18n/utils';
-import Layout from '@layouts/Layout.astro';
-import PhoneFrame from '@components/PhoneFrame.astro';
-import type { Service } from 'src/env';
-import Header from './Header.svelte';
+import Contact from "@components/Contact.svelte";
+import ContactModal from "@components/ContactModal.astro";
+import { getLangFromUrl, useTranslations } from "@i18n/utils";
+import Layout from "@layouts/Layout.astro";
+import PhoneFrame from "@components/PhoneFrame.astro";
+import type { Service } from "src/env";
+import Header from "./Header.svelte";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
 const customers = [
-	{
-		imageUrl: '/services/customers/mpa.webp',
-		url: 'https://www.gov.br/mpa/pt-br',
-		title: 'Ministério da Pesca e Aquicultura',
-	},
-	{
-		imageUrl: '/services/customers/unimed.webp',
-		url: 'https://www.unimed.coop.br/site/group/teresina/',
-		title: 'Unimed Teresina',
-	},
-	{
-		imageUrl: '/services/customers/artigo-19.webp',
-		url: 'https://artigo19.org/',
-		title: 'Artigo 19',
-	},
-    {
-		imageUrl: '/services/customers/fadex.webp',
-		url: 'https://www.fadex.org.br/',
-		title: 'Fadex',
-	},
-	{
-		imageUrl: '/services/customers/geleia-total.webp',
-		url: 'https://www.geleiatotal.com.br/',
-		title: 'Geleia Total',
-	},
-	{
-		imageUrl: '/services/customers/consult-contabil.webp',
-		url: 'https://consultcontabil.com/',
-		title: 'Consult Contabil',
-	},
-    {
-		imageUrl: '/services/customers/revgas.webp',
-		url: 'https://revgas.com/',
-		title: 'RevGás',
-	},
-	{
-		imageUrl: '/services/customers/bora-piaui.webp',
-		url: 'https://www.borapiaui.org/',
-		title: 'Bora Piauí',
-	},
-	{
-		imageUrl: '/services/customers/sertao-online.webp',
-		url: 'https://sertao.online/',
-		title: 'Sertão Online',
-	},
-	{
-		imageUrl: '/services/customers/diamond-telemedicina.webp',
-		url: 'https://www.diamondtelemedicina.com.br/',
-		title: 'Diamond Telemedicina',
-	},
-	{
-		imageUrl: '/services/customers/folha-piaui.webp',
-		url: 'https://folhapiaui.com.br/',
-		title: 'Folha Piauí',
-	},
-	{
-		imageUrl: '/services/customers/sinapro-pi.webp',
-		url: 'https://www.sinapropi.org/',
-		title: 'SINAPRO Piauí',
-	},
+  {
+    imageUrl: "/services/customers/mpa.webp",
+    url: "https://www.gov.br/mpa/pt-br",
+    title: "Ministério da Pesca e Aquicultura",
+  },
+  {
+    imageUrl: "/services/customers/unimed.webp",
+    url: "https://www.unimed.coop.br/site/group/teresina/",
+    title: "Unimed Teresina",
+  },
+  {
+    imageUrl: "/services/customers/artigo-19.webp",
+    url: "https://artigo19.org/",
+    title: "Artigo 19",
+  },
+  {
+    imageUrl: "/services/customers/fadex.webp",
+    url: "https://www.fadex.org.br/",
+    title: "Fadex",
+  },
+  {
+    imageUrl: "/services/customers/geleia-total.webp",
+    url: "https://www.geleiatotal.com.br/",
+    title: "Geleia Total",
+  },
+  {
+    imageUrl: "/services/customers/consult-contabil.webp",
+    url: "https://consultcontabil.com/",
+    title: "Consult Contabil",
+  },
+  {
+    imageUrl: "/services/customers/revgas.webp",
+    url: "https://revgas.com/",
+    title: "RevGás",
+  },
+  {
+    imageUrl: "/services/customers/bora-piaui.webp",
+    url: "https://www.borapiaui.org/",
+    title: "Bora Piauí",
+  },
+  {
+    imageUrl: "/services/customers/sertao-online.webp",
+    url: "https://sertao.online/",
+    title: "Sertão Online",
+  },
+  {
+    imageUrl: "/services/customers/diamond-telemedicina.webp",
+    url: "https://www.diamondtelemedicina.com.br/",
+    title: "Diamond Telemedicina",
+  },
+  {
+    imageUrl: "/services/customers/folha-piaui.webp",
+    url: "https://folhapiaui.com.br/",
+    title: "Folha Piauí",
+  },
+  {
+    imageUrl: "/services/customers/sinapro-pi.webp",
+    url: "https://www.sinapropi.org/",
+    title: "SINAPRO Piauí",
+  },
 ];
 
 const services: Service[] = [
-	{
-		iconUrl: '/services/mobile-apps.svg',
-		cssClass: 'col-span-12 md:col-span-12',
-		title: t('services.7.title'),
-		description: t('services.7.description'),
-		phones: [
-			{ src: '/services/mobile/wealthsimple-home.webp', alt: 'Wealthsimple home screen', device: 'iphone' },
-			{ src: '/services/mobile/megui-home.webp', alt: 'Megui home screen', device: 'iphone' },
-			{ src: '/services/mobile/pesqbr-home.webp', alt: 'PesqBr home screen', device: 'android' },
-		],
-	},
-    {
-		iconUrl: '/services/data-engineer-tools.svg',
-		cssClass: 'col-span-12 md:col-span-12 bg-data-engineer',
-		title: t('services.6.title'),
-		description: t('services.6.description'),
-	},
-	{
-		iconUrl: '/services/ai-tools.svg',
-		cssClass: 'col-span-12 md:col-span-12 bg-ai-tools',
-		title: t('services.5.title'),
-		description: t('services.5.description'),
-	},
-	{
-		iconUrl: '/services/wordpress-liferay.svg',
-		cssClass: 'col-span-12 md:col-span-8 bg-wordpress',
-		title: t('services.1.title'),
-		description: t('services.1.description'),
-	},
-	{
-		iconUrl: '/services/google-analytics.svg',
-		cssClass: 'col-span-12 md:col-span-4 bg-google-analytics',
-		title: t('services.2.title'),
-		description: t('services.2.description'),
-	},
-	{
-		iconUrl: '/services/retool.svg',
-		cssClass: 'col-span-12 md:col-span-6 bg-retool',
-		title: t('services.3.title'),
-		description: t('services.3.description'),
-	},
-	{
-		iconUrl: '/services/custom-scripts.svg',
-		cssClass: 'col-span-12 md:col-span-6 bg-custom-scripts',
-		title: t('services.4.title'),
-		description: t('services.4.description'),
-	},
+  {
+    iconUrl: "/services/mobile-apps.svg",
+    cssClass: "col-span-12 md:col-span-12",
+    title: t("services.7.title"),
+    description: t("services.7.description"),
+    phones: [
+      {
+        src: "/services/mobile/wealthsimple-home.webp",
+        alt: "Wealthsimple home screen",
+        device: "iphone",
+      },
+      { src: "/services/mobile/megui-home.webp", alt: "Megui home screen", device: "iphone" },
+      { src: "/services/mobile/pesqbr-home.webp", alt: "PesqBr home screen", device: "android" },
+    ],
+  },
+  {
+    iconUrl: "/services/data-engineer-tools.svg",
+    cssClass: "col-span-12 md:col-span-12 bg-data-engineer",
+    title: t("services.6.title"),
+    description: t("services.6.description"),
+  },
+  {
+    iconUrl: "/services/ai-tools.svg",
+    cssClass: "col-span-12 md:col-span-12 bg-ai-tools",
+    title: t("services.5.title"),
+    description: t("services.5.description"),
+  },
+  {
+    iconUrl: "/services/wordpress-liferay.svg",
+    cssClass: "col-span-12 md:col-span-8 bg-wordpress",
+    title: t("services.1.title"),
+    description: t("services.1.description"),
+  },
+  {
+    iconUrl: "/services/google-analytics.svg",
+    cssClass: "col-span-12 md:col-span-4 bg-google-analytics",
+    title: t("services.2.title"),
+    description: t("services.2.description"),
+  },
+  {
+    iconUrl: "/services/retool.svg",
+    cssClass: "col-span-12 md:col-span-6 bg-retool",
+    title: t("services.3.title"),
+    description: t("services.3.description"),
+  },
+  {
+    iconUrl: "/services/custom-scripts.svg",
+    cssClass: "col-span-12 md:col-span-6 bg-custom-scripts",
+    title: t("services.4.title"),
+    description: t("services.4.description"),
+  },
 ];
 
 const workStepImages = [
-	'https://images.unsplash.com/photo-1741943092501-f892ec133a2c?auto=format&fit=crop&w=800&q=80',
-	'https://images.unsplash.com/photo-1676731820551-4b2988ae4e29?auto=format&fit=crop&w=800&q=80',
-	'https://images.unsplash.com/photo-1671869203911-cdaab14b9811?auto=format&fit=crop&w=800&q=80',
-	'https://images.unsplash.com/photo-1739346070480-ed95076f7bd3?auto=format&fit=crop&w=800&q=80',
+  "https://images.unsplash.com/photo-1741943092501-f892ec133a2c?auto=format&fit=crop&w=800&q=80",
+  "https://images.unsplash.com/photo-1676731820551-4b2988ae4e29?auto=format&fit=crop&w=800&q=80",
+  "https://images.unsplash.com/photo-1671869203911-cdaab14b9811?auto=format&fit=crop&w=800&q=80",
+  "https://images.unsplash.com/photo-1739346070480-ed95076f7bd3?auto=format&fit=crop&w=800&q=80",
 ];
 
 const workSteps = [
-	{
-		title: t('services.howIWork.step1.title'),
-		description: t('services.howIWork.step1.description'),
-		icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 15.803a7.5 7.5 0 0 0 10.607 0Z" /></svg>`,
-	},
-	{
-		title: t('services.howIWork.step2.title'),
-		description: t('services.howIWork.step2.description'),
-		icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" /></svg>`,
-	},
-	{
-		title: t('services.howIWork.step3.title'),
-		description: t('services.howIWork.step3.description'),
-		icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5" /></svg>`,
-	},
-	{
-		title: t('services.howIWork.step4.title'),
-		description: t('services.howIWork.step4.description'),
-		icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5A2.25 2.25 0 0 1 18 18.75h-2.25m-7.5-10.5H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375m-8.25-3 1.5 1.5 3-3.75" /></svg>`,
-	},
+  {
+    title: t("services.howIWork.step1.title"),
+    description: t("services.howIWork.step1.description"),
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 15.803a7.5 7.5 0 0 0 10.607 0Z" /></svg>`,
+  },
+  {
+    title: t("services.howIWork.step2.title"),
+    description: t("services.howIWork.step2.description"),
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" /></svg>`,
+  },
+  {
+    title: t("services.howIWork.step3.title"),
+    description: t("services.howIWork.step3.description"),
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5" /></svg>`,
+  },
+  {
+    title: t("services.howIWork.step4.title"),
+    description: t("services.howIWork.step4.description"),
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5A2.25 2.25 0 0 1 18 18.75h-2.25m-7.5-10.5H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375m-8.25-3 1.5 1.5 3-3.75" /></svg>`,
+  },
 ];
 ---
 
-<Layout title={t('services.title')} noindex={true} nofollow={true}>
-	<Header client:only='svelte' />
-	<main class='relative pbe-36 mx-auto max-w-5xl my-16 px-4'>
-		<h1
-			class='text-3xl leading-8 font-medium tracking-tight text-blue-800 sm:text-4xl mbs-10 animate-fade-in-up'
-		>
-			{t('services.title')}
-		</h1>
-		<p
-			class='text-foreground text-md mbs-2 lg:mbe-0 sm:text-base lg:text-lg text-blue-600 animate-fade-in-up'
-		>
-			{t('services.subtitle')}
-		</p>
+<Layout title={t("services.title")} noindex={true} nofollow={true}>
+  <Header client:only="svelte" />
+  <main class="relative pbe-36 mx-auto max-w-5xl my-16 px-4">
+    <h1 class="text-3xl leading-8 font-medium tracking-tight text-blue-800 sm:text-4xl mbs-10 animate-fade-in-up">
+      {t("services.title")}
+    </h1>
+    <p class="text-foreground text-md mbs-2 lg:mbe-0 sm:text-base lg:text-lg text-blue-600 animate-fade-in-up">
+      {t("services.subtitle")}
+    </p>
 
-		<div
-			class='container relative mx-auto grid grid-cols-1 md:grid-cols-12 gap-6 mbs-10 mbe-20 md:mbe-32 animate-fade-in-up'
-		>
-			{
-				services.map((s) => (
-					<div
-						class={`${s.cssClass} group relative overflow-hidden bg-white/80 ps-6 pbs-6 rounded-3xl hover:bg-blue-200 transition-colors ease-out duration-150`}
-					>
-						<div class={`flex flex-col relative ${s.phones ? 'md:h-[320px] md:w-1/2' : 'h-[320px]'}`}>
-							<div class='h-12 w-12 bg-white rounded-xl p-2 mbe-4 border border-solid border-slate-200'>
-								<img src={s.iconUrl} width='200' height='200' />
-							</div>
-							<h2 class='text-xl font-medium text-slate-800 mbe-1 pe-6'>
-								{s.title}
-							</h2>
-							<p class='text-sm md:text-base text-slate-800/80 pe-6'>
-								<Fragment set:html={s.description} />
-							</p>
-						</div>
-						{s.phones && (
-							<div class='relative h-64 mbs-6 me-6 md:absolute md:mbs-0 md:me-0 md:h-auto md:inset-be-0 md:end-6 md:inset-bs-10 md:w-[44%]'>
-								{s.phones.map((p, i) => (
-									<PhoneFrame
-										{...p}
-										class='absolute w-[34%] transition-transform duration-500 group-hover:-translate-y-3'
-										style={`inset-inline-start:${i * 31}%; inset-block-start:${[18, 0, 24][i]}%; rotate:${[-8, 0, 8][i]}deg; z-index:${i === 1 ? 2 : 1}`}
-									/>
-								))}
-							</div>
-						)}
-					</div>
-				))
-			}
-		</div>
+    <div class="container relative mx-auto grid grid-cols-1 md:grid-cols-12 gap-6 mbs-10 mbe-20 md:mbe-32 animate-fade-in-up">
+      {services.map((s) => (
+        <div
+          class={`${s.cssClass} group relative overflow-hidden bg-white/80 ps-6 pbs-6 rounded-3xl hover:bg-blue-200 transition-colors ease-out duration-150`}
+        >
+          <div class={`flex flex-col relative ${s.phones ? "md:h-[320px] md:w-1/2" : "h-[320px]"}`}>
+            <div class="h-12 w-12 bg-white rounded-xl p-2 mbe-4 border border-solid border-slate-200">
+              <img src={s.iconUrl} width="200" height="200" />
+            </div>
+            <h2 class="text-xl font-medium text-slate-800 mbe-1 pe-6">{s.title}</h2>
+            <p class="text-sm md:text-base text-slate-800/80 pe-6">
+              <Fragment set:html={s.description} />
+            </p>
+          </div>
+          {s.phones && (
+            <div class="relative h-64 mbs-6 me-6 md:absolute md:mbs-0 md:me-0 md:h-auto md:inset-be-0 md:end-6 md:inset-bs-10 md:w-[44%]">
+              {s.phones.map((p, i) => (
+                <PhoneFrame
+                  {...p}
+                  class="absolute w-[34%] transition-transform duration-500 group-hover:-translate-y-3"
+                  style={`inset-inline-start:${i * 31}%; inset-block-start:${[18, 0, 24][i]}%; rotate:${[-8, 0, 8][i]}deg; z-index:${i === 1 ? 2 : 1}`}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
 
-		<div
-			class='flex flex-col justify-center items-center mbe-16 md:my-32 slide-fade-in'
-		>
-			<p
-				class='md:w-3/4 mbe-6 text-center text-lg md:text-2xl text-blue-800 font-inclusive'
-			>
-				<Fragment set:html={t('services.subtitle.3')} />
-			</p>
-			<div
-				class='grid grid-cols-2 grid-rows-1 md:grid-cols-3 slide-fade-in gap-4'
-			>
-				{
-					customers.map((c) => (
-						<a
-							href={c.url}
-							title={c.title}
-							class='partner flex justify-center rounded-2xl px-4 py-8 align-middle bg-white/80'
-						>
-							<img
-								class='h-8 md:h-12'
-								src={c.imageUrl}
-								alt={c.title}
-								loading='lazy'
-								fetchpriority='low'
-							/>
-						</a>
-					))
-				}
-			</div>
-		</div>
+    <div class="flex flex-col justify-center items-center mbe-16 md:my-32 slide-fade-in">
+      <p class="md:w-3/4 mbe-6 text-center text-lg md:text-2xl text-blue-800 font-inclusive">
+        <Fragment set:html={t("services.subtitle.3")} />
+      </p>
+      <div class="grid grid-cols-2 grid-rows-1 md:grid-cols-3 slide-fade-in gap-4">
+        {customers.map((c) => (
+          <a
+            href={c.url}
+            title={c.title}
+            class="partner flex justify-center rounded-2xl px-4 py-8 align-middle bg-white/80"
+          >
+            <img
+              class="h-8 md:h-12"
+              src={c.imageUrl}
+              alt={c.title}
+              loading="lazy"
+              fetchpriority="low"
+            />
+          </a>
+        ))}
+      </div>
+    </div>
 
-		<!-- How I Work -->
-		<div class='flex flex-col justify-center items-center my-16 md:my-32'>
-			<h2
-				class='step-reveal md:w-3/4 mbe-1 text-center text-lg md:text-2xl text-blue-800 font-inclusive'
-			>
-				{t('services.howIWork.title')}
-			</h2>
-			<p class='step-reveal text-center text-blue-600 mbe-12 text-base md:text-lg'>
-				{t('services.howIWork.subtitle')}
-			</p>
+    <!-- How I Work -->
+    <div class="flex flex-col justify-center items-center my-16 md:my-32">
+      <h2 class="step-reveal md:w-3/4 mbe-1 text-center text-lg md:text-2xl text-blue-800 font-inclusive">
+        {t("services.howIWork.title")}
+      </h2>
+      <p class="step-reveal text-center text-blue-600 mbe-12 text-base md:text-lg">
+        {t("services.howIWork.subtitle")}
+      </p>
 
-			<div class='how-i-work-grid'>
-				<!-- Sticky image panel — desktop only -->
-				<div class='sticky-col step-reveal hidden md:block'>
-					<div class='sticky inset-bs-24'>
-						<div class='step-image-frame relative rounded-3xl overflow-clip shadow-2xl bg-slate-100'>
-							{workSteps.map((step, i) => (
-								<img
-									id={`step-img-${i}`}
-									src={workStepImages[i]}
-									alt={step.title}
-									class={`step-panel-img absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${i === 0 ? 'opacity-100' : 'opacity-0'}`}
-									loading={i === 0 ? 'eager' : 'lazy'}
-								/>
-							))}
-							<div class='absolute inset-0 bg-linear-to-t from-black/60 to-transparent pointer-events-none' />
-							<div class='absolute inset-be-5 inset-s-5 inset-e-5'>
-								<span id='step-counter' class='text-xs font-bold text-white/80 tracking-widest uppercase block mbe-1'>
-									Step 01 / {String(workSteps.length).padStart(2, '0')}
-								</span>
-								<p id='step-panel-title' class='text-white font-semibold text-sm leading-snug'>
-									{workSteps[0].title}
-								</p>
-							</div>
-						</div>
-					</div>
-				</div>
+      <div class="how-i-work-grid">
+        <!-- Sticky image panel — desktop only -->
+        <div class="sticky-col step-reveal hidden md:block">
+          <div class="sticky inset-bs-24">
+            <div class="step-image-frame relative rounded-3xl overflow-clip shadow-2xl bg-slate-100">
+              {workSteps.map((step, i) => (
+                <img
+                  id={`step-img-${i}`}
+                  src={workStepImages[i]}
+                  alt={step.title}
+                  class={`step-panel-img absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${i === 0 ? "opacity-100" : "opacity-0"}`}
+                  loading={i === 0 ? "eager" : "lazy"}
+                />
+              ))}
+              <div class="absolute inset-0 bg-linear-to-t from-black/60 to-transparent pointer-events-none" />
+              <div class="absolute inset-be-5 inset-s-5 inset-e-5">
+                <span
+                  id="step-counter"
+                  class="text-xs font-bold text-white/80 tracking-widest uppercase block mbe-1"
+                >
+                  Step 01 / {String(workSteps.length).padStart(2, "0")}
+                </span>
+                <p id="step-panel-title" class="text-white font-semibold text-sm leading-snug">
+                  {workSteps[0].title}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
 
-				<!-- Steps list -->
-				<div class='steps-col'>
-					{workSteps.map((step, i) => (
-						<div class='work-step step-reveal mbe-8 md:mbe-0' data-index={String(i)}>
-							<div class='md:hidden mbe-0 md:mbe-3 rounded-2xl overflow-clip step-mobile-img'>
-								<img
-									src={workStepImages[i]}
-									alt={step.title}
-									class='w-full h-full object-cover'
-									loading='lazy'
-								/>
-							</div>
-							<div class='step-card rounded-2xl px-5 py-4 transition-colors duration-300'>
-								<div class='flex items-center gap-3 mbe-2'>
-									<div class='step-icon-badge flex items-center justify-center h-7 w-7 rounded-full bg-blue-100 text-blue-500 shrink-0 transition-colors duration-300'>
-										<span class='h-4 w-4 step-icon'><Fragment set:html={step.icon} /></span>
-									</div>
-								<h3 class='step-title text-base font-semibold text-slate-700 transition-colors duration-300'>
-									{step.title}
-								</h3>
-							</div>
-								<p class='text-base text-slate-600 leading-relaxed'>
-									<Fragment set:html={step.description} />
-								</p>
-							</div>
-							{i < workSteps.length - 1 && (
-								<div class='h-px bg-slate-100 mx-5' />
-							)}
-						</div>
-					))}
-				</div>
-			</div>
+        <!-- Steps list -->
+        <div class="steps-col">
+          {workSteps.map((step, i) => (
+            <div class="work-step step-reveal mbe-8 md:mbe-0" data-index={String(i)}>
+              <div class="md:hidden mbe-0 md:mbe-3 rounded-2xl overflow-clip step-mobile-img">
+                <img
+                  src={workStepImages[i]}
+                  alt={step.title}
+                  class="w-full h-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+              <div class="step-card rounded-2xl px-5 py-4 transition-colors duration-300">
+                <div class="flex items-center gap-3 mbe-2">
+                  <div class="step-icon-badge flex items-center justify-center h-7 w-7 rounded-full bg-blue-100 text-blue-500 shrink-0 transition-colors duration-300">
+                    <span class="h-4 w-4 step-icon">
+                      <Fragment set:html={step.icon} />
+                    </span>
+                  </div>
+                  <h3 class="step-title text-base font-semibold text-slate-700 transition-colors duration-300">
+                    {step.title}
+                  </h3>
+                </div>
+                <p class="text-base text-slate-600 leading-relaxed">
+                  <Fragment set:html={step.description} />
+                </p>
+              </div>
+              {i < workSteps.length - 1 && <div class="h-px bg-slate-100 mx-5" />}
+            </div>
+          ))}
+        </div>
+      </div>
 
-			<div class='step-reveal flex justify-center mbs-16'>
-				<blockquote class='how-i-work-cta relative max-w-xl text-center px-10 py-6 rounded-3xl'>
-					<span class='quote-mark font-newsreader italic' aria-hidden='true'>“</span>
-					<p class='text-lg md:text-xl text-blue-800 font-inclusive italic leading-relaxed'>
-						{t('services.howIWork.cta')}
-					</p>
-				</blockquote>
-			</div>
-		</div>
+      <div class="step-reveal flex justify-center mbs-16">
+        <blockquote class="how-i-work-cta relative max-w-xl text-center px-10 py-6 rounded-3xl">
+          <span class="quote-mark font-newsreader italic" aria-hidden="true">
+            “
+          </span>
+          <p class="text-lg md:text-xl text-blue-800 font-inclusive italic leading-relaxed">
+            {t("services.howIWork.cta")}
+          </p>
+        </blockquote>
+      </div>
+    </div>
 
-		<div
-			class='flex flex-col justify-center items-center my-16 md:my-32 slide-fade-in'
-		>
-			<p
-				class='md:w-3/4 mbe-6 text-center text-lg md:text-2xl text-blue-800 font-inclusive'
-			>
-				<Fragment set:html={t('services.subtitle.2')} />
-			</p>
-			<ContactModal />
-		</div>
-		<Contact />
-	</main>
+    <div class="flex flex-col justify-center items-center my-16 md:my-32 slide-fade-in">
+      <p class="md:w-3/4 mbe-6 text-center text-lg md:text-2xl text-blue-800 font-inclusive">
+        <Fragment set:html={t("services.subtitle.2")} />
+      </p>
+      <ContactModal />
+    </div>
+    <Contact />
+  </main>
 </Layout>
 <style>
-	.bg-wordpress {
-		background-image: url(/services/sites-portals-wordpress-liferay.webp);
-		background-repeat: no-repeat;
-		background-position: 50% bottom;
-		background-size: contain;
-	}
+  .bg-wordpress {
+    background-image: url(/services/sites-portals-wordpress-liferay.webp);
+    background-repeat: no-repeat;
+    background-position: 50% bottom;
+    background-size: contain;
+  }
 
-    .bg-ai-tools, .bg-data-engineer {
-		background-image: url(/services/ai-convert.webp);
-		background-repeat: no-repeat;
-		background-position: 100% 270px;
-		background-size: 100%;
-        height: 420px;
-		p {
-			width: 100%;
-		}
-	}
+  .bg-ai-tools,
+  .bg-data-engineer {
+    background-image: url(/services/ai-convert.webp);
+    background-repeat: no-repeat;
+    background-position: 100% 270px;
+    background-size: 100%;
+    height: 420px;
+    p {
+      width: 100%;
+    }
+  }
 
+  .bg-data-engineer {
+    background-image: url(/services/data-engineer.webp);
+  }
+
+  .bg-google-analytics {
+    background-image: url(/services/google-analytics-background.webp);
+    background-repeat: no-repeat;
+    background-position: 100% 220px;
+    background-size: 90%;
+  }
+  .bg-retool {
+    background-image: url(/services/retool-background.webp);
+    background-repeat: no-repeat;
+    background-position: 100% 260px;
+    background-size: 90%;
+  }
+  .bg-custom-scripts {
+    background-image: url(/services/custom-scripts.webp);
+    background-repeat: no-repeat;
+    background-position: 100% 220px;
+    background-size: 90%;
+  }
+  @media (min-width: 640px) {
+    .bg-wordpress {
+      background-position: 50% 180px;
+    }
+
+    .bg-ai-tools,
     .bg-data-engineer {
-		background-image: url(/services/data-engineer.webp);
-	}
+      background-position: 50% bottom;
+
+      p {
+        width: 100%;
+      }
+    }
+
+    .bg-retool,
+    .bg-google-analytics {
+      background-position: 100% 190px;
+    }
+
+    .bg-custom-scripts {
+      background-position: 100% 190px;
+    }
+  }
+  @media (min-width: 768px) {
+    .bg-wordpress {
+      background-position: 50% 200px;
+    }
+
+    .bg-ai-tools,
+    .bg-data-engineer {
+      background-position: 100% bottom;
+      background-size: 60%;
+
+      h2,
+      p {
+        width: 50%;
+      }
+    }
+
+    .bg-retool {
+      background-position: 100% 220px;
+      background-size: 90%;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .bg-wordpress {
+      background-position: 50% 200px;
+    }
+
+    .bg-ai-tools,
+    .bg-data-engineer {
+      background-position: 100% 0;
+      background-size: 60%;
+      p {
+        width: 50%;
+      }
+    }
 
     .bg-google-analytics {
-		background-image: url(/services/google-analytics-background.webp);
-		background-repeat: no-repeat;
-		background-position: 100% 220px;
-		background-size: 90%;
-	}
-	.bg-retool {
-		background-image: url(/services/retool-background.webp);
-		background-repeat: no-repeat;
-		background-position: 100% 260px;
-		background-size: 90%;
-	}
-	.bg-custom-scripts {
-		background-image: url(/services/custom-scripts.webp);
-		background-repeat: no-repeat;
-		background-position: 100% 220px;
-		background-size: 90%;
-	}
-	@media (min-width: 640px) {
-		.bg-wordpress {
-			background-position: 50% 180px;
-		}
+      background-position: 100% 220px;
+    }
 
-        .bg-ai-tools, .bg-data-engineer {
-            background-position: 50% bottom;
+    .bg-retool {
+      background-position: 100% 190px;
+    }
+  }
 
-            p {
-                width: 100%;
-            }
-        }
+  .partner {
+    filter: grayscale(100%);
+    &:hover {
+      filter: none;
+    }
+  }
 
-        .bg-retool, .bg-google-analytics {
-            background-position: 100% 190px;
-        }
+  .step-bubble {
+    box-shadow: 0 0 0 4px var(--color-blue-100);
+  }
 
-        .bg-custom-scripts {
-            background-position: 100% 190px;
-        }
-	}
-	@media (min-width: 768px) {
-		.bg-wordpress {
-			background-position: 50% 200px;
-		}
+  @keyframes step-slide-in {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 
-        .bg-ai-tools, .bg-data-engineer {
-            background-position: 100% bottom;
-		    background-size: 60%;
-            
-            h2,p {
-                width: 50%;
-            }
-        }
+  @media (prefers-reduced-motion: no-preference) {
+    /* Each block rises in as it enters the viewport, so the section reveals step by step. */
+    .step-reveal {
+      animation: step-slide-in linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 90%;
+    }
+  }
 
-        .bg-retool {
-            background-position: 100% 220px;
-            background-size: 90%;
-        }
-	}
+  .step-icon svg {
+    width: 100%;
+    height: 100%;
+  }
 
-	@media (min-width: 1024px) {
-		.bg-wordpress {
-			background-position: 50% 200px;
-		}
+  .quote-mark {
+    position: absolute;
+    top: -0.5rem;
+    left: 1.25rem;
+    font-size: 5rem;
+    line-height: 1;
+    color: var(--color-blue-200);
+    font-family: Georgia, serif;
+    pointer-events: none;
+    user-select: none;
+  }
 
-        .bg-ai-tools, .bg-data-engineer {
-            background-position: 100% 0;
-		    background-size: 60%;
-            p {
-                width: 50%;
-            }
-        }
-
-        .bg-google-analytics {
-            background-position: 100% 220px;
-        }
-
-        .bg-retool {
-            background-position: 100% 190px;
-        }
-	}
-
-	.partner {
-		filter: grayscale(100%);
-		&:hover {
-			filter: none;
-		}
-	}
-
-	.step-bubble {
-		box-shadow: 0 0 0 4px var(--color-blue-100);
-	}
-
-	@keyframes step-slide-in {
-		from {
-			opacity: 0;
-			transform: translateY(20px);
-		}
-		to {
-			opacity: 1;
-			transform: translateY(0);
-		}
-	}
-
-	@media (prefers-reduced-motion: no-preference) {
-		/* Each block rises in as it enters the viewport, so the section reveals step by step. */
-		.step-reveal {
-			animation: step-slide-in linear both;
-			animation-timeline: view();
-			animation-range: entry 10% entry 90%;
-		}
-	}
-
-	.step-icon svg {
-		width: 100%;
-		height: 100%;
-	}
-
-	.quote-mark {
-		position: absolute;
-		top: -0.5rem;
-		left: 1.25rem;
-		font-size: 5rem;
-		line-height: 1;
-		color: var(--color-blue-200);
-		font-family: Georgia, serif;
-		pointer-events: none;
-		user-select: none;
-	}
-
-	/* How I Work — two-column sticky layout */
-	.how-i-work-grid {
-		display: grid;
-		grid-template-columns: 1fr;
-		gap: 1.5rem;
-	}
-	@media (min-width: 768px) {
-		.how-i-work-grid {
-			grid-template-columns: 1fr 1fr;
-			gap: 3rem;
-			align-items: start;
-		}
-	}
-	.step-image-frame {
-		aspect-ratio: 3 / 4;
-	}
-	.step-mobile-img {
-		aspect-ratio: 16 / 9;
-	}
-	.step-card.is-active {
-		background-color: color-mix(in oklch, var(--color-blue-50) 80%, transparent);
-	}
-	.step-card.is-active .step-title {
-		color: var(--color-blue-700);
-	}
-	.step-card.is-active .step-num-badge {
-		color: var(--color-blue-600);
-	}
-	.step-card.is-active .step-icon-badge {
-		background-color: var(--color-blue-600);
-		color: white;
-	}
+  /* How I Work — two-column sticky layout */
+  .how-i-work-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  @media (min-width: 768px) {
+    .how-i-work-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+  }
+  .step-image-frame {
+    aspect-ratio: 3 / 4;
+  }
+  .step-mobile-img {
+    aspect-ratio: 16 / 9;
+  }
+  .step-card.is-active {
+    background-color: color-mix(in oklch, var(--color-blue-50) 80%, transparent);
+  }
+  .step-card.is-active .step-title {
+    color: var(--color-blue-700);
+  }
+  .step-card.is-active .step-num-badge {
+    color: var(--color-blue-600);
+  }
+  .step-card.is-active .step-icon-badge {
+    background-color: var(--color-blue-600);
+    color: white;
+  }
 </style>
 
 <script>
-	const steps = document.querySelectorAll<HTMLElement>('.work-step');
-	const panelImgs = document.querySelectorAll<HTMLElement>('.step-panel-img');
-	const counterEl = document.getElementById('step-counter');
-	const panelTitleEl = document.getElementById('step-panel-title');
-	const total = steps.length;
+  const steps = document.querySelectorAll<HTMLElement>(".work-step");
+  const panelImgs = document.querySelectorAll<HTMLElement>(".step-panel-img");
+  const counterEl = document.getElementById("step-counter");
+  const panelTitleEl = document.getElementById("step-panel-title");
+  const total = steps.length;
 
-	function activate(index: number): void {
-		steps.forEach((step, i) => {
-			step.querySelector('.step-card')?.classList.toggle('is-active', i === index);
-		});
-		panelImgs.forEach((img, i) => {
-			img.classList.toggle('opacity-0', i !== index);
-			img.classList.toggle('opacity-100', i === index);
-		});
-		if (counterEl) {
-			counterEl.textContent = `Step ${String(index + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
-		}
-		if (panelTitleEl) {
-			panelTitleEl.textContent = steps[index]?.querySelector('.step-title')?.textContent ?? '';
-		}
-	}
+  function activate(index: number): void {
+    steps.forEach((step, i) => {
+      step.querySelector(".step-card")?.classList.toggle("is-active", i === index);
+    });
+    panelImgs.forEach((img, i) => {
+      img.classList.toggle("opacity-0", i !== index);
+      img.classList.toggle("opacity-100", i === index);
+    });
+    if (counterEl) {
+      counterEl.textContent = `Step ${String(index + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+    }
+    if (panelTitleEl) {
+      panelTitleEl.textContent = steps[index]?.querySelector(".step-title")?.textContent ?? "";
+    }
+  }
 
-	steps.forEach((step) => {
-		step.addEventListener('mouseenter', () => {
-			activate(Number(step.dataset.index));
-		});
-	});
+  steps.forEach((step) => {
+    step.addEventListener("mouseenter", () => {
+      activate(Number(step.dataset.index));
+    });
+  });
 
-	activate(0);
+  activate(0);
 </script>

@@ -1,97 +1,191 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>D · Publish flow, detailed props</title>
-<style>
-  body { margin: 0; font: 15px/1.5 ui-sans-serif, system-ui, sans-serif; color: #171717; background: transparent; }
-  main { margin: 0; }
-  h1 { font-size: 22px; margin: 0 0 18px; letter-spacing: -0.03em; font-weight: 500; }
-  .card { background: #fff; border: 1px solid #eaeaea; border-radius: 12px; }
-  svg { display: block; width: 100%; height: auto; }
-  .part > g { transition: opacity .35s; }
-  .part .c { opacity: 0; }
-  .part.on .c { opacity: 1; }
-  .part.on .g { opacity: 0; }
-  .lbl { font: 500 9px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #4d4d4d; }
-  .lbl.b { fill: #171717; }
-  .pill { fill: #fff; stroke: #eaeaea; stroke-width: .6; }
-  .lead { stroke: #a1a1a1; stroke-width: .6; fill: none; }
-  .bub rect, .bub path { fill: #f35815; }
-</style>
-</head>
-<body>
-<main>
-  <div class="card"><svg id="d" viewBox="-30 20 540 330"></svg></div>
-</main>
-<script src="parts.js"></script>
-<script>
-const svg = document.getElementById("d"), A = ANCH, NS = "http://www.w3.org/2000/svg";
-const defs = [PARTS.floor.defs];
-const add = (html, cls) => { const g = document.createElementNS(NS, "g"); if (cls) g.setAttribute("class", cls); g.innerHTML = html; svg.appendChild(g); return g; };
-const part = name => {
-  const p = PARTS[name]; defs.push(p.grey.defs, p.coral.defs);
-  return add(`<g class="g">${p.grey.body}</g><g class="c">${p.coral.body}</g>`, "part");
-};
-add(PARTS.floor.body);
-const agent = part("agent"), worker = part("worker"), worker2 = part("worker2"), db = part("db"), bucket = part("bucket"), team = part("team");
-const page = part("page"); page.classList.add("on");
-add(`<defs>${defs.join("")}</defs>`);
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>D · Publish flow, detailed props</title>
+    <style>
+      body {
+        margin: 0;
+        font:
+          15px/1.5 ui-sans-serif,
+          system-ui,
+          sans-serif;
+        color: #171717;
+        background: transparent;
+      }
+      main {
+        margin: 0;
+      }
+      h1 {
+        font-size: 22px;
+        margin: 0 0 18px;
+        letter-spacing: -0.03em;
+        font-weight: 500;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid #eaeaea;
+        border-radius: 12px;
+      }
+      svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .part > g {
+        transition: opacity 0.35s;
+      }
+      .part .c {
+        opacity: 0;
+      }
+      .part.on .c {
+        opacity: 1;
+      }
+      .part.on .g {
+        opacity: 0;
+      }
+      .lbl {
+        font:
+          500 9px ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+        fill: #4d4d4d;
+      }
+      .lbl.b {
+        fill: #171717;
+      }
+      .pill {
+        fill: #fff;
+        stroke: #eaeaea;
+        stroke-width: 0.6;
+      }
+      .lead {
+        stroke: #a1a1a1;
+        stroke-width: 0.6;
+        fill: none;
+      }
+      .bub rect,
+      .bub path {
+        fill: #f35815;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="card"><svg id="d" viewBox="-30 20 540 330"></svg></div>
+    </main>
+    <script src="parts.js"></script>
+    <script>
+      const svg = document.getElementById("d"),
+        A = ANCH,
+        NS = "http://www.w3.org/2000/svg";
+      const defs = [PARTS.floor.defs];
+      const add = (html, cls) => {
+        const g = document.createElementNS(NS, "g");
+        if (cls) g.setAttribute("class", cls);
+        g.innerHTML = html;
+        svg.appendChild(g);
+        return g;
+      };
+      const part = (name) => {
+        const p = PARTS[name];
+        defs.push(p.grey.defs, p.coral.defs);
+        return add(`<g class="g">${p.grey.body}</g><g class="c">${p.coral.body}</g>`, "part");
+      };
+      add(PARTS.floor.body);
+      const agent = part("agent"),
+        worker = part("worker"),
+        worker2 = part("worker2"),
+        db = part("db"),
+        bucket = part("bucket"),
+        team = part("team");
+      const page = part("page");
+      page.classList.add("on");
+      add(`<defs>${defs.join("")}</defs>`);
 
-const label = ([x, y], text, dx, dy, bold) => {
-  const end = x + dx, anchor = dx < 0 ? "end" : "start";
-  add(`<path class="lead" d="M${x},${y} L${x + dx * 0.7},${y + dy} L${end},${y + dy}"/>` +
-      `<text class="lbl${bold ? " b" : ""}" x="${end + (dx < 0 ? -4 : 4)}" y="${y + dy + 3}" text-anchor="${anchor}">${text}</text>`);
-  const t = svg.lastChild.querySelector("text"), b = t.getBBox();
-  const r = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-  Object.entries({ x: b.x - 4, y: b.y - 2, width: b.width + 8, height: b.height + 4, rx: 4, class: "pill" }).forEach(([k, v]) => r.setAttribute(k, v));
-  t.before(r);
-  return t;
-};
-label(A.agent, "Agent", -60, -40, true);
-label(A.worker, "Worker", 30, -40, true);
-label(A.worker2, "public + private host", 24, -34);
-label(A.db, "D1 · metadata, comments", -40, -50, true);
-const vlbl = label(A.bucket, "R2 · HTML + images v1", -40, 70, true);
-label(A.team, "Browser", 50, 30, true);
-const bub = add(`<g class="bub"><rect x="0" y="-16" width="22" height="14" rx="4"/><path d="M4,-3 l0,5 l5,-5z"/>` +
-  [0, 1, 2].map(i => `<circle cx="${6 + i * 5}" cy="-9" r="1.3" fill="#fff"/>`).join("") + `</g>`);
-bub.setAttribute("transform", `translate(${A.team[0] + 4},${A.team[1] - 22})`);
+      const label = ([x, y], text, dx, dy, bold) => {
+        const end = x + dx,
+          anchor = dx < 0 ? "end" : "start";
+        add(
+          `<path class="lead" d="M${x},${y} L${x + dx * 0.7},${y + dy} L${end},${y + dy}"/>` +
+            `<text class="lbl${bold ? " b" : ""}" x="${end + (dx < 0 ? -4 : 4)}" y="${y + dy + 3}" text-anchor="${anchor}">${text}</text>`,
+        );
+        const t = svg.lastChild.querySelector("text"),
+          b = t.getBBox();
+        const r = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        Object.entries({
+          x: b.x - 4,
+          y: b.y - 2,
+          width: b.width + 8,
+          height: b.height + 4,
+          rx: 4,
+          class: "pill",
+        }).forEach(([k, v]) => r.setAttribute(k, v));
+        t.before(r);
+        return t;
+      };
+      label(A.agent, "Agent", -60, -40, true);
+      label(A.worker, "Worker", 30, -40, true);
+      label(A.worker2, "public + private host", 24, -34);
+      label(A.db, "D1 · metadata, comments", -40, -50, true);
+      const vlbl = label(A.bucket, "R2 · HTML + images v1", -40, 70, true);
+      label(A.team, "Browser", 50, 30, true);
+      const bub = add(
+        `<g class="bub"><rect x="0" y="-16" width="22" height="14" rx="4"/><path d="M4,-3 l0,5 l5,-5z"/>` +
+          [0, 1, 2].map((i) => `<circle cx="${6 + i * 5}" cy="-9" r="1.3" fill="#fff"/>`).join("") +
+          `</g>`,
+      );
+      bub.setAttribute("transform", `translate(${A.team[0] + 4},${A.team[1] - 22})`);
 
-const seg = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
-const ease = t => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
-const hop = (from, to, s, lift) => {
-  const x = from[0] + (to[0] - from[0]) * s - A.page0[0];
-  const y = from[1] + (to[1] - from[1]) * s - Math.sin(Math.PI * s) * lift - A.page0[1];
-  page.setAttribute("transform", `translate(${x.toFixed(1)},${y.toFixed(1)})`);
-};
-const on = (g, v) => g.classList.toggle("on", !!v);
-let n = 1, last = 0;
-function update(t) {
-  if (t < last) n = n % 9 + 1;
-  last = t;
-  on(agent, t < 0.2);
-  const legs = [[A.agent, A.worker, 0.12, 0.32, 50], [A.worker, A.bucket, 0.42, 0.58, 30], [A.bucket, A.team, 0.68, 0.84, 50]];
-  const leg = legs.find(([, , a, b]) => t >= a && t <= b);
-  page.style.opacity = leg ? 1 : 0;
-  if (leg) hop(leg[0], leg[1], ease(seg(t, leg[2], leg[3])), leg[4]);
-  on(worker, t > 0.3 && t < 0.46); on(worker2, t > 0.3 && t < 0.46);
-  on(bucket, t > 0.56 && t < 0.72); on(db, t > 0.6 && t < 0.72);
-  vlbl.textContent = `R2 · HTML + images v${t > 0.58 ? n + 1 : n}`;
-  on(team, t > 0.82);
-  const s = seg(t, 0.88, 0.92);
-  bub.style.opacity = s; bub.firstChild.style.transform = "";
-}
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const frozen = new URLSearchParams(location.search).get("t");
-update(frozen !== null ? +frozen : 0.95);
-if (!reduce && frozen === null) {
-  let vis = false, t0 = performance.now();
-  new IntersectionObserver(([e]) => { vis = e.isIntersecting; }).observe(svg);
-  const tick = now => { if (vis) update(((now - t0) % 8000) / 8000); requestAnimationFrame(tick); };
-  requestAnimationFrame(tick);
-}
-</script>
-</body>
+      const seg = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+      const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
+      const hop = (from, to, s, lift) => {
+        const x = from[0] + (to[0] - from[0]) * s - A.page0[0];
+        const y = from[1] + (to[1] - from[1]) * s - Math.sin(Math.PI * s) * lift - A.page0[1];
+        page.setAttribute("transform", `translate(${x.toFixed(1)},${y.toFixed(1)})`);
+      };
+      const on = (g, v) => g.classList.toggle("on", !!v);
+      let n = 1,
+        last = 0;
+      function update(t) {
+        if (t < last) n = (n % 9) + 1;
+        last = t;
+        on(agent, t < 0.2);
+        const legs = [
+          [A.agent, A.worker, 0.12, 0.32, 50],
+          [A.worker, A.bucket, 0.42, 0.58, 30],
+          [A.bucket, A.team, 0.68, 0.84, 50],
+        ];
+        const leg = legs.find(([, , a, b]) => t >= a && t <= b);
+        page.style.opacity = leg ? 1 : 0;
+        if (leg) hop(leg[0], leg[1], ease(seg(t, leg[2], leg[3])), leg[4]);
+        on(worker, t > 0.3 && t < 0.46);
+        on(worker2, t > 0.3 && t < 0.46);
+        on(bucket, t > 0.56 && t < 0.72);
+        on(db, t > 0.6 && t < 0.72);
+        vlbl.textContent = `R2 · HTML + images v${t > 0.58 ? n + 1 : n}`;
+        on(team, t > 0.82);
+        const s = seg(t, 0.88, 0.92);
+        bub.style.opacity = s;
+        bub.firstChild.style.transform = "";
+      }
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const frozen = new URLSearchParams(location.search).get("t");
+      update(frozen !== null ? +frozen : 0.95);
+      if (!reduce && frozen === null) {
+        let vis = false,
+          t0 = performance.now();
+        new IntersectionObserver(([e]) => {
+          vis = e.isIntersecting;
+        }).observe(svg);
+        const tick = (now) => {
+          if (vis) update(((now - t0) % 8000) / 8000);
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+    </script>
+  </body>
 </html>
