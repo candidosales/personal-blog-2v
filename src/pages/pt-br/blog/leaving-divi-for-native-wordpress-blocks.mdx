@@ -3,7 +3,7 @@ layout: ../../../layouts/MarkdownPostLayout.astro
 title: "Troquei o Divi por blocos nativos do WordPress, e ninguém percebeu"
 pubDate: 2026-12-19
 author: "Candido Gomes"
-description: "Como pedi ao Claude para estudar se um site em Divi podia virar um tema de blocos sem dependências, e como publicamos uma cópia idêntica em um dia, com 94,5% de blocos nativos e dez plugins a menos."
+description: "Como pedi ao Claude para estudar se um site em Divi podia virar um tema de blocos sem dependências, e como publicamos uma cópia idêntica em um dia, com zero blocos criados do zero e dez plugins a menos."
 image:
   url: "/blog/leaving-divi-for-native-wordpress-blocks/thumbnail.webp"
   alt: "Uma torre emaranhada de plugins virando uma pilha organizada de blocos nativos"
@@ -106,11 +106,13 @@ O conteúdo tem 2.528 blocos:
 
 | Tipo                                         | Blocos | %     |
 | -------------------------------------------- | ------ | ----- |
-| Bloco nativo do WordPress, sem nada extra    | 2.389  | 94,5% |
-| Bloco nativo com classe CSS própria (`gp-*`) | 131    | 5,2%  |
+| Bloco nativo do WordPress, sem nada extra    | 1.732  | 68,5% |
+| Bloco nativo com classe CSS do tema          | 788    | 31,2% |
 | Bloco HTML (iframe do Doctoralia, ícones)    | 7      | 0,3%  |
 | Shortcode (formulário de depoimento)         | 1      | 0,04% |
 | Bloco criado do zero                         | 0      | 0%    |
+
+A maioria das 788 classes veio da conversão do Divi: tamanhos de fonte por módulo e espaçamentos de tablet e celular, que os blocos do core ainda não expressam. A próxima seção lista o que faltou.
 
 O tema inteiro tem 597 linhas de CSS, 287 linhas de `theme.json` e 77 linhas de PHP.
 
@@ -137,7 +139,41 @@ Os temas antigos e o backup dos plugins ficam no servidor por 30 dias antes de s
 
 O motivo de eu nunca ter saído do construtor era o custo: reescrever um site à mão, página por página, para terminar com o mesmo site. Esse custo acabou. O trabalho que sobrou para mim foi decidir o que significa "pronto" e conferir que era verdade.
 
-O WordPress já tinha as peças nativas. Faltava tempo para migrar para elas.
+O WordPress já tinha a maior parte das peças nativas. Faltava tempo para migrar para elas.
+
+## O que o core do WordPress poderia ter
+
+Tudo o que o tema precisou construir por conta própria aponta uma lacuna no core. Deixo aqui como feedback para as próximas versões do WordPress. Conferi cada item no WordPress 7.2, a versão que o site roda, e no plugin Gutenberg.
+
+Blocos que não existem no core:
+
+| Faltou                                    | O que fizemos                                                    |
+| ----------------------------------------- | ---------------------------------------------------------------- |
+| Divisores de seção (ondas)                | CSS com SVG de fundo                                             |
+| Carrossel / slider                        | Um estilo de bloco e um script pequeno                           |
+| Grade masonry                             | Um script que reorganiza os cards do blog                        |
+| Elemento flutuante (`position: fixed`)    | Um grupo e CSS; o core só documenta "sticky"                     |
+| Embed de qualquer iframe                  | Bloco HTML; o bloco Embed só aceita provedores oEmbed            |
+| Bloco de formulário estável               | Um plugin pequeno e um shortcode                                 |
+
+Controles que faltam em blocos que já existem:
+
+| Faltou                                          | O que fizemos                                        |
+| ----------------------------------------------- | ---------------------------------------------------- |
+| Espaçamento por tamanho de tela (tablet, celular) | Classes com media queries e `!important`. O WordPress 7.0 só esconde blocos por tamanho de tela; estilos por tamanho de tela ainda estão no plugin Gutenberg |
+| Recorte de imagem por tamanho de tela           | Um mapa em JSON e um filtro na imagem destacada      |
+| Parallax de verdade                             | CSS próprio; o fundo fixo do bloco Capa é outra coisa |
+| Resumo por número de caracteres                 | Um filtro; o core conta palavras                     |
+| Posts por página diferentes por template        | `pre_get_posts`; o Query Loop herdado usa o valor global |
+| Item ativo para links personalizados do menu    | Um filtro nos blocos de navegação                    |
+| Textos e placeholders do formulário de comentários | Filtros `comment_form_*`                          |
+
+Ferramentas de migração que não existem:
+
+- **Um conversor de construtor para blocos.** O projeto oficial Data Liberation tem guias manuais para Divi, Elementor e WPBakery, e uma ferramenta parcial para Divi que converte alguns shortcodes. Nada converte um site inteiro. Escrevemos um conversor de 284 linhas.
+- **Validação de blocos pela linha de comando.** O WP-CLI não diz se um bloco está inválido. Só abrindo o editor num navegador.
+
+Três pesam mais: espaçamento por tamanho de tela (explica a maior parte dos 31% de blocos com classe do tema), um conversor de construtor completo e validação de blocos pela linha de comando. Com isso no core, a próxima migração precisa de bem menos CSS e quase nenhum `functions.php`.
 
 ## Takeaway: o que isso pode mudar
 
