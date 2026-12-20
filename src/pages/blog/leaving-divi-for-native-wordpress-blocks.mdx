@@ -3,7 +3,7 @@ layout: ../../layouts/MarkdownPostLayout.astro
 title: "I left Divi for native WordPress blocks, and nobody noticed"
 pubDate: 2026-12-19
 author: "Candido Gomes"
-description: "How I asked Claude to study whether a Divi site could become a dependency-free block theme, and how we shipped a pixel-identical copy in one day with 94.5% native blocks and ten fewer plugins."
+description: "How I asked Claude to study whether a Divi site could become a dependency-free block theme, and how we shipped a pixel-identical copy in one day with zero custom blocks and ten fewer plugins."
 image:
   url: "/blog/leaving-divi-for-native-wordpress-blocks/thumbnail.webp"
   alt: "A tangled tower of plugins turning into a tidy stack of native blocks"
@@ -106,11 +106,13 @@ The content has 2,528 blocks:
 
 | Type                                         | Blocks | %     |
 | -------------------------------------------- | ------ | ----- |
-| Native WordPress block, nothing extra        | 2,389  | 94.5% |
-| Native block with a theme CSS class (`gp-*`) | 131    | 5.2%  |
+| Native WordPress block, nothing extra        | 1,732  | 68.5% |
+| Native block with a theme CSS class          | 788    | 31.2% |
 | HTML block (Doctoralia iframe, icons)        | 7      | 0.3%  |
 | Shortcode (patient feedback form)            | 1      | 0.04% |
 | Block built from scratch                     | 0      | 0%    |
+
+Most of the 788 classes came from the Divi conversion: Divi's per-module font sizes and its tablet and phone spacing, which core blocks cannot express yet. The next section lists what was missing.
 
 The whole theme is 597 lines of CSS, 287 lines of `theme.json` and 77 lines of PHP.
 
@@ -137,7 +139,43 @@ The old themes and the plugin backup stay on the server for 30 days before delet
 
 The reason I never left the page builder was cost: rewriting a site by hand, page by page, to end up with the same site. That cost is gone. The work that was left for me was deciding what "done" means and checking that it was true.
 
-WordPress already had the native pieces. What was missing was the time to move to them.
+WordPress already had most of the native pieces. What was missing was the time to move to them.
+
+## What WordPress core could add
+
+Everything the theme had to build by itself points to a gap in core. I list them here as feedback for the next WordPress releases. Some may already be on the roadmap.
+
+Blocks that do not exist in core:
+
+| Missing                                   | What we did                                                    |
+| ----------------------------------------- | -------------------------------------------------------------- |
+| Icon block                                | Icons drawn with CSS `mask` and SVG, on 19 WhatsApp buttons    |
+| Section shape dividers (waves)            | CSS with SVG backgrounds                                       |
+| Carousel / slider                         | A block style plus a small script                              |
+| Masonry grid                              | A script that rearranges the blog cards                        |
+| Floating element (`position: fixed`)      | A group plus CSS; core only has "sticky"                       |
+| Embed for any iframe                      | HTML block; the Embed block only accepts oEmbed providers      |
+| Stable form block                         | A small plugin plus a shortcode                                |
+
+Controls missing on blocks that already exist:
+
+| Missing                                         | What we did                                         |
+| ----------------------------------------------- | --------------------------------------------------- |
+| Spacing per breakpoint (tablet, phone)          | Classes with media queries and `!important`         |
+| Image crop per breakpoint (art direction)       | A JSON map plus a filter on the featured image      |
+| Real parallax                                   | Custom CSS; Cover's fixed background is different   |
+| Excerpt length in characters                    | A filter; core counts words                         |
+| Posts per page per template                     | `pre_get_posts`; an inherited Query Loop uses the global value |
+| Active state for custom menu links              | A filter on the navigation blocks                   |
+| Comment form labels and placeholders            | `comment_form_*` filters                            |
+
+Migration tooling that does not exist:
+
+- **A builder-to-blocks converter.** There is no official path from Divi, Elementor or WPBakery. We wrote a 284-line converter.
+- **Block validation from the command line.** WP-CLI cannot tell if a block is invalid. Only opening the editor in a browser does.
+- **Attachments in Playground imports.** The WXR import skips images, so the uploads folder had to be copied by hand.
+
+Three of these weigh the most: spacing per breakpoint (it explains most of the 31% of blocks with a theme class), a builder converter, and an icon block. With those in core, the next migration needs much less CSS and almost no `functions.php`.
 
 ## Takeaway: what this can change
 
