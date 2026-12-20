@@ -143,17 +143,16 @@ O WordPress já tinha a maior parte das peças nativas. Faltava tempo para migra
 
 ## O que o core do WordPress poderia ter
 
-Tudo o que o tema precisou construir por conta própria aponta uma lacuna no core. Deixo aqui como feedback para as próximas versões do WordPress. Algumas podem já estar no roadmap.
+Tudo o que o tema precisou construir por conta própria aponta uma lacuna no core. Deixo aqui como feedback para as próximas versões do WordPress. Conferi cada item no WordPress 7.2, a versão que o site roda, e no plugin Gutenberg.
 
 Blocos que não existem no core:
 
 | Faltou                                    | O que fizemos                                                    |
 | ----------------------------------------- | ---------------------------------------------------------------- |
-| Bloco de ícone                            | Ícones desenhados com CSS `mask` e SVG, em 19 botões de WhatsApp |
 | Divisores de seção (ondas)                | CSS com SVG de fundo                                             |
 | Carrossel / slider                        | Um estilo de bloco e um script pequeno                           |
 | Grade masonry                             | Um script que reorganiza os cards do blog                        |
-| Elemento flutuante (`position: fixed`)    | Um grupo e CSS; o core só tem "sticky"                           |
+| Elemento flutuante (`position: fixed`)    | Um grupo e CSS; o core só documenta "sticky"                     |
 | Embed de qualquer iframe                  | Bloco HTML; o bloco Embed só aceita provedores oEmbed            |
 | Bloco de formulário estável               | Um plugin pequeno e um shortcode                                 |
 
@@ -161,7 +160,7 @@ Controles que faltam em blocos que já existem:
 
 | Faltou                                          | O que fizemos                                        |
 | ----------------------------------------------- | ---------------------------------------------------- |
-| Espaçamento por tamanho de tela (tablet, celular) | Classes com media queries e `!important`           |
+| Espaçamento por tamanho de tela (tablet, celular) | Classes com media queries e `!important`. O WordPress 7.0 só esconde blocos por tamanho de tela; estilos por tamanho de tela ainda estão no plugin Gutenberg |
 | Recorte de imagem por tamanho de tela           | Um mapa em JSON e um filtro na imagem destacada      |
 | Parallax de verdade                             | CSS próprio; o fundo fixo do bloco Capa é outra coisa |
 | Resumo por número de caracteres                 | Um filtro; o core conta palavras                     |
@@ -171,11 +170,12 @@ Controles que faltam em blocos que já existem:
 
 Ferramentas de migração que não existem:
 
-- **Um conversor de construtor para blocos.** Não há caminho oficial saindo de Divi, Elementor ou WPBakery. Escrevemos um conversor de 284 linhas.
+- **Um conversor de construtor para blocos.** O projeto oficial Data Liberation tem guias manuais para Divi, Elementor e WPBakery, e uma ferramenta parcial para Divi que converte alguns shortcodes. Nada converte um site inteiro. Escrevemos um conversor de 284 linhas.
 - **Validação de blocos pela linha de comando.** O WP-CLI não diz se um bloco está inválido. Só abrindo o editor num navegador.
-- **Anexos na importação do Playground.** A importação WXR não traz as imagens, então a pasta de uploads foi copiada à mão.
 
-Três pesam mais: espaçamento por tamanho de tela (explica a maior parte dos 31% de blocos com classe do tema), um conversor de construtor e um bloco de ícone. Com isso no core, a próxima migração precisa de bem menos CSS e quase nenhum `functions.php`.
+Três pesam mais: espaçamento por tamanho de tela (explica a maior parte dos 31% de blocos com classe do tema), um conversor de construtor completo e validação de blocos pela linha de comando. Com isso no core, a próxima migração precisa de bem menos CSS e quase nenhum `functions.php`.
+
+Dois itens da minha primeira lista estavam errados. O core tem um bloco de ícone desde o WordPress 7.0, então os 19 ícones de WhatsApp desenhados com CSS poderiam usar o `core/icon`. O passo `importWxr` do Playground baixa os anexos quando `fetchAttachments` é `true`, então a pasta de uploads não precisava ser copiada à mão.
 
 ## Takeaway: o que isso pode mudar
 

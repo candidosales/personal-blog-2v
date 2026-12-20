@@ -143,17 +143,16 @@ WordPress already had most of the native pieces. What was missing was the time t
 
 ## What WordPress core could add
 
-Everything the theme had to build by itself points to a gap in core. I list them here as feedback for the next WordPress releases. Some may already be on the roadmap.
+Everything the theme had to build by itself points to a gap in core. I list them here as feedback for the next WordPress releases. I checked each item against WordPress 7.2, the version the site runs, and the Gutenberg plugin.
 
 Blocks that do not exist in core:
 
 | Missing                                   | What we did                                                    |
 | ----------------------------------------- | -------------------------------------------------------------- |
-| Icon block                                | Icons drawn with CSS `mask` and SVG, on 19 WhatsApp buttons    |
 | Section shape dividers (waves)            | CSS with SVG backgrounds                                       |
 | Carousel / slider                         | A block style plus a small script                              |
 | Masonry grid                              | A script that rearranges the blog cards                        |
-| Floating element (`position: fixed`)      | A group plus CSS; core only has "sticky"                       |
+| Floating element (`position: fixed`)      | A group plus CSS; core documents only "sticky"                 |
 | Embed for any iframe                      | HTML block; the Embed block only accepts oEmbed providers      |
 | Stable form block                         | A small plugin plus a shortcode                                |
 
@@ -161,7 +160,7 @@ Controls missing on blocks that already exist:
 
 | Missing                                         | What we did                                         |
 | ----------------------------------------------- | --------------------------------------------------- |
-| Spacing per breakpoint (tablet, phone)          | Classes with media queries and `!important`         |
+| Spacing per breakpoint (tablet, phone)          | Classes with media queries and `!important`. WordPress 7.0 only hides blocks per viewport; per-breakpoint styles are still in the Gutenberg plugin |
 | Image crop per breakpoint (art direction)       | A JSON map plus a filter on the featured image      |
 | Real parallax                                   | Custom CSS; Cover's fixed background is different   |
 | Excerpt length in characters                    | A filter; core counts words                         |
@@ -171,11 +170,12 @@ Controls missing on blocks that already exist:
 
 Migration tooling that does not exist:
 
-- **A builder-to-blocks converter.** There is no official path from Divi, Elementor or WPBakery. We wrote a 284-line converter.
+- **A builder-to-blocks converter.** The official Data Liberation project has manual guides for Divi, Elementor and WPBakery, and a partial Divi tool that converts a few shortcodes. Nothing converts a whole site. We wrote a 284-line converter.
 - **Block validation from the command line.** WP-CLI cannot tell if a block is invalid. Only opening the editor in a browser does.
-- **Attachments in Playground imports.** The WXR import skips images, so the uploads folder had to be copied by hand.
 
-Three of these weigh the most: spacing per breakpoint (it explains most of the 31% of blocks with a theme class), a builder converter, and an icon block. With those in core, the next migration needs much less CSS and almost no `functions.php`.
+Three of these weigh the most: spacing per breakpoint (it explains most of the 31% of blocks with a theme class), a full builder converter, and block validation from the command line. With those in core, the next migration needs much less CSS and almost no `functions.php`.
+
+Two items from my first list were wrong. Core has had an Icon block since WordPress 7.0, so the 19 WhatsApp icons drawn with CSS could use `core/icon`. The Playground `importWxr` step downloads attachments when `fetchAttachments` is `true`, so the uploads folder did not need to be copied by hand.
 
 ## Takeaway: what this can change
 
