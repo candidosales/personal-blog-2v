@@ -1,0 +1,160 @@
+---
+layout: ../../layouts/MarkdownPostLayout.astro
+title: "I left Divi for native WordPress blocks, and nobody noticed"
+pubDate: 2026-12-19
+author: "Candido Gomes"
+description: "How I asked Claude to study whether a Divi site could become a dependency-free block theme, and how we shipped a pixel-identical copy in one day with 94.5% native blocks and ten fewer plugins."
+image:
+  url: "/blog/leaving-divi-for-native-wordpress-blocks/thumbnail.webp"
+  alt: "A tangled tower of plugins turning into a tidy stack of native blocks"
+tags: ["wordpress", "block theme", "divi", "ai", "claude code"]
+---
+
+I take care of my wife's website, [gabriellapsiquiatria.com](https://gabriellapsiquiatria.com). She is a psychiatrist, and the site is how patients find her. It ran on Divi, a purchased child theme (Oliviapro) and 21 plugins.
+
+I wanted two things: a faster site and less maintenance. Every week brought another plugin update, another admin notice, another compatibility check. And the risk keeps growing. AI tools now help people find and exploit WordPress vulnerabilities faster than before, and most of those vulnerabilities live in plugins. Every plugin on the site is one more door to watch.
+
+So I asked myself: how do I remove as many abstractions as possible? The first step was clear. Make the site as WordPress-native as it can be.
+
+WordPress gets better at its own job every release. Blocks, `theme.json`, global styles, template parts and the site editor now cover what used to need a page builder.
+
+I never liked theme customization plugins anyway. Divi, Elementor and the others hide the site behind their own editor, their own shortcodes and their own settings panels. Every small change turns into a hunt: is this color in the module, in a global preset, in the Customizer, in a child theme, or in a plugin? The content is locked in a format that only the builder can read. Leaving it means rebuilding everything.
+
+I always wanted to move to something native, with no dependency. The cost of the rewrite always looked bigger than the benefit. So I asked Claude to study the feasibility on her site.
+
+This is the rest of the story.
+
+## The rule: identical, not similar
+
+The first prototype looked good. It was not the same site. Margins drifted, fonts sat a few pixels off, a button was a bit wider.
+
+I set one rule: the new theme must be identical to the live site on desktop and on mobile. A visitor should not be able to tell that anything changed. "Close enough" is how migrations leak regressions that nobody sees until a patient complains.
+
+That rule shaped every tool that came after.
+
+## How we did it
+
+### A local WordPress that mirrors production
+
+Claude ran [WordPress Playground](https://wordpress.github.io/wordpress-playground/) locally with the theme folder mounted from the repository. A script imports the live content into it. Every CSS change shows up on refresh, and nothing touches production.
+
+### Converting Divi to blocks
+
+Divi stores pages as shortcodes like `[et_pb_section][et_pb_row][et_pb_column]`. A Python script converts each page to native blocks: sections become groups, rows become columns, text modules become paragraphs and headings, images become image blocks. Where Divi needed a visual detail that the block has no setting for, the block gets a `gp-` class and the theme CSS covers it.
+
+The pages now live in the theme as block patterns. The content is plain HTML with block comments, readable by any WordPress install, with or without this theme.
+
+### A visual diff as the safety net
+
+The core tool is a diff script built on Playwright. It opens the same URL on the live site and on the local site, at 1280 px and 390 px, and compares the position and size of every visible element. Any element that moves more than a pixel shows up in the report with its selector and the delta.
+
+On top of it, a second script records each milestone: before and after screenshots, the live site as the target, and red arrows on what changed. That produced a browsable timeline of 25 milestones. I followed the work from the browser without reading a single line of CSS.
+
+<iframe
+  src="/blog/leaving-divi-for-native-wordpress-blocks/progresso/index.html"
+  title="Progress timeline: before and after screenshots of each milestone, with red arrows on what changed"
+  loading="lazy"
+  style="width:100%;height:80vh;border:1px solid #ddd;border-radius:8px"
+></iframe>
+
+_The real timeline, newest first. Scroll inside it, or [open it full screen](/blog/leaving-divi-for-native-wordpress-blocks/progresso/index.html)._
+
+### Copying the bugs too
+
+"Identical" included the old site's defects. The Oliviapro JavaScript strips commas from category and author archive pages. Divi serves the wrong image crop in its `srcset`. The Doctoralia booking button showed an empty square where an icon failed to load.
+
+Claude reproduced each one, on purpose, so the diff stayed at zero. Fixing them is now a separate, visible decision in Git instead of a side effect of the migration.
+
+### Bugs the diff caught
+
+The Doctoralia button sat 172 px too high on desktop. The cause: WordPress's `kses` filter stripped the booking `iframe` because the import script ran without a logged-in user. The diff flagged it, the fix was one line in the import, and the CSS moved from the wrapper to the `iframe`.
+
+The search page was another one. The live site had real post excerpts and the local copy had generated ones, so result order differed. We restored the real excerpts instead of keeping a filter that would have broken search in production.
+
+### Checking the editor too
+
+A site that renders well can still break in the editor. A second Playwright script opened all 13 pages and every post in the block editor and counted invalid blocks. The result was zero.
+
+## Going live
+
+The migration followed a fixed order:
+
+1. Full database backup on the server.
+2. Backup of the plugins being removed.
+3. Upload the theme.
+4. One `wp eval-file` script that rewrites the pages from the patterns, strips Divi from the three posts that used it, and sets the blog page. WordPress keeps revisions of everything it touched.
+5. Activate the theme and purge the cache.
+
+The rollback is three commands: activate the old theme, import the backup, purge the cache.
+
+After activation, the diff ran across 37 URLs at both widths, comparing the new live site with the old one. It found zero differences.
+
+![Old Divi site and new block theme, side by side](/blog/leaving-divi-for-native-wordpress-blocks/side-by-side.webp)
+
+The theme went from the first commit to production in one day.
+
+## The numbers
+
+|                        | Before                       | After                             |
+| ---------------------- | ---------------------------- | --------------------------------- |
+| Theme                  | Divi + Oliviapro child theme | Block theme in a private Git repo |
+| Plugins                | 21                           | 11                                |
+| Layers to find a style | 6                            | 2 (`theme.json` and `style.css`)  |
+| Custom blocks          | —                            | 0                                 |
+
+The content has 2,528 blocks:
+
+| Type                                         | Blocks | %     |
+| -------------------------------------------- | ------ | ----- |
+| Native WordPress block, nothing extra        | 2,389  | 94.5% |
+| Native block with a theme CSS class (`gp-*`) | 131    | 5.2%  |
+| HTML block (Doctoralia iframe, icons)        | 7      | 0.3%  |
+| Shortcode (patient feedback form)            | 1      | 0.04% |
+| Block built from scratch                     | 0      | 0%    |
+
+The whole theme is 597 lines of CSS, 287 lines of `theme.json` and 77 lines of PHP.
+
+Ten plugins left the site, among them the Divi dashboard, Instagram feed, WPForms, OptinMonster, a demo importer and a migration plugin. Every one of them was a monthly update, an admin notice and an attack surface.
+
+## What changed in maintenance
+
+- **One place to look.** Colors and fonts live in `theme.json`. Everything else is in one CSS file. No builder settings, no Customizer CSS.
+- **Git history.** Every change has a commit and a diff. I can see what changed and undo it.
+- **Portable content.** The pages are core blocks. If I change themes again, the content stays.
+- **Fewer updates.** Ten fewer plugins and no builder to keep compatible with each WordPress release.
+- **No license.** Divi and Oliviapro are no longer needed. [Add the yearly cost here.]
+- **A safety net.** The diff script stays in the repo. Any future change runs against it before going live.
+
+## The honest part
+
+This only works because someone checks the result. Claude wrote the code, but I set the rule of "identical", reviewed the timeline and approved each step on production. An agent that reports success needs a test that can prove it wrong. Here, that test was the visual diff.
+
+Copying the old bugs was a choice. It kept the migration clean, and it also means those bugs are still live until I decide to fix them.
+
+The old themes and the plugin backup stay on the server for 30 days before deletion.
+
+## What I take from this
+
+The reason I never left the page builder was cost: rewriting a site by hand, page by page, to end up with the same site. That cost is gone. The work that was left for me was deciding what "done" means and checking that it was true.
+
+WordPress already had the native pieces. What was missing was the time to move to them.
+
+## Takeaway: what this can change
+
+This is not a worry. It is something I noticed.
+
+A whole economy lives on WordPress theme customization: page builders, premium themes, marketplaces, agencies. They exist because building a custom site by hand was slow and expensive. AI removes much of that economic layer and moves the value to another layer that is still being discovered. It also gives more autonomy to anyone who wants to build their own site, faster.
+
+WordPress is a platform, and the same thing is happening on other platforms. Shopify has an extension for almost every use case. Now imagine every person who wants a site or a store building exactly what they want, fully custom, without intermediaries and without abstractions.
+
+It will not change the whole market. A significant part may change, and another part will need to change to keep up. It is wild to watch this happen so fast, and I am curious about the next chapters.
+
+Meanwhile, I am happy that this site is simpler to maintain for the long run, with fewer security problems from WordPress plugins. Those were infernally boring to deal with.
+
+## References
+
+- [WordPress Playground](https://wordpress.github.io/wordpress-playground/)
+- [Block themes — WordPress Developer Resources](https://developer.wordpress.org/themes/block-themes/)
+- [Global settings and styles (`theme.json`)](https://developer.wordpress.org/block-editor/how-to-guides/themes/global-settings-and-styles/)
+- [Playwright](https://playwright.dev/)
+- [Claude Code](https://code.claude.com/)
