@@ -1,0 +1,160 @@
+---
+layout: ../../../layouts/MarkdownPostLayout.astro
+title: "Troquei o Divi por blocos nativos do WordPress, e ninguém percebeu"
+pubDate: 2026-12-19
+author: "Candido Gomes"
+description: "Como pedi ao Claude para estudar se um site em Divi podia virar um tema de blocos sem dependências, e como publicamos uma cópia idêntica em um dia, com 94,5% de blocos nativos e dez plugins a menos."
+image:
+  url: "/blog/leaving-divi-for-native-wordpress-blocks/thumbnail.webp"
+  alt: "O site em Divi e o novo tema de blocos lado a lado, idênticos"
+tags: ["wordpress", "block theme", "divi", "ai", "claude code"]
+---
+
+Eu cuido do site da minha esposa, [gabriellapsiquiatria.com](https://gabriellapsiquiatria.com). Ela é psiquiatra, e o site é por onde os pacientes a encontram. Ele rodava em Divi, um tema filho comprado (Oliviapro) e 21 plugins.
+
+Eu queria duas coisas: um site mais rápido e menos manutenção. Toda semana chegava mais uma atualização de plugin, mais um aviso no painel, mais uma checagem de compatibilidade. E o risco só cresce. Ferramentas de IA hoje ajudam a encontrar e explorar vulnerabilidades do WordPress mais rápido do que antes, e a maioria delas está nos plugins. Cada plugin no site é mais uma porta para vigiar.
+
+Então me perguntei: como reduzir ao máximo essas abstrações? O primeiro passo era claro. Deixar o site o mais nativo do WordPress possível.
+
+O WordPress melhora seus componentes nativos a cada versão. Blocos, `theme.json`, estilos globais, partes de template e o editor do site já cobrem o que antes exigia um construtor de páginas.
+
+Além disso, eu nunca gostei dos plugins de customização de tema. Divi, Elementor e os outros escondem o site atrás de um editor próprio, shortcodes próprios e painéis próprios. Cada ajuste pequeno vira uma caçada: essa cor está no módulo, no preset global, no Customizer, no tema filho ou num plugin? O conteúdo fica preso num formato que só o construtor entende. Sair dele significa refazer tudo.
+
+Sempre quis migrar para algo nativo, sem dependência. O custo da reescrita sempre pareceu maior que o benefício. Então pedi ao Claude para estudar a viabilidade no site dela.
+
+Este é o resto da história.
+
+## A regra: idêntico, não parecido
+
+O primeiro protótipo ficou bonito. Não era o mesmo site. Margens deslocadas, fontes alguns pixels fora, um botão um pouco mais largo.
+
+Defini uma regra: o tema novo tem que ser idêntico ao site no ar, no desktop e no celular. Quem visita não pode perceber que algo mudou. "Quase igual" é como migrações deixam escapar regressões que ninguém vê até um paciente reclamar.
+
+Essa regra definiu todas as ferramentas que vieram depois.
+
+## Como fizemos
+
+### Um WordPress local espelhando produção
+
+O Claude rodou o [WordPress Playground](https://wordpress.github.io/wordpress-playground/) localmente, com a pasta do tema montada direto do repositório. Um script importa o conteúdo do site no ar. Cada mudança de CSS aparece ao recarregar, e nada toca produção.
+
+### Convertendo Divi em blocos
+
+O Divi guarda as páginas como shortcodes do tipo `[et_pb_section][et_pb_row][et_pb_column]`. Um script em Python converte cada página em blocos nativos: seções viram grupos, linhas viram colunas, módulos de texto viram parágrafos e títulos, imagens viram blocos de imagem. Quando o Divi precisava de um detalhe visual que o bloco não tem como configuração, o bloco recebe uma classe `gp-` e o CSS do tema cuida disso.
+
+As páginas agora moram no tema como padrões de blocos. O conteúdo é HTML puro com comentários de bloco, legível por qualquer WordPress, com ou sem este tema.
+
+### Um diff visual como rede de segurança
+
+A ferramenta central é um script de diff em Playwright. Ele abre a mesma URL no site no ar e no site local, em 1280 px e 390 px, e compara a posição e o tamanho de cada elemento visível. Qualquer elemento que se mova mais de um pixel aparece no relatório com o seletor e a diferença.
+
+Em cima dele, um segundo script registra cada marco: screenshots de antes e depois, o site no ar como meta e setas vermelhas no que mudou. Isso gerou uma linha do tempo navegável com 25 marcos. Acompanhei o trabalho pelo navegador sem ler uma linha de CSS.
+
+<iframe
+  src="/blog/leaving-divi-for-native-wordpress-blocks/progresso/index.html"
+  title="Linha do tempo: screenshots de antes e depois de cada marco, com setas vermelhas no que mudou"
+  loading="lazy"
+  style="width:100%;height:80vh;border:1px solid #ddd;border-radius:8px"
+></iframe>
+
+_A linha do tempo real, do mais recente ao mais antigo. Role dentro dela ou [abra em tela cheia](/blog/leaving-divi-for-native-wordpress-blocks/progresso/index.html)._
+
+### Copiando até os bugs
+
+"Idêntico" incluía os defeitos do site antigo. O JavaScript do Oliviapro remove as vírgulas das páginas de categoria e de autor. O Divi serve o recorte errado da imagem no `srcset`. O botão de agendamento do Doctoralia mostrava um quadrado vazio onde um ícone não carregava.
+
+O Claude reproduziu cada um, de propósito, para o diff continuar em zero. Corrigir esses bugs agora é uma decisão separada e visível no Git, e não um efeito colateral da migração.
+
+### Bugs que o diff pegou
+
+O botão do Doctoralia ficou 172 px mais alto no desktop. A causa: o filtro `kses` do WordPress removeu o `iframe` de agendamento porque o script de importação rodou sem usuário logado. O diff apontou, a correção foi uma linha na importação, e o CSS passou do contêiner para o `iframe`.
+
+A busca foi outro caso. O site no ar tinha resumos reais nos posts e a cópia local tinha resumos gerados, então a ordem dos resultados mudava. Restauramos os resumos reais em vez de manter um filtro que quebraria a busca em produção.
+
+### Checando o editor também
+
+Um site que renderiza bem ainda pode quebrar no editor. Um segundo script em Playwright abriu as 13 páginas e todos os posts no editor de blocos e contou os blocos inválidos. O resultado foi zero.
+
+## Colocando no ar
+
+A migração seguiu uma ordem fixa:
+
+1. Backup completo do banco no servidor.
+2. Backup dos plugins que seriam removidos.
+3. Envio do tema.
+4. Um script `wp eval-file` que reescreve as páginas a partir dos padrões, remove o Divi dos três posts que o usavam e define a página do blog. O WordPress guarda revisões de tudo que foi alterado.
+5. Ativação do tema e limpeza do cache.
+
+Desfazer leva três comandos: ativar o tema antigo, importar o backup, limpar o cache.
+
+Depois da ativação, o diff rodou em 37 URLs nas duas larguras, comparando o site novo no ar com o antigo. Encontrou zero diferenças.
+
+![O site antigo em Divi e o novo tema de blocos, lado a lado](/blog/leaving-divi-for-native-wordpress-blocks/side-by-side.webp)
+
+O tema foi do primeiro commit à produção em um dia.
+
+## Os números
+
+|                              | Antes                       | Depois                                     |
+| ---------------------------- | --------------------------- | ------------------------------------------ |
+| Tema                         | Divi + tema filho Oliviapro | Tema de blocos num repositório Git privado |
+| Plugins                      | 21                          | 11                                         |
+| Camadas para achar um estilo | 6                           | 2 (`theme.json` e `style.css`)             |
+| Blocos customizados          | —                           | 0                                          |
+
+O conteúdo tem 2.528 blocos:
+
+| Tipo                                         | Blocos | %     |
+| -------------------------------------------- | ------ | ----- |
+| Bloco nativo do WordPress, sem nada extra    | 2.389  | 94,5% |
+| Bloco nativo com classe CSS própria (`gp-*`) | 131    | 5,2%  |
+| Bloco HTML (iframe do Doctoralia, ícones)    | 7      | 0,3%  |
+| Shortcode (formulário de depoimento)         | 1      | 0,04% |
+| Bloco criado do zero                         | 0      | 0%    |
+
+O tema inteiro tem 597 linhas de CSS, 287 linhas de `theme.json` e 77 linhas de PHP.
+
+Dez plugins saíram do site, entre eles o painel do Divi, o feed do Instagram, WPForms, OptinMonster, um importador de demos e um plugin de migração. Cada um era uma atualização mensal, um aviso no painel e uma superfície de ataque.
+
+## O que mudou na manutenção
+
+- **Um lugar para olhar.** Cores e fontes ficam no `theme.json`. O resto está num único arquivo CSS. Sem configurações de construtor, sem CSS no Customizer.
+- **Histórico no Git.** Cada mudança tem um commit e um diff. Consigo ver o que mudou e desfazer.
+- **Conteúdo portátil.** As páginas são blocos nativos. Se eu trocar de tema de novo, o conteúdo fica.
+- **Menos atualizações.** Dez plugins a menos e nenhum construtor para manter compatível a cada versão do WordPress.
+- **Sem licença.** Divi e Oliviapro deixam de ser necessários. [Coloque aqui o custo anual.]
+- **Uma rede de segurança.** O script de diff fica no repositório. Qualquer mudança futura passa por ele antes de ir ao ar.
+
+## A parte honesta
+
+Isso só funciona porque alguém confere o resultado. O Claude escreveu o código, mas fui eu quem definiu a regra do "idêntico", revisou a linha do tempo e aprovou cada passo em produção. Um agente que diz que terminou precisa de um teste capaz de provar o contrário. Aqui, esse teste foi o diff visual.
+
+Copiar os bugs antigos foi uma escolha. Manteve a migração limpa, e também significa que esses bugs continuam no ar até eu decidir corrigi-los.
+
+Os temas antigos e o backup dos plugins ficam no servidor por 30 dias antes de serem apagados.
+
+## O que eu tiro disso
+
+O motivo de eu nunca ter saído do construtor era o custo: reescrever um site à mão, página por página, para terminar com o mesmo site. Esse custo acabou. O trabalho que sobrou para mim foi decidir o que significa "pronto" e conferir que era verdade.
+
+O WordPress já tinha as peças nativas. Faltava tempo para migrar para elas.
+
+## Takeaway: o que isso pode mudar
+
+Não é uma preocupação. É algo que percebi.
+
+Existe uma economia inteira em cima da customização de temas do WordPress: construtores de páginas, temas premium, marketplaces, agências. Ela existe porque montar um site customizado à mão era lento e caro. A IA remove boa parte dessa camada econômica e repassa o valor para outra camada que ainda está sendo descoberta. Também dá mais autonomia para quem quer criar o próprio site, mais rápido.
+
+O WordPress é uma plataforma, e o mesmo raciocínio vale para outras plataformas. O Shopify tem extensões para quase todo caso de uso. Agora imagine cada pessoa que quer um site ou uma loja criando exatamente o que quer, totalmente customizado, sem intermediários e sem abstrações.
+
+Não vai mudar o mercado inteiro. Uma parte significativa talvez mude, e outra parte vai precisar mudar para acompanhar. É muito louco ver isso acontecer tão rápido, e estou curioso para ver os próximos capítulos.
+
+Enquanto isso, fico feliz de deixar este site mais simples de manter no longo prazo, com menos problemas de segurança vindos de plugins do WordPress. Isso era infernalmente chato.
+
+## Referências
+
+- [WordPress Playground](https://wordpress.github.io/wordpress-playground/)
+- [Block themes — WordPress Developer Resources](https://developer.wordpress.org/themes/block-themes/)
+- [Global settings and styles (`theme.json`)](https://developer.wordpress.org/block-editor/how-to-guides/themes/global-settings-and-styles/)
+- [Playwright](https://playwright.dev/)
+- [Claude Code](https://code.claude.com/)
