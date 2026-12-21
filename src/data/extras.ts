@@ -14,8 +14,8 @@ export const extrasData = (t: any) => {
           name: "TanStack",
         },
         {
-          icon: "vite-8",
-          name: "Vite 8",
+          icon: "vite-plus",
+          name: "Vite+",
         },
         {
           icon: "chakra-ui-3",
