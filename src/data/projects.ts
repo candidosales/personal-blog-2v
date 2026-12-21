@@ -38,6 +38,24 @@ export const projectsData = (t: any) => {
     },
     {
       image: {
+        url: "/projects/novelo.webp",
+        alt: t("projects.9.title"),
+      },
+      title: t("projects.9.title"),
+      titleClass: "text-[#2b2620]",
+      description: t("projects.9.description"),
+      url: "https://novelo.cc/",
+      background: "bg-orange-50",
+      techs: [
+        { icon: "react", name: "React" },
+        { icon: "tanstack", name: "TanStack" },
+        { icon: "shadcn", name: "shadcn/ui" },
+        { icon: "tailwind", name: "Tailwind" },
+        { icon: "vite-plus", name: "Vite+" },
+      ],
+    },
+    {
+      image: {
         url: "/projects/turismo-piaui.webp",
         alt: t("projects.1.title"),
       },
@@ -51,8 +69,8 @@ export const projectsData = (t: any) => {
           name: "Svelte",
         },
         {
-          icon: "vite-8",
-          name: "Vite 8",
+          icon: "vite-plus",
+          name: "Vite+",
         },
         {
           icon: "shadcn-svelte",
@@ -188,8 +206,8 @@ export const projectsData = (t: any) => {
           name: "TanStack",
         },
         {
-          icon: "vite-8",
-          name: "Vite 8",
+          icon: "vite-plus",
+          name: "Vite+",
         },
         {
           icon: "chakra-ui-3",

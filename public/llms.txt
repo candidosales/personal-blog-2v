@@ -54,7 +54,7 @@ Content © Candido Sales. Short excerpts may be quoted with attribution. LLMs ma
 ## Featured products
 
 - [Converte Extrato](https://convertextrato.com/): Converts bank statements (PDF and images) into Excel (XLSX), CSV and OFX. Built alone, from idea to paid product. Next.js, Tailwind, Base UI, Convex, Clerk, Google Gemini, Resend, Sentry, PostHog; UI in English, Portuguese and Spanish. Public REST API and MCP server with 6 scoped tools (get_job, list_jobs, get_statement_file, create_upload_url, convert_statements, delete_job); files upload out of band via upload URL. Ships agent skills and an llms.txt. [MCP docs](https://convertextrato.com/developers/mcp.md)
-- [Turismo Piauí](https://www.turismopiaui.com/): Travel guide to Piauí, Brazil: cities, attractions, food, history, ecotourism and events. Founded and built as a volunteer. SvelteKit, Vite, shadcn-svelte, Tailwind, Strapi on Fly.io, Meilisearch, Vercel. Markdown version of every page, an llms.txt, and a public [MCP server](https://www.turismopiaui.com/mcp) with five tools (search, get_city, get_place, list_events, list_nearby) that reuse the site's search service
+- [Turismo Piauí](https://www.turismopiaui.com/): Travel guide to Piauí, Brazil: cities, attractions, food, history, ecotourism and events. Founded and built as a volunteer. SvelteKit, Vite+, shadcn-svelte, Tailwind, Strapi on Fly.io, Meilisearch, Vercel. Markdown version of every page, an llms.txt, and a public [MCP server](https://www.turismopiaui.com/mcp) with five tools (search, get_city, get_place, list_events, list_nearby) that reuse the site's search service
 - [Megui](https://www.megui.app/): Mental health guide for individuals and families (iOS and Android). React, Expo, PayloadCMS on Fly.io, Vercel, PostHog
 
 ## Open source contributions
@@ -77,9 +77,10 @@ Content © Candido Sales. Short excerpts may be quoted with attribution. LLMs ma
 
 ## Side projects
 
-- [Do you know yourself](https://dyky.app/): Self-knowledge through interactive questionnaires. TanStack, Vite, Chakra UI, Vercel
-- [SUS Medical Prescription](https://receituariomedico.app/): Helps doctors in Brazil's public health system write prescriptions. TanStack, Vite, Chakra UI, Meilisearch, Vercel, PWA
-- [Social template](https://social-templates.vercel.app/): Generates Instagram and Facebook images from a link. Svelte, Vite, Tailwind, Vercel
+- [Do you know yourself](https://dyky.app/): Self-knowledge through interactive questionnaires. TanStack, Vite+, Chakra UI, Vercel
+- [Novelo](https://novelo.cc/): Psychoanalysis reference in Portuguese, organized as a linked graph of people, works, concepts and clinical cases, with the source next to every sentence. React, TanStack Start, shadcn/ui, Tailwind, Vite+, Bun, Cloudflare Workers
+- [SUS Medical Prescription](https://receituariomedico.app/): Helps doctors in Brazil's public health system write prescriptions. TanStack, Vite+, Chakra UI, Meilisearch, Vercel, PWA
+- [Social template](https://social-templates.vercel.app/): Generates Instagram and Facebook images from a link. Svelte, Vite+, Tailwind, Vercel
 - [My Cultural Agenda](https://carnaval-sp-ec736.web.app/): PWA to organize your agenda at large events. Angular, Firebase, Ruby on Rails
 
 ## Volunteer projects
