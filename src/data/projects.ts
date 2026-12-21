@@ -69,8 +69,8 @@ export const projectsData = (t: any) => {
           name: "Svelte",
         },
         {
-          icon: "vite-8",
-          name: "Vite 8",
+          icon: "vite-plus",
+          name: "Vite+",
         },
         {
           icon: "shadcn-svelte",
@@ -206,8 +206,8 @@ export const projectsData = (t: any) => {
           name: "TanStack",
         },
         {
-          icon: "vite-8",
-          name: "Vite 8",
+          icon: "vite-plus",
+          name: "Vite+",
         },
         {
           icon: "chakra-ui-3",

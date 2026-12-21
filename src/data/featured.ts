@@ -33,7 +33,7 @@ export const featuredData = (t: any) => [
       { icon: "flyio", name: "Fly.io" },
     ],
     story: `Turismo Piauí is a travel guide to Piauí, Brazil, Candido's home state: cities, attractions, food, history, ecotourism and an events calendar. Candido founded it and builds it.
-- Stack: SvelteKit, Vite, shadcn-svelte, Tailwind, Strapi CMS on Fly.io, Meilisearch, Vercel.
+- Stack: SvelteKit, Vite+, shadcn-svelte, Tailwind, Strapi CMS on Fly.io, Meilisearch, Vercel.
 - Every content page has a markdown version (.md) and the site publishes an llms.txt.
 - Agent-ready: a public MCP server at https://www.turismopiaui.com/mcp (Streamable HTTP, stateless, no auth). About 250 lines: an 18-line route and five tools: search (Meilisearch federated search across all indexes), get_city, get_place, list_events (205 events from a bundled calendar, accent-insensitive city match) and list_nearby (Meilisearch geo filter, nearest first).
 - Design choice: the tools reuse the site's search service and markdown renderer, so agents read the same content as the website and there is no second data path. Invalid arguments return a tool error (isError: true) the model can read and retry.
