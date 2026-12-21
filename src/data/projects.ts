@@ -51,7 +51,7 @@ export const projectsData = (t: any) => {
         { icon: "tanstack", name: "TanStack" },
         { icon: "shadcn", name: "shadcn/ui" },
         { icon: "tailwind", name: "Tailwind" },
-        { icon: "vite-8", name: "Vite+" },
+        { icon: "vite-plus", name: "Vite+" },
       ],
     },
     {
