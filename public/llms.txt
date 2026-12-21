@@ -80,7 +80,7 @@ Content © Candido Sales. Short excerpts may be quoted with attribution. LLMs ma
 - [Do you know yourself](https://dyky.app/): Self-knowledge through interactive questionnaires. TanStack, Vite+, Chakra UI, Vercel
 - [Novelo](https://novelo.cc/): Psychoanalysis reference in Portuguese, organized as a linked graph of people, works, concepts and clinical cases, with the source next to every sentence. React, TanStack Start, shadcn/ui, Tailwind, Vite+, Bun, Cloudflare Workers
 - [SUS Medical Prescription](https://receituariomedico.app/): Helps doctors in Brazil's public health system write prescriptions. TanStack, Vite+, Chakra UI, Meilisearch, Vercel, PWA
-- [Social template](https://social-templates.vercel.app/): Generates Instagram and Facebook images from a link. Svelte, Vite, Tailwind, Vercel
+- [Social template](https://social-templates.vercel.app/): Generates Instagram and Facebook images from a link. Svelte, Vite+, Tailwind, Vercel
 - [My Cultural Agenda](https://carnaval-sp-ec736.web.app/): PWA to organize your agenda at large events. Angular, Firebase, Ruby on Rails
 
 ## Volunteer projects

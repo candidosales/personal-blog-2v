@@ -42,8 +42,8 @@ export const extrasData = (t: any) => {
           name: "Svelte",
         },
         {
-          icon: "vite-8",
-          name: "Vite 8   ",
+          icon: "vite-plus",
+          name: "Vite+",
         },
         {
           icon: "tailwind",
