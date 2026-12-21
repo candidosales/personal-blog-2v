@@ -38,6 +38,24 @@ export const projectsData = (t: any) => {
     },
     {
       image: {
+        url: "/projects/novelo.webp",
+        alt: t("projects.9.title"),
+      },
+      title: t("projects.9.title"),
+      titleClass: "text-[#2b2620]",
+      description: t("projects.9.description"),
+      url: "https://novelo.cc/",
+      background: "bg-orange-50",
+      techs: [
+        { icon: "react", name: "React" },
+        { icon: "tanstack", name: "TanStack" },
+        { icon: "shadcn", name: "shadcn/ui" },
+        { icon: "tailwind", name: "Tailwind" },
+        { icon: "vite-8", name: "Vite 8" },
+      ],
+    },
+    {
+      image: {
         url: "/projects/turismo-piaui.webp",
         alt: t("projects.1.title"),
       },
