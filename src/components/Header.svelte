@@ -15,7 +15,10 @@
     useTranslations,
     useTranslatedPath,
   } from '@i18n/utils';
-  const lang = getLangFromUrl(new URL(window.location.href));
+
+  let { url }: { url: URL } = $props();
+
+  const lang = getLangFromUrl(url);
   const t = useTranslations(lang);
   const translatePath = useTranslatedPath(lang);
 
@@ -44,6 +47,7 @@
   </a>
 </div>
 <TabBar
+  path={url.pathname}
   {tabs}
   {more}
   moreLabel={t('menu.more')}

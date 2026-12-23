@@ -32,11 +32,12 @@ const bySlug = Object.fromEntries(items.map((p) => [p.slug, p]));
 
 {items.map((p) => (
   <dialog id={`board-${p.slug}`} aria-label={p.title} class="board-sheet">
-    <form method="dialog" class="close">
-      <button aria-label={close} class="grid size-10 place-items-center rounded-full glass text-blue-900 cursor-pointer">
+    <div class="grabber" aria-hidden="true"></div>
+    <div class="close">
+      <button type="button" data-close aria-label={close} class="grid size-10 place-items-center rounded-full glass text-blue-900 cursor-pointer">
         <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
       </button>
-    </form>
+    </div>
     <BoardView p={p} link={link} />
   </dialog>
 ))}
@@ -78,11 +79,51 @@ const bySlug = Object.fromEntries(items.map((p) => [p.slug, p]));
     margin: auto auto 0;
     padding: 1.5rem 1rem 2rem;
     overflow: hidden auto;
+    overscroll-behavior: contain;
     border-radius: 1.5rem 1.5rem 0 0;
     background: #fff8f1;
+    translate: 0 var(--drag, 0px);
   }
   .board-sheet::backdrop {
     background: rgb(23 37 84 / 0.45);
+    opacity: calc(1 - var(--drag-progress, 0));
+  }
+  /* Until its images are ready, a scene shows only its backdrop and an icon shows a grey block. */
+  .board-sheet :global(.scene > :is([data-loading], :has([data-loading]))),
+  .board-sheet :global(.tech > [data-loading]) {
+    opacity: 0;
+  }
+  .board-sheet :global(.tech:has([data-loading])) {
+    border-radius: 0.5rem;
+    background: var(--color-slate-200) content-box;
+  }
+  .board-sheet :global(.scene:has([data-loading])::after) {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.55) 50%, transparent 70%);
+    translate: -100% 0;
+  }
+  /* Images fade in every time the panel opens, also when already loaded. The delay lets the panel rise first. */
+  .board-sheet :global(.scene > *),
+  .board-sheet :global(.tech > img) {
+    transition: opacity 400ms var(--ease-out) 200ms;
+  }
+  @starting-style {
+    .board-sheet[open] :global(.scene > *),
+    .board-sheet[open] :global(.tech > img) {
+      opacity: 0;
+    }
+  }
+  .grabber {
+    position: absolute;
+    top: 0.5rem;
+    left: 50%;
+    width: 2.25rem;
+    height: 5px;
+    margin-left: -1.125rem;
+    border-radius: 3px;
+    background: var(--color-slate-300);
   }
   .close {
     position: sticky;
@@ -109,42 +150,205 @@ const bySlug = Object.fromEntries(items.map((p) => [p.slug, p]));
       padding: 0.75rem;
       border-radius: 1.75rem;
     }
+    .grabber {
+      display: none;
+    }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .tile > :global(.scene > *) {
-      transition: scale 500ms var(--ease-out);
+    .tile {
+      transition: scale 160ms var(--ease-out);
     }
-    @media (hover: hover) {
+    .tile:active {
+      scale: 0.98;
+    }
+    .tile > :global(.scene > *) {
+      transition: scale 300ms var(--ease-out);
+    }
+    @media (hover: hover) and (pointer: fine) {
       .tile:hover > :global(.scene > *) {
         scale: 1.04;
       }
     }
-    .board-sheet[open] {
-      transition:
-        opacity 250ms var(--ease-out),
-        translate 250ms var(--ease-out);
-      @starting-style {
+    .board-sheet :global(.scene:has([data-loading])::after) {
+      animation: shimmer 1.4s linear infinite;
+    }
+    @keyframes shimmer {
+      to {
+        translate: 100% 0;
+      }
+    }
+    .board-sheet,
+    .board-sheet::backdrop {
+      transition: 450ms cubic-bezier(0.32, 0.72, 0, 1);
+      transition-property: translate, opacity;
+    }
+    .board-sheet[data-closing],
+    .board-sheet[data-closing]::backdrop {
+      transition-duration: 300ms;
+    }
+    .board-sheet[data-dragging],
+    .board-sheet[data-dragging]::backdrop {
+      transition: none;
+    }
+    .board-sheet[data-closing] {
+      translate: 0 100%;
+    }
+    .board-sheet[data-closing]::backdrop {
+      opacity: 0;
+    }
+    @starting-style {
+      .board-sheet[open] {
+        translate: 0 100%;
+      }
+      .board-sheet[open]::backdrop {
+        opacity: 0;
+      }
+    }
+    @media (min-width: 48rem) {
+      .board-sheet[data-closing] {
         opacity: 0;
         translate: 0 2rem;
+      }
+      @starting-style {
+        .board-sheet[open] {
+          opacity: 0;
+          translate: 0 2rem;
+        }
+      }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .board-sheet,
+    .board-sheet::backdrop {
+      transition: opacity 200ms ease;
+    }
+    .board-sheet[data-closing],
+    .board-sheet[data-closing]::backdrop {
+      opacity: 0;
+    }
+    @starting-style {
+      .board-sheet[open],
+      .board-sheet[open]::backdrop {
+        opacity: 0;
       }
     }
   }
 </style>
 
 <style is:global>
+  /* Opening a panel hides the scrollbar. Its room stays, so the page does not move sideways. */
+  html:has(dialog.board-sheet) {
+    scrollbar-gutter: stable;
+  }
   html:has(dialog.board-sheet[open]) {
     overflow: hidden;
   }
 </style>
 
 <script>
+  const SHEET = "dialog.board-sheet";
+
+  // Lazy images in a closed dialog never load. Start them as soon as a tile is pointed at or touched.
+  function load(sheet: HTMLDialogElement) {
+    for (const img of sheet.querySelectorAll<HTMLImageElement>("img[loading=lazy]")) {
+      img.dataset.loading = "";
+      img.loading = "eager";
+      const done = () => delete img.dataset.loading;
+      img.decode().then(done, done);
+    }
+  }
+
+  const sheetOf = (tile: HTMLElement) => document.querySelector<HTMLDialogElement>(`#board-${tile.dataset.open}`)!;
+
+  document.addEventListener("pointerover", (e) => {
+    const tile = (e.target as Element).closest<HTMLElement>("[data-open]");
+    if (tile) load(sheetOf(tile));
+  });
+
+  // The dialog stays open until the exit ends: Safari drops it and its backdrop as soon as it closes.
+  async function dismiss(sheet: HTMLDialogElement) {
+    sheet.dataset.closing = "";
+    await Promise.allSettled(sheet.getAnimations().map((a) => a.finished));
+    sheet.close();
+    delete sheet.dataset.closing;
+  }
+
   document.addEventListener("click", (e) => {
     const target = e.target as Element;
-    if (target.matches("dialog.board-sheet")) (target as HTMLDialogElement).close();
+    if (target.matches(SHEET) || target.closest("[data-close]")) {
+      dismiss(target.closest<HTMLDialogElement>(SHEET)!);
+      return;
+    }
 
     const tile = target.closest<HTMLElement>("[data-open]");
     if (!tile || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    document.querySelector<HTMLDialogElement>(`#board-${tile.dataset.open}`)!.showModal();
+    const sheet = sheetOf(tile);
+    load(sheet);
+    sheet.showModal();
+  });
+
+  // Escape and the Android back gesture. "cancel" does not bubble.
+  document.addEventListener(
+    "cancel",
+    (e) => {
+      const sheet = e.target as HTMLDialogElement;
+      if (!sheet.matches(SHEET)) return;
+      e.preventDefault();
+      dismiss(sheet);
+    },
+    true,
+  );
+
+  // Phones: pull the sheet down to close it, from anywhere while its content is at the top.
+  const phone = matchMedia("(width < 48rem)");
+  let swipe: { sheet: HTMLDialogElement; x: number; y: number; dy: number; at: number; speed: number } | null = null;
+
+  document.addEventListener("touchstart", (e) => {
+    const sheet = (e.target as Element).closest<HTMLDialogElement>(SHEET);
+    const { clientX: x, clientY: y } = e.touches[0];
+    if (!swipe && sheet && phone.matches && sheet.scrollTop <= 0 && !("closing" in sheet.dataset))
+      swipe = { sheet, x, y, dy: 0, at: e.timeStamp, speed: 0 };
+  });
+
+  document.addEventListener(
+    "touchmove",
+    (e) => {
+      if (!swipe) return;
+      const { sheet } = swipe;
+      const { clientX, clientY } = e.touches[0];
+      const dy = clientY - swipe.y;
+      if (!("dragging" in sheet.dataset)) {
+        // Up scrolls the content, sideways scrolls the gallery.
+        if (dy <= Math.abs(clientX - swipe.x)) {
+          swipe = null;
+          return;
+        }
+        sheet.dataset.dragging = "";
+      }
+      e.preventDefault();
+      swipe.speed = (dy - swipe.dy) / Math.max(1, e.timeStamp - swipe.at);
+      swipe.at = e.timeStamp;
+      swipe.dy = dy;
+      const pulled = Math.max(0, dy);
+      sheet.style.setProperty("--drag", `${pulled}px`);
+      sheet.style.setProperty("--drag-progress", `${pulled / sheet.offsetHeight}`);
+    },
+    { passive: false },
+  );
+
+  function release() {
+    if (!swipe) return;
+    const { sheet, dy, speed } = swipe;
+    swipe = null;
+    delete sheet.dataset.dragging;
+    sheet.style.removeProperty("--drag");
+    sheet.style.removeProperty("--drag-progress");
+    if (dy > sheet.offsetHeight / 4 || speed > 0.4) dismiss(sheet);
+  }
+  document.addEventListener("touchend", release);
+  document.addEventListener("touchcancel", () => {
+    if (swipe) swipe.dy = swipe.speed = 0;
+    release();
   });
 </script>

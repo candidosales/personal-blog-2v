@@ -89,13 +89,13 @@ export const extrasBoards = (t: any) =>
 export const projectTiles: Tile[] = [
   ["turismo-piaui", "wall", 10, 6, 62],
   ["converte-extrato", "window", 9, 6, 58],
-  ["megui", "phone", 5, 3, 66],
+  ["receituario", "phone", 5, 3, 66],
   ["novelo", "window", 9, 3, 66],
-  ["receituario", "phones", 6, 6, 112],
+  ["megui", "phones", 6, 6, 112],
   ["geleia-total", "wall", 9, 6, 62],
-  ["mapa-aborto-legal", "window", 10, 6, 58],
+  ["tatu", "window", 10, 6, 58],
   ["celpip", "phone", 5, 3, 66],
-  ["tatu", "window", 9, 3, 66],
+  ["mapa-aborto-legal", "window", 9, 3, 66],
 ];
 
 export const openSourceTiles: Tile[] = [

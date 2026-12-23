@@ -5,6 +5,7 @@
   import { links as contactLinks } from './Contact.svelte';
 
   interface Props {
+    path: string;
     tabs: (MenuItem & { activeIcon: MenuItem['icon'] })[];
     more: MenuItem[];
     chat: { href: string; label: string };
@@ -12,10 +13,10 @@
     expandLabel: string;
   }
 
-  let { tabs, more, chat, moreLabel, expandLabel }: Props = $props();
+  let { path: pathname, tabs, more, chat, moreLabel, expandLabel }: Props = $props();
 
-  const path = window.location.pathname.replace(/\/$/, '') || '/';
   const trim = (href: string) => href.replace(/\/$/, '') || '/';
+  const path = trim(pathname);
   const isActive = (href: string) => path === trim(href) || path.startsWith(trim(href) + '/');
   // Home (tabs[0]) is a prefix of every localized path, so it only matches exactly.
   const activeTab =
@@ -23,6 +24,7 @@
   const moreActive = more.some((m) => !m.targetBlank && isActive(m.href));
 
   let minimized = $state(false);
+  let closing = $state(false);
   let dialog: HTMLDialogElement;
   let nav: HTMLElement;
 
@@ -40,6 +42,15 @@
     await tick();
     nav.querySelector<HTMLElement>('a[aria-current], button')?.focus({ preventScroll: true });
   }
+
+  // The dialog stays open until the exit ends: Safari drops it and its backdrop as soon as it closes.
+  async function dismiss() {
+    closing = true;
+    await tick();
+    await Promise.allSettled(dialog.getAnimations().map((a) => a.finished));
+    dialog.close();
+    closing = false;
+  }
 </script>
 
 <svelte:window onscroll={onScroll} />
@@ -48,14 +59,17 @@
 <div class="bar-wrap font-inclusive" style:--n={tabs.length + 1}>
   <nav
     bind:this={nav}
-    class="tabs glass"
+    class="tabs"
     class:min={minimized}
     aria-label="navigation"
   >
-    {#each tabs as m}
+    <div class="surface pill glass"></div>
+    <div class="surface dot glass"></div>
+    {#each tabs as m, i}
       {@const Icon = m === activeTab ? m.activeIcon : m.icon}
       <a
         href={m.href}
+        style:--i={i}
         class:hidden-tab={minimized && m !== activeTab}
         inert={minimized}
         aria-current={m === activeTab ? 'page' : undefined}
@@ -65,6 +79,7 @@
       </a>
     {/each}
     <button
+      style:--i={tabs.length}
       class:hidden-tab={minimized && activeTab}
       inert={minimized}
       class:current={moreActive}
@@ -80,7 +95,8 @@
       <button class="expand" aria-label={expandLabel} onclick={expand}></button>
     {/if}
   </nav>
-  <a href={chat.href} class="ask glass" class:min={minimized} aria-label={chat.label}>
+  <a href={chat.href} class="ask" class:min={minimized} aria-label={chat.label}>
+    <div class="surface glass"></div>
     <ChatBubble />
   </a>
 </div>
@@ -89,7 +105,12 @@
   bind:this={dialog}
   aria-label={moreLabel}
   class="sheet font-inclusive"
-  onclick={(e) => e.target === dialog && dialog.close()}
+  class:closing
+  onclick={(e) => e.target === dialog && dismiss()}
+  oncancel={(e) => {
+    e.preventDefault();
+    dismiss();
+  }}
 >
   <div class="grabber" aria-hidden="true"></div>
   {#each more as m}
@@ -126,6 +147,12 @@
     background: linear-gradient(transparent, rgb(255 255 255 / 0.6));
   }
   .bar-wrap {
+    /* Share the screen left after wrap padding, gap, Ask button and bar padding; cap at 84px. */
+    --tab: min(5.25rem, (100vw - 2.75rem - 0.75rem - 4rem - 10px) / var(--n));
+    --bar: calc(var(--n) * var(--tab) + 10px);
+    /* Open surfaces are 64px tall, shrunken ones 54px. */
+    --shrink: calc(54 / 64);
+    --motion: 0.45s cubic-bezier(0.32, 0.72, 0, 1);
     position: fixed;
     inset-inline: 0;
     inset-block-end: max(1.375rem, env(safe-area-inset-bottom));
@@ -147,34 +174,69 @@
   :global(body:has(input:focus, textarea:focus)) .bar-wrap {
     display: none;
   }
+  /*
+   * Only translate, scale and opacity animate, so the browser can run the motion off the main
+   * thread while the page scrolls. The tabs keep their size; the box around them switches at once.
+   */
   .tabs {
     position: relative;
+    isolation: isolate;
     display: flex;
-    padding: 4px;
+    align-items: center;
+    inline-size: var(--bar);
+    block-size: 4rem;
+    padding-inline: 5px;
+  }
+  .tabs.min {
+    inline-size: 3.375rem;
+  }
+  .surface {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
     border-radius: 999px;
+    transition:
+      scale var(--motion),
+      opacity 0.2s;
+  }
+  .pill {
+    inline-size: var(--bar);
+    transform-origin: left;
+  }
+  .min .pill {
+    scale: 0.3 var(--shrink);
+    opacity: 0;
+  }
+  .dot {
+    inline-size: 3.375rem;
+    block-size: 3.375rem;
+    margin-block: auto;
+    opacity: 0;
+  }
+  .min .dot {
+    opacity: 1;
   }
   .tabs a,
   .tabs button {
+    position: relative;
     display: flex;
+    flex: none;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 2px;
-    /* Share the screen left after wrap padding, gap, Ask button and bar padding+border; cap at 84px. */
-    inline-size: min(5.25rem, (100vw - 2.75rem - 0.75rem - 4rem - 10px) / var(--n));
+    inline-size: var(--tab);
     block-size: 3.375rem;
     border-radius: 999px;
     font-size: 10px;
     font-weight: 600;
     line-height: 1.2;
     color: var(--color-slate-600);
-    overflow: hidden;
     transition:
-      inline-size 0.4s cubic-bezier(0.23, 1, 0.32, 1),
-      block-size 0.4s cubic-bezier(0.23, 1, 0.32, 1),
-      opacity 0.25s,
-      background-color 0.2s,
-      scale 0.15s;
+      translate var(--motion),
+      scale 0.2s,
+      opacity 0.2s,
+      background-color 0.2s;
   }
   .tabs :global(svg) {
     flex: none;
@@ -193,15 +255,24 @@
   }
   .tabs [aria-current='page'],
   .tabs .current {
-    background: rgb(15 23 42 / 0.06);
     color: var(--color-blue-700);
+  }
+  .tabs [aria-current='page']::before,
+  .tabs .current::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: rgb(15 23 42 / 0.06);
+    transition: opacity 0.2s;
   }
   .tabs a:active,
   .tabs button:active,
   .ask:active {
-    scale: 0.94;
+    scale: 0.96;
   }
-  @media (hover: hover) {
+  @media (hover: hover) and (pointer: fine) {
     .tabs a:not([aria-current='page']):hover,
     .tabs button:not(.current):hover {
       background: rgb(15 23 42 / 0.04);
@@ -213,28 +284,38 @@
     outline: 2px solid var(--color-blue-700);
     outline-offset: 2px;
   }
-  .tabs .hidden-tab {
-    inline-size: 0;
+  /* Every tab travels to the center of the 54px dot; the current one is the only one left there. */
+  .tabs.min > :is(a, button):not(.expand) {
+    translate: calc(27px - 5px - (var(--i) + 0.5) * var(--tab)) 0;
+  }
+  .tabs.min > .hidden-tab {
+    scale: 0.6;
     opacity: 0;
   }
-  .tabs.min > :not(.expand) {
-    block-size: 2.75rem;
+  .tabs.min > ::before {
+    opacity: 0;
   }
-  .tabs.min > :not(.hidden-tab, .expand) {
-    inline-size: 2.75rem;
-    background: none;
+  .tabs span {
+    transition: opacity 0.2s;
   }
   .tabs.min span {
-    display: none;
+    opacity: 0;
+  }
+  /* With its label gone, the icon moves down half the label's height to stay centered. */
+  @media (width >= 48rem) {
+    .tabs.min > :is(a, button):not(.expand) {
+      translate: calc(27px - 5px - (var(--i) + 0.5) * var(--tab)) 7px;
+    }
   }
   .tabs .expand {
     position: absolute;
-    inset: 0;
+    inset: 5px 0;
     inline-size: auto;
     block-size: auto;
-    background: none;
   }
   .ask {
+    position: relative;
+    isolation: isolate;
     display: grid;
     place-items: center;
     flex: none;
@@ -242,18 +323,21 @@
     block-size: 4rem;
     border-radius: 50%;
     color: var(--color-slate-600);
-    transition:
-      inline-size 0.4s cubic-bezier(0.23, 1, 0.32, 1),
-      block-size 0.4s cubic-bezier(0.23, 1, 0.32, 1),
-      scale 0.15s;
+    transition: scale 0.15s;
   }
-  .ask.min {
-    inline-size: 3.375rem;
-    block-size: 3.375rem;
+  .ask .surface {
+    transform-origin: right;
+  }
+  .ask.min .surface {
+    scale: var(--shrink);
+  }
+  .ask.min :global(svg) {
+    translate: 5px 0;
   }
   .ask :global(svg) {
     inline-size: 1.625rem;
     block-size: 1.625rem;
+    transition: translate var(--motion);
   }
   .sheet {
     inset: auto 0.5rem max(0.5rem, env(safe-area-inset-bottom));
@@ -265,33 +349,33 @@
     border-radius: 2rem;
     background: #fff;
     box-shadow: 0 8px 32px rgb(23 37 84 / 0.18);
-    translate: 0 calc(100% + 1rem);
-    transition:
-      translate 0.45s cubic-bezier(0.23, 1, 0.32, 1),
-      display 0.45s allow-discrete,
-      overlay 0.45s allow-discrete;
-  }
-  .sheet[open] {
-    translate: 0 0;
-  }
-  @starting-style {
-    .sheet[open] {
-      translate: 0 calc(100% + 1rem);
-    }
   }
   .sheet::backdrop {
-    background: rgb(15 23 42 / 0);
-    transition:
-      background-color 0.3s,
-      display 0.3s allow-discrete,
-      overlay 0.3s allow-discrete;
-  }
-  .sheet[open]::backdrop {
     background: rgb(15 23 42 / 0.25);
   }
-  @starting-style {
-    .sheet[open]::backdrop {
-      background: rgb(15 23 42 / 0);
+  @media (prefers-reduced-motion: no-preference) {
+    .sheet,
+    .sheet::backdrop {
+      transition: 450ms cubic-bezier(0.32, 0.72, 0, 1);
+      transition-property: translate, opacity;
+    }
+    .sheet.closing,
+    .sheet.closing::backdrop {
+      transition-duration: 300ms;
+    }
+    .sheet.closing {
+      translate: 0 calc(100% + 1rem);
+    }
+    .sheet.closing::backdrop {
+      opacity: 0;
+    }
+    @starting-style {
+      .sheet[open] {
+        translate: 0 calc(100% + 1rem);
+      }
+      .sheet[open]::backdrop {
+        opacity: 0;
+      }
     }
   }
   .sheet a {
@@ -303,9 +387,13 @@
     font-size: 17px;
     color: var(--color-slate-700);
   }
-  .sheet a:hover,
   .sheet a[aria-current='page'] {
     background: rgb(15 23 42 / 0.05);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .sheet a:hover {
+      background: rgb(15 23 42 / 0.05);
+    }
   }
   .grabber {
     inline-size: 2.25rem;
@@ -336,12 +424,28 @@
     block-size: 1.25rem;
   }
   @media (prefers-reduced-motion: reduce) {
+    .surface,
     .tabs a,
     .tabs button,
+    .tabs span,
+    .tabs ::before,
     .ask,
+    .ask :global(svg) {
+      transition-duration: 0s;
+    }
     .sheet,
     .sheet::backdrop {
-      transition-duration: 0s;
+      transition: opacity 200ms ease;
+    }
+    .sheet.closing,
+    .sheet.closing::backdrop {
+      opacity: 0;
+    }
+    @starting-style {
+      .sheet[open],
+      .sheet[open]::backdrop {
+        opacity: 0;
+      }
     }
   }
 </style>

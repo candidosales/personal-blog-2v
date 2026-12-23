@@ -25,7 +25,7 @@ const labels = { link: t("checkItOut"), close: t("services.contact.close") };
 ---
 
 <Layout title={t("home.title")}>
-  <Header client:only="svelte" />
+  <Header client:load url={Astro.url} />
   <main class="relative pbe-36 mx-auto max-w-6xl">
     <Hero />
 

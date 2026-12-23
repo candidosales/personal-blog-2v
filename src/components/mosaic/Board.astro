@@ -8,6 +8,22 @@ interface Props {
   link: string;
 }
 const { p, link } = Astro.props;
+// Drawn 20px tall. These are the widths of the icons that are not square, so the row holds its place before they load.
+const iconWidth: Record<string, number> = {
+  angular: 19,
+  "chakra-ui-3": 23,
+  expo: 22,
+  go: 54,
+  meilisearch: 34,
+  partytown: 19,
+  payloadcms: 17,
+  posthog: 36,
+  pwa: 50,
+  svelte: 17,
+  tailwind: 33,
+  vercel: 23,
+  "vite-plus": 36,
+};
 const swipes = p.phones.length > 0 || p.desktop.length > 1;
 ---
 
@@ -18,7 +34,7 @@ const swipes = p.phones.length > 0 || p.desktop.length > 1;
     <div class="mbs-3 lg:mbs-5 -mx-1 flex flex-wrap">
       {p.techs.map((t) => (
         <span class="tech rounded-md p-1 focus-visible:outline-2 focus-visible:outline-blue-700" tabindex="0">
-          <img class="h-5 w-auto" src={`/devicon/${t.icon}.svg`} alt={t.name} height="20" loading="lazy" />
+          <img class="h-5 max-w-none" src={`/devicon/${t.icon}.svg`} alt={t.name} width={iconWidth[t.icon] ?? 20} height="20" loading="lazy" />
           <span class="tip" aria-hidden="true">{t.name}</span>
         </span>
       ))}
