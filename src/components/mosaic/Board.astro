@@ -12,7 +12,7 @@ const { p, link } = Astro.props;
 
 <div class="board">
   <div class="info text-blue-900">
-    <h3 class="font-inclusive text-3xl lg:text-5xl text-blue-800">{p.title}</h3>
+    <h3 class="font-inclusive text-3xl lg:text-5xl text-blue-800 pe-12 md:pe-0">{p.title}</h3>
     <p class="mbs-2 lg:mbs-4 lg:text-xl text-balance">{p.description}</p>
     <div class="mbs-4 lg:mbs-6 flex flex-wrap gap-2">
       {p.techs.map((t) => (

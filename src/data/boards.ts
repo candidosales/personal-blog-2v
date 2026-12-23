@@ -9,7 +9,7 @@ export type SceneKind = "window" | "inner" | "phone" | "phones" | "wall";
 // [slug, scene, desktop columns of 24, phone columns of 6, phone height in vw]
 export type Tile = [string, SceneKind, number, number, number];
 
-// Screens live in /public/portfolio as <slug>-d1, -d2 (desktop) and -m1, -m2 (phone).
+// Screens live in /public/portfolio as <slug>-d1, -d2 (desktop) and -m1, -m2 (phone), and -logo.
 // `deep` and `tint` are the dark and light backdrops. `url` is matched against "<item url>/".
 type Look = [
   slug: string,
@@ -18,6 +18,7 @@ type Look = [
   tint: string,
   desktop: 1 | 2,
   phones: boolean,
+  logo?: boolean,
 ];
 
 type Item = {
@@ -28,7 +29,7 @@ type Item = {
 };
 
 const build = (items: Item[], looks: Look[]) =>
-  looks.map(([slug, match, deep, tint, desktop, phones]) => {
+  looks.map(([slug, match, deep, tint, desktop, phones, logo]) => {
     const { title, description, url, techs } = items.find((p) => `${p.url}/`.includes(match))!;
     const shot = (name: string) => `/portfolio/${slug}-${name}.webp`;
     return {
@@ -40,6 +41,7 @@ const build = (items: Item[], looks: Look[]) =>
       url,
       techs,
       desktop: ["d1", "d2"].slice(0, desktop).map(shot),
+      logo: logo && shot("logo"),
       phones: phones ? ["m1", "m2"].map(shot) : [],
     };
   });
@@ -64,7 +66,7 @@ export const projectBoards = (t: any) =>
 
 export const openSourceBoards = (t: any) =>
   build(openSourceData(t), [
-    ["wp-agent-tool", "/wp-agent-tool/", "#b8476f", "#f9e3ef", 1, false],
+    ["wp-agent-tool", "/wp-agent-tool/", "#b8476f", "#f9e3ef", 1, false, true],
     ["format-code", "figma.com/community", "#e3ad2b", "#fdf0c4", 1, false],
     ["landing-page-book", "/landing-page-book", "#d98a1c", "#fdeccb", 2, true],
     ["blog-1v", "/personal-blog/", "#1f8f80", "#cdeee8", 2, true],
@@ -74,7 +76,7 @@ export const openSourceBoards = (t: any) =>
     ["cloud-function", "/cloud-function-go/", "#1f8fb5", "#d6eef8", 2, false],
     ["blog-2v", "/personal-blog-2v/", "#2447c9", "#dbe6fd", 2, true],
     ["figma-plugin", "/figma-plugin-svelte-vite/", "#6b4de0", "#e6e0fc", 1, false],
-    ["dependency-report", "/dependency-report/", "#b8434f", "#fbdfe2", 1, false],
+    ["dependency-report", "/dependency-report/", "#b8434f", "#fbdfe2", 2, true],
   ]);
 
 export const extrasBoards = (t: any) =>

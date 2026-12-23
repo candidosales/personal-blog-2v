@@ -20,6 +20,7 @@ const wall = [first, second, second, first, first, second];
   {(kind === "window" || kind === "inner") && (
     <img class="shot" src={kind === "window" ? first : second} alt="" loading="lazy" />
   )}
+  {kind === "window" && p.logo && <img class="logo" src={p.logo} alt="" loading="lazy" />}
   {kind === "phone" && <PhoneFrame src={p.phones[0]} alt="" device="iphone" class="one" />}
   {kind === "phones" && (
     <Fragment>
@@ -61,6 +62,14 @@ const wall = [first, second, second, first, first, second];
     max-height: 82cqh;
     border-radius: 1.6cqmin;
     box-shadow: 0 3cqmin 8cqmin rgb(15 23 42 / 0.3);
+  }
+  .logo {
+    position: absolute;
+    right: 4cqw;
+    bottom: 6cqh;
+    width: min(42cqw, 52cqh);
+    height: auto;
+    filter: drop-shadow(0 1.5cqmin 3cqmin rgb(15 23 42 / 0.35));
   }
   /* In a narrow tile the window bleeds off the right edge, so it stays readable. */
   @container (max-aspect-ratio: 1 / 1) {
