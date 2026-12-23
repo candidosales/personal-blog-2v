@@ -1,10 +1,6 @@
 export const extrasData = (t: any) => {
   return [
     {
-      image: {
-        url: "/extras/do-you-know-yourself.webp",
-        alt: t("extras.0.title"),
-      },
       title: t("extras.0.title"),
       description: t("extras.0.description"),
       url: "https://dyky.app/",
@@ -28,14 +24,9 @@ export const extrasData = (t: any) => {
       ],
     },
     {
-      image: {
-        url: "/extras/template-social-generator.png",
-        alt: t("extras.2.title"),
-      },
       title: t("extras.2.title"),
       description: t("extras.2.description"),
       url: "https://social-templates.vercel.app/",
-      background: "bg-gray-200",
       techs: [
         {
           icon: "svelte",
@@ -56,14 +47,9 @@ export const extrasData = (t: any) => {
       ],
     },
     {
-      image: {
-        url: "/extras/my-agenda-cultural.png",
-        alt: t("extras.3.title"),
-      },
       title: t("extras.3.title"),
       description: t("extras.3.description"),
       url: "https://carnaval-sp-ec736.web.app/",
-      background: "bg-blue-100",
       techs: [
         {
           icon: "angular",

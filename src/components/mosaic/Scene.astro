@@ -1,0 +1,115 @@
+---
+// One staged image of a project. Everything is sized from the container, so a scene fits any tile.
+import PhoneFrame from "@components/PhoneFrame.astro";
+import type { Board, SceneKind } from "@data/boards";
+
+interface Props {
+  p: Board;
+  kind: SceneKind;
+  alt?: string;
+  class?: string;
+}
+const { p, kind, alt = "", class: cls = "" } = Astro.props;
+const [first, second = first] = p.desktop;
+const wall = [first, second, second, first, first, second];
+---
+
+<span
+  class={`scene ${kind} ${cls}`}
+  style={`--deep:${p.deep};--tint:${p.tint}`}
+>
+  {(kind === "window" || kind === "inner") && (
+    <img class="shot" src={kind === "window" ? first : second} alt={alt} loading="lazy" />
+  )}
+  {kind === "window" && p.logo && <img class="logo" src={p.logo} alt="" loading="lazy" />}
+  {kind === "phone" && <PhoneFrame src={p.phones[0]} alt="" device="iphone" class="one" />}
+  {kind === "phones" && (
+    <Fragment>
+      <PhoneFrame src={p.phones[1]} alt="" device="iphone" class="back" />
+      <PhoneFrame src={p.phones[0]} alt="" device="iphone" class="front" />
+    </Fragment>
+  )}
+  {kind === "wall" && (
+    <span class="plane">
+      {wall.map((src) => <img src={src} alt="" loading="lazy" />)}
+    </span>
+  )}
+</span>
+
+<style>
+  .scene {
+    container-type: size;
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background: linear-gradient(
+      135deg,
+      color-mix(in oklab, var(--tint) 70%, white) 15%,
+      color-mix(in oklab, var(--deep) 34%, white)
+    );
+  }
+  .shot {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: auto;
+    height: auto;
+    max-width: 84cqw;
+    max-height: 82cqh;
+    border-radius: 1.6cqmin;
+    box-shadow: 0 2cqmin 6cqmin rgb(15 23 42 / 0.14);
+  }
+  .logo {
+    position: absolute;
+    right: 4cqw;
+    bottom: 6cqh;
+    width: min(32cqw, 40cqh);
+    height: auto;
+    filter: drop-shadow(0 1.5cqmin 3cqmin rgb(15 23 42 / 0.35));
+  }
+  /* In a narrow tile the window bleeds off the right edge, so it stays readable. */
+  @container (max-aspect-ratio: 1 / 1) {
+    .shot {
+      inset: 14cqh auto auto 12cqw;
+      margin: 0;
+      width: auto;
+      max-width: none;
+      max-height: none;
+      height: 62cqh;
+    }
+  }
+  .scene :global(.phone) {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+  }
+  .scene :global(.one) {
+    width: min(56cqw, 41cqh);
+    translate: -50% -50%;
+  }
+  .scene :global(.back) {
+    width: min(42cqw, 37cqh);
+    translate: -88% -56%;
+    rotate: -7deg;
+  }
+  .scene :global(.front) {
+    width: min(42cqw, 37cqh);
+    translate: -14% -44%;
+    rotate: 5deg;
+  }
+  .plane {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(150cqw, 230cqh);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2cqmin;
+    transform: translate(-50%, -50%) rotate(-16deg) skewX(12deg);
+  }
+  .plane img {
+    width: 100%;
+    height: auto;
+    border-radius: 1.2cqmin;
+  }
+</style>

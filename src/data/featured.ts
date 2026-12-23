@@ -1,4 +1,4 @@
-// Featured products with a `story`. English only: feeds the chat and the MCP server, not the UI.
+// Featured products with a `story`. The story is English only and feeds the chat and the MCP server.
 export const featuredData = (t: any) => [
   {
     slug: "converte-extrato",

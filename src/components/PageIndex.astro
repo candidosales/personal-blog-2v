@@ -1,11 +1,16 @@
 ---
 import Layout from "@layouts/Layout.astro";
 import Hero from "@components/Hero.astro";
-import Card from "@components/Card.astro";
+import Mosaic from "@components/mosaic/Mosaic.astro";
 
-import { openSourceData } from "@data/openSource";
-import { extrasData } from "@data/extras";
-import { projectsData } from "@data/projects";
+import {
+  extrasBoards,
+  extrasTiles,
+  openSourceBoards,
+  openSourceTiles,
+  projectBoards,
+  projectTiles,
+} from "@data/boards";
 
 import TitleSection from "@components/TitleSection.astro";
 import Quotes from "@components/Quotes.astro";
@@ -16,9 +21,7 @@ import Header from "./Header.svelte";
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-const openSource = openSourceData(t);
-const projects = projectsData(t);
-const extras = extrasData(t);
+const labels = { link: t("checkItOut"), close: t("services.contact.close") };
 ---
 
 <Layout title={t("home.title")}>
@@ -28,51 +31,11 @@ const extras = extrasData(t);
 
     <div class="my-16 px-4 animate-fade-in-projects">
       <TitleSection title={t("projects")} subtitle={t("projects.subtitle")} />
-      <div class="space-y-12 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-8 sm:space-y-0 lg:grid-cols-3 lg:gap-x-8 mbe-16">
-        {projects.map((p) => (
-          <Card
-            title={p.title}
-            titleClass={p.titleClass}
-            description={p.description}
-            href={p.url}
-            image={p.image}
-            techs={p.techs}
-            loadingImage="eager"
-            background={p.background}
-            linkLabel={t("checkItOut")}
-          />
-        ))}
-      </div>
+      <Mosaic items={projectBoards(t)} tiles={projectTiles} {...labels} />
       <TitleSection title={t("openSource")} subtitle={t("openSource.subtitle")} />
-      <div class="space-y-12 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-8 sm:space-y-0 lg:grid-cols-3 lg:gap-x-8 mbe-16">
-        {openSource.map((p, index) => (
-          <Card
-            title={p.title}
-            description={p.description}
-            href={p.url}
-            image={p.image}
-            techs={p.techs}
-            loadingImage="lazy"
-            background={p.background}
-            linkLabel={t("checkItOut")}
-          />
-        ))}
-      </div>
+      <Mosaic items={openSourceBoards(t)} tiles={openSourceTiles} {...labels} />
       <TitleSection title={t("extras")} subtitle={t("extras.subtitle")} />
-      <div class="space-y-12 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-8 sm:space-y-0 lg:grid-cols-3 lg:gap-x-8 mbe-16">
-        {extras.map((p) => (
-          <Card
-            title={p.title}
-            description={p.description}
-            href={p.url}
-            image={p.image}
-            techs={p.techs}
-            loadingImage="lazy"
-            background={p.background}
-            linkLabel={t("checkItOut")}
-          />
-        ))}
-      </div>
+      <Mosaic items={extrasBoards(t)} tiles={extrasTiles} {...labels} />
 
       <Quotes />
     </div>

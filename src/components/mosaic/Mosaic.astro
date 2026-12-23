@@ -1,0 +1,150 @@
+---
+import Scene from "./Scene.astro";
+import BoardView from "./Board.astro";
+import type { Board, Tile } from "@data/boards";
+
+interface Props {
+  items: Board[];
+  tiles: Tile[];
+  link: string;
+  close: string;
+}
+const { items, tiles, link, close } = Astro.props;
+
+const bySlug = Object.fromEntries(items.map((p) => [p.slug, p]));
+---
+
+<div class="mosaic mbe-16">
+  {tiles.map(([slug, kind, d, m, h]) => (
+    <a
+      href={bySlug[slug].url}
+      target="_blank"
+      data-open={slug}
+      aria-haspopup="dialog"
+      class="tile focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700"
+      style={`--d:${d};--m:${m};--h:${h}vw`}
+    >
+      <Scene p={bySlug[slug]} kind={kind} class="size-full" />
+      <span class="name font-inclusive text-slate-900">{bySlug[slug].title}</span>
+    </a>
+  ))}
+</div>
+
+{items.map((p) => (
+  <dialog id={`board-${p.slug}`} aria-label={p.title} class="board-sheet">
+    <form method="dialog" class="close">
+      <button aria-label={close} class="grid size-10 place-items-center rounded-full glass text-blue-900 cursor-pointer">
+        <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+    </form>
+    <BoardView p={p} link={link} />
+  </dialog>
+))}
+
+<style>
+  .mosaic {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.5rem;
+  }
+  .tile {
+    position: relative;
+    grid-column: span var(--m);
+    height: var(--h);
+    overflow: hidden;
+    border-radius: 1rem;
+    cursor: pointer;
+  }
+  .name {
+    position: absolute;
+    bottom: 0.5rem;
+    left: 0.5rem;
+    max-width: calc(100% - 1rem);
+    padding: 0.25rem 0.7rem;
+    border-radius: 1rem;
+    box-shadow: 0 1px 6px rgb(15 23 42 / 0.18);
+    background: rgb(255 255 255 / 0.62);
+    backdrop-filter: blur(14px) saturate(1.5);
+    font-size: 0.875rem;
+    line-height: 1.25;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .board-sheet {
+    width: 100%;
+    max-width: 76rem;
+    max-height: calc(100dvh - 3rem);
+    margin: auto auto 0;
+    padding: 1.5rem 1rem 2rem;
+    overflow: hidden auto;
+    border-radius: 1.5rem 1.5rem 0 0;
+    background: #fff8f1;
+  }
+  .board-sheet::backdrop {
+    background: rgb(23 37 84 / 0.45);
+  }
+  .close {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    height: 0;
+    display: flex;
+    justify-content: flex-end;
+  }
+  @media (min-width: 48rem) {
+    .mosaic {
+      grid-template-columns: repeat(24, 1fr);
+      gap: 0.75rem;
+    }
+    .tile {
+      grid-column: span var(--d);
+      height: 18rem;
+    }
+    .name {
+      font-size: 1rem;
+    }
+    .board-sheet {
+      margin: auto;
+      padding: 0.75rem;
+      border-radius: 1.75rem;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .tile > :global(.scene > *) {
+      transition: scale 500ms var(--ease-out);
+    }
+    @media (hover: hover) {
+      .tile:hover > :global(.scene > *) {
+        scale: 1.04;
+      }
+    }
+    .board-sheet[open] {
+      transition:
+        opacity 250ms var(--ease-out),
+        translate 250ms var(--ease-out);
+      @starting-style {
+        opacity: 0;
+        translate: 0 2rem;
+      }
+    }
+  }
+</style>
+
+<style is:global>
+  html:has(dialog.board-sheet[open]) {
+    overflow: hidden;
+  }
+</style>
+
+<script>
+  document.addEventListener("click", (e) => {
+    const target = e.target as Element;
+    if (target.matches("dialog.board-sheet")) (target as HTMLDialogElement).close();
+
+    const tile = target.closest<HTMLElement>("[data-open]");
+    if (!tile || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    document.querySelector<HTMLDialogElement>(`#board-${tile.dataset.open}`)!.showModal();
+  });
+</script>
