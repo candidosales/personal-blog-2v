@@ -1,0 +1,145 @@
+---
+import Scene from "./Scene.astro";
+import BoardView from "./Board.astro";
+import type { Board, Tile } from "@data/boards";
+
+interface Props {
+  items: Board[];
+  tiles: Tile[];
+  link: string;
+  close: string;
+}
+const { items, tiles, link, close } = Astro.props;
+
+const bySlug = Object.fromEntries(items.map((p) => [p.slug, p]));
+---
+
+<div class="mosaic mbe-16">
+  {tiles.map(([slug, kind, d, m, h]) => (
+    <button
+      type="button"
+      data-open={slug}
+      class="tile focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700"
+      style={`--d:${d};--m:${m};--h:${h}vw`}
+    >
+      <Scene p={bySlug[slug]} kind={kind} class="size-full" />
+      <span class="name font-inclusive text-blue-900">{bySlug[slug].title}</span>
+    </button>
+  ))}
+</div>
+
+{items.map((p) => (
+  <dialog id={`board-${p.slug}`} aria-label={p.title} class="sheet">
+    <form method="dialog" class="close">
+      <button aria-label={close} class="grid size-10 place-items-center rounded-full glass text-blue-900 cursor-pointer">
+        <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+    </form>
+    <BoardView p={p} link={link} />
+  </dialog>
+))}
+
+<style>
+  .mosaic {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.5rem;
+  }
+  .tile {
+    position: relative;
+    grid-column: span var(--m);
+    height: var(--h);
+    overflow: hidden;
+    border-radius: 1rem;
+    cursor: pointer;
+  }
+  .name {
+    position: absolute;
+    bottom: 0.5rem;
+    left: 0.5rem;
+    max-width: calc(100% - 1rem);
+    overflow: hidden;
+    padding: 0.15rem 0.7rem;
+    border-radius: 99px;
+    box-shadow: 0 1px 6px rgb(15 23 42 / 0.18);
+    background: white;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .sheet {
+    width: 100%;
+    max-width: 76rem;
+    max-height: calc(100dvh - 3rem);
+    margin: auto auto 0;
+    padding: 1.5rem 1rem 2rem;
+    overflow: hidden auto;
+    border-radius: 1.5rem 1.5rem 0 0;
+    background: #fff8f1;
+  }
+  .sheet::backdrop {
+    background: rgb(23 37 84 / 0.45);
+  }
+  .close {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    height: 0;
+    display: flex;
+    justify-content: flex-end;
+  }
+  @media (min-width: 64rem) {
+    .mosaic {
+      grid-template-columns: repeat(24, 1fr);
+      gap: 0.75rem;
+    }
+    .tile {
+      grid-column: span var(--d);
+      height: 18rem;
+    }
+    .sheet {
+      margin: auto;
+      padding: 0.75rem;
+      border-radius: 1.75rem;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .tile > :global(.scene > *) {
+      transition: scale 500ms var(--ease-out);
+    }
+    @media (hover: hover) {
+      .tile:hover > :global(.scene > *) {
+        scale: 1.04;
+      }
+    }
+    .sheet[open] {
+      transition:
+        opacity 250ms var(--ease-out),
+        translate 250ms var(--ease-out);
+      @starting-style {
+        opacity: 0;
+        translate: 0 2rem;
+      }
+    }
+  }
+</style>
+
+<style is:global>
+  html:has(dialog.sheet[open]) {
+    overflow: hidden;
+  }
+</style>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    document.querySelectorAll<HTMLElement>("[data-open]").forEach((tile) => {
+      tile.addEventListener("click", () => {
+        document.querySelector<HTMLDialogElement>(`#board-${tile.dataset.open}`)!.showModal();
+      });
+    });
+    document.querySelectorAll<HTMLDialogElement>("dialog.sheet").forEach((dialog) => {
+      dialog.addEventListener("click", (e) => {
+        if (e.target === dialog) dialog.close();
+      });
+    });
+  });
+</script>

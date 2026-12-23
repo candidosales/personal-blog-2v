@@ -1,0 +1,109 @@
+---
+// A project laid out as a board: text card plus staged images. On phones the images become a swipe rail.
+import Scene from "./Scene.astro";
+import type { Board } from "@data/boards";
+
+interface Props {
+  p: Board;
+  link: string;
+}
+const { p, link } = Astro.props;
+---
+
+<div class="board">
+  <div class="info text-blue-900">
+    <h3 class="font-inclusive text-3xl lg:text-5xl text-blue-800">{p.title}</h3>
+    <p class="mbs-2 lg:mbs-4 lg:text-xl text-balance">{p.description}</p>
+    <div class="mbs-4 lg:mbs-6 flex flex-wrap gap-2">
+      {p.techs.map((t) => (
+        <img class="h-5 w-auto" src={`/devicon/${t.icon}.svg`} title={t.name} alt={t.name} height="20" />
+      ))}
+    </div>
+    <a
+      href={p.url}
+      target="_blank"
+      class="mbs-5 lg:mbs-auto inline-flex self-start rounded-full bg-blue-800 px-5 py-2.5 text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+    >
+      {link}
+    </a>
+  </div>
+  <div class="rail" tabindex="0" role="group" aria-label={p.title}>
+    <Scene p={p} kind="window" class="tile a" />
+    {p.phones.length > 0 && <Scene p={p} kind="phones" class="tile b" />}
+    {p.desktop.length > 1 && <Scene p={p} kind="inner" class="tile c" />}
+    {p.desktop.length > 1 && p.phones.length > 0 && <Scene p={p} kind="wall" class="tile d" />}
+  </div>
+</div>
+
+<style>
+  .info {
+    display: flex;
+    flex-direction: column;
+  }
+  .rail {
+    display: flex;
+    gap: 0.75rem;
+    margin: 1.25rem -1rem 0;
+    padding-inline: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1rem;
+    scrollbar-width: none;
+  }
+  .rail > :global(.tile) {
+    flex: none;
+    height: 19rem;
+    border-radius: 1rem;
+    scroll-snap-align: start;
+  }
+  .rail > :global(.a),
+  .rail > :global(.c),
+  .rail > :global(.d) {
+    width: 84vw;
+  }
+  .rail > :global(.b) {
+    order: -1;
+    width: 62vw;
+  }
+  .rail > :global(.tile:only-child) {
+    width: 100%;
+  }
+  @media (min-width: 64rem) {
+    .board {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 0.75rem;
+    }
+    .info {
+      grid-column: span 5;
+      min-height: 26rem;
+      padding: 2rem;
+      border-radius: 1rem;
+      background: white;
+    }
+    .rail {
+      display: contents;
+    }
+    .rail > :global(.tile) {
+      width: auto;
+      height: 26rem;
+    }
+    .rail > :global(.a) {
+      grid-column: span 7;
+    }
+    .rail > :global(.b) {
+      order: 0;
+      grid-column: span 5;
+      height: 30rem;
+    }
+    .rail > :global(.c) {
+      grid-column: span 7;
+      height: 30rem;
+    }
+    .rail > :global(.d),
+    .rail > :global(.a + .c),
+    .rail > :global(.b:last-child) {
+      grid-column: span 12;
+    }
+  }
+</style>
