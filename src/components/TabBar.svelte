@@ -1,16 +1,18 @@
 <script lang="ts">
+  import { tick } from 'svelte';
   import type { MenuItem } from '../env';
-  import { links as contactLinks } from './Contact.svelte';
   import ChatBubble from './icons/ChatBubble.svelte';
+  import { links as contactLinks } from './Contact.svelte';
 
   interface Props {
-    tabs: MenuItem[];
+    tabs: (MenuItem & { activeIcon: MenuItem['icon'] })[];
     more: MenuItem[];
-    chat: { href: string; label: string; placeholder: string };
+    chat: { href: string; label: string };
     moreLabel: string;
+    expandLabel: string;
   }
 
-  let { tabs, more, chat, moreLabel }: Props = $props();
+  let { tabs, more, chat, moreLabel, expandLabel }: Props = $props();
 
   const path = window.location.pathname.replace(/\/$/, '') || '/';
   const trim = (href: string) => href.replace(/\/$/, '') || '/';
@@ -22,6 +24,7 @@
 
   let minimized = $state(false);
   let dialog: HTMLDialogElement;
+  let nav: HTMLElement;
 
   // iOS 26 tab bar behavior: shrink while scrolling down, restore on scroll up.
   let lastY = 0;
@@ -31,48 +34,55 @@
     minimized = y > lastY && y > 80;
     lastY = y;
   }
+
+  async function expand() {
+    minimized = false;
+    await tick();
+    nav.querySelector<HTMLElement>('a[aria-current], button')?.focus({ preventScroll: true });
+  }
 </script>
 
 <svelte:window onscroll={onScroll} />
 
 <div class="fade" aria-hidden="true"></div>
-<div class="bar-wrap font-inclusive">
-  <nav class="tabs glass" class:min={minimized} style:--n={tabs.length + 1} aria-label="navigation">
+<div class="bar-wrap font-inclusive" style:--n={tabs.length + 1}>
+  <nav
+    bind:this={nav}
+    class="tabs glass"
+    class:min={minimized}
+    aria-label="navigation"
+  >
     {#each tabs as m}
+      {@const Icon = m === activeTab ? m.activeIcon : m.icon}
       <a
         href={m.href}
-        class:hidden-tab={minimized && m !== (activeTab ?? tabs[0])}
-        inert={minimized && m !== (activeTab ?? tabs[0])}
+        class:hidden-tab={minimized && m !== activeTab}
+        inert={minimized}
         aria-current={m === activeTab ? 'page' : undefined}
-        aria-label={m.label}
       >
-        <m.icon />
+        <Icon />
         <span>{m.label}</span>
       </a>
     {/each}
     <button
-      class:hidden-tab={minimized}
+      class:hidden-tab={minimized && activeTab}
       inert={minimized}
       class:current={moreActive}
       aria-haspopup="dialog"
       onclick={() => dialog.showModal()}
     >
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="size-6" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width={moreActive ? 2.5 : 1.5} class="size-6" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM12.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM18.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
       </svg>
       <span>{moreLabel}</span>
     </button>
+    {#if minimized}
+      <button class="expand" aria-label={expandLabel} onclick={expand}></button>
+    {/if}
   </nav>
-  {#if minimized}
-    <a href={chat.href} class="ask-pill glass">
-      <ChatBubble aria-hidden="true" />
-      {chat.placeholder}
-    </a>
-  {:else}
-    <a href={chat.href} class="fab glass" aria-label={chat.label}>
-      <ChatBubble aria-hidden="true" />
-    </a>
-  {/if}
+  <a href={chat.href} class="ask glass" class:min={minimized} aria-label={chat.label}>
+    <ChatBubble />
+  </a>
 </div>
 
 <dialog
@@ -121,16 +131,24 @@
     inset-block-end: max(1.375rem, env(safe-area-inset-bottom));
     z-index: 40;
     display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    gap: 0.5rem;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    /* Keep the open bar's width when shrunken, so each button stays at its own edge. */
+    max-inline-size: calc(var(--n) * 5.25rem + 10px + 0.75rem + 4rem + 2.75rem);
+    margin-inline: auto;
     padding-inline: 1.375rem;
     pointer-events: none;
   }
   .bar-wrap > * {
     pointer-events: auto;
   }
+  /* On iOS the bar rides above the keyboard and covers the field being typed in. */
+  :global(body:has(input:focus, textarea:focus)) .bar-wrap {
+    display: none;
+  }
   .tabs {
+    position: relative;
     display: flex;
     padding: 4px;
     border-radius: 999px;
@@ -143,7 +161,7 @@
     justify-content: center;
     gap: 2px;
     /* Share the screen left after wrap padding, gap, Ask button and bar padding+border; cap at 84px. */
-    inline-size: min(5.25rem, (100vw - 2.75rem - 0.5rem - 4rem - 10px) / var(--n));
+    inline-size: min(5.25rem, (100vw - 2.75rem - 0.75rem - 4rem - 10px) / var(--n));
     block-size: 3.375rem;
     border-radius: 999px;
     font-size: 10px;
@@ -153,13 +171,25 @@
     overflow: hidden;
     transition:
       inline-size 0.4s cubic-bezier(0.23, 1, 0.32, 1),
+      block-size 0.4s cubic-bezier(0.23, 1, 0.32, 1),
       opacity 0.25s,
       background-color 0.2s,
       scale 0.15s;
   }
   .tabs :global(svg) {
-    inline-size: 1.75rem;
-    block-size: 1.75rem;
+    flex: none;
+    inline-size: 1.625rem;
+    block-size: 1.625rem;
+  }
+  /* Phones show icons only; the label stays for screen readers. */
+  @media (width < 48rem) {
+    .tabs span {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
   }
   .tabs [aria-current='page'],
   .tabs .current {
@@ -168,8 +198,7 @@
   }
   .tabs a:active,
   .tabs button:active,
-  .fab:active,
-  .ask-pill:active {
+  .ask:active {
     scale: 0.94;
   }
   @media (hover: hover) {
@@ -180,8 +209,7 @@
   }
   .tabs a:focus-visible,
   .tabs button:focus-visible,
-  .fab:focus-visible,
-  .ask-pill:focus-visible {
+  .ask:focus-visible {
     outline: 2px solid var(--color-blue-700);
     outline-offset: 2px;
   }
@@ -189,35 +217,43 @@
     inline-size: 0;
     opacity: 0;
   }
-  .tabs.min a:not(.hidden-tab) {
-    inline-size: 3.375rem;
+  .tabs.min > :not(.expand) {
+    block-size: 2.75rem;
+  }
+  .tabs.min > :not(.hidden-tab, .expand) {
+    inline-size: 2.75rem;
+    background: none;
   }
   .tabs.min span {
     display: none;
   }
-  .fab {
-    inline-size: 4rem;
-    block-size: 4rem;
-    flex: none;
-    border-radius: 50%;
+  .tabs .expand {
+    position: absolute;
+    inset: 0;
+    inline-size: auto;
+    block-size: auto;
+    background: none;
+  }
+  .ask {
     display: grid;
     place-items: center;
-    color: var(--color-slate-600);
-    transition: scale 0.15s;
-  }
-  .ask-pill {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+    flex: none;
+    inline-size: 4rem;
     block-size: 4rem;
-    padding-inline: 1.25rem;
-    border-radius: 999px;
-    color: var(--color-slate-500);
-    font-size: 15px;
-    flex: 0 1 16rem;
-    white-space: nowrap;
-    overflow: hidden;
-    transition: scale 0.15s;
+    border-radius: 50%;
+    color: var(--color-slate-600);
+    transition:
+      inline-size 0.4s cubic-bezier(0.23, 1, 0.32, 1),
+      block-size 0.4s cubic-bezier(0.23, 1, 0.32, 1),
+      scale 0.15s;
+  }
+  .ask.min {
+    inline-size: 3.375rem;
+    block-size: 3.375rem;
+  }
+  .ask :global(svg) {
+    inline-size: 1.625rem;
+    block-size: 1.625rem;
   }
   .sheet {
     inset: auto 0.5rem max(0.5rem, env(safe-area-inset-bottom));
@@ -302,6 +338,7 @@
   @media (prefers-reduced-motion: reduce) {
     .tabs a,
     .tabs button,
+    .ask,
     .sheet,
     .sheet::backdrop {
       transition-duration: 0s;
