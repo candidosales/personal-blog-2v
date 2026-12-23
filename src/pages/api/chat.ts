@@ -88,7 +88,9 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       }),
     },
     stopWhen: isStepCount(2),
-    maxOutputTokens: 800,
+    // Haiku 5.5 thinks by default and thinking counts toward this limit, so leave room beyond the answer.
+    maxOutputTokens: 2000,
+    providerOptions: { anthropic: { effort: "low" } },
   });
   return createUIMessageStreamResponse({ stream: toUIMessageStream({ stream: result.stream }) });
 };
