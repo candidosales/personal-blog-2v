@@ -159,7 +159,7 @@ const workSteps = [
 ---
 
 <Layout title={t("services.title")} noindex={true} nofollow={true}>
-  <Header client:only="svelte" />
+  <Header client:load url={Astro.url} />
   <main class="relative pbe-36 mx-auto max-w-5xl my-16 px-4">
     <h1 class="text-3xl leading-8 font-medium tracking-tight text-blue-800 sm:text-4xl mbs-10 animate-fade-in-up">
       {t("services.title")}

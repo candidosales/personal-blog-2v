@@ -20,7 +20,7 @@ const lang = getLangFromUrl(Astro.url);
   withTopBarBlur={false}
   withGradient={false}
 >
-  <Header client:only="svelte" />
+  <Header client:load url={Astro.url} />
   <main class="relative pbe-50 max-w-6xl mx-auto mbs-16 mbe-16 px-4">
     <header class="mbe-8 prose prose-h1:font-medium prose-h1:mbe-2 max-w-none">
       <h1 class="text-balance mbe-0 text-blue-800">{frontmatter.title}</h1>

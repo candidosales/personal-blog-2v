@@ -5,6 +5,7 @@
   import { links as contactLinks } from './Contact.svelte';
 
   interface Props {
+    path: string;
     tabs: (MenuItem & { activeIcon: MenuItem['icon'] })[];
     more: MenuItem[];
     chat: { href: string; label: string };
@@ -12,10 +13,10 @@
     expandLabel: string;
   }
 
-  let { tabs, more, chat, moreLabel, expandLabel }: Props = $props();
+  let { path: pathname, tabs, more, chat, moreLabel, expandLabel }: Props = $props();
 
-  const path = window.location.pathname.replace(/\/$/, '') || '/';
   const trim = (href: string) => href.replace(/\/$/, '') || '/';
+  const path = trim(pathname);
   const isActive = (href: string) => path === trim(href) || path.startsWith(trim(href) + '/');
   // Home (tabs[0]) is a prefix of every localized path, so it only matches exactly.
   const activeTab =
@@ -23,6 +24,7 @@
   const moreActive = more.some((m) => !m.targetBlank && isActive(m.href));
 
   let minimized = $state(false);
+  let closing = $state(false);
   let dialog: HTMLDialogElement;
   let nav: HTMLElement;
 
@@ -39,6 +41,15 @@
     minimized = false;
     await tick();
     nav.querySelector<HTMLElement>('a[aria-current], button')?.focus({ preventScroll: true });
+  }
+
+  // The dialog stays open until the exit ends: Safari drops it and its backdrop as soon as it closes.
+  async function dismiss() {
+    closing = true;
+    await tick();
+    await Promise.allSettled(dialog.getAnimations().map((a) => a.finished));
+    dialog.close();
+    closing = false;
   }
 </script>
 
@@ -94,7 +105,12 @@
   bind:this={dialog}
   aria-label={moreLabel}
   class="sheet font-inclusive"
-  onclick={(e) => e.target === dialog && dialog.close()}
+  class:closing
+  onclick={(e) => e.target === dialog && dismiss()}
+  oncancel={(e) => {
+    e.preventDefault();
+    dismiss();
+  }}
 >
   <div class="grabber" aria-hidden="true"></div>
   {#each more as m}
@@ -254,9 +270,9 @@
   .tabs a:active,
   .tabs button:active,
   .ask:active {
-    scale: 0.94;
+    scale: 0.96;
   }
-  @media (hover: hover) {
+  @media (hover: hover) and (pointer: fine) {
     .tabs a:not([aria-current='page']):hover,
     .tabs button:not(.current):hover {
       background: rgb(15 23 42 / 0.04);
@@ -333,33 +349,33 @@
     border-radius: 2rem;
     background: #fff;
     box-shadow: 0 8px 32px rgb(23 37 84 / 0.18);
-    translate: 0 calc(100% + 1rem);
-    transition:
-      translate 0.45s cubic-bezier(0.23, 1, 0.32, 1),
-      display 0.45s allow-discrete,
-      overlay 0.45s allow-discrete;
-  }
-  .sheet[open] {
-    translate: 0 0;
-  }
-  @starting-style {
-    .sheet[open] {
-      translate: 0 calc(100% + 1rem);
-    }
   }
   .sheet::backdrop {
-    background: rgb(15 23 42 / 0);
-    transition:
-      background-color 0.3s,
-      display 0.3s allow-discrete,
-      overlay 0.3s allow-discrete;
-  }
-  .sheet[open]::backdrop {
     background: rgb(15 23 42 / 0.25);
   }
-  @starting-style {
-    .sheet[open]::backdrop {
-      background: rgb(15 23 42 / 0);
+  @media (prefers-reduced-motion: no-preference) {
+    .sheet,
+    .sheet::backdrop {
+      transition: 450ms cubic-bezier(0.32, 0.72, 0, 1);
+      transition-property: translate, opacity;
+    }
+    .sheet.closing,
+    .sheet.closing::backdrop {
+      transition-duration: 300ms;
+    }
+    .sheet.closing {
+      translate: 0 calc(100% + 1rem);
+    }
+    .sheet.closing::backdrop {
+      opacity: 0;
+    }
+    @starting-style {
+      .sheet[open] {
+        translate: 0 calc(100% + 1rem);
+      }
+      .sheet[open]::backdrop {
+        opacity: 0;
+      }
     }
   }
   .sheet a {
@@ -371,9 +387,13 @@
     font-size: 17px;
     color: var(--color-slate-700);
   }
-  .sheet a:hover,
   .sheet a[aria-current='page'] {
     background: rgb(15 23 42 / 0.05);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .sheet a:hover {
+      background: rgb(15 23 42 / 0.05);
+    }
   }
   .grabber {
     inline-size: 2.25rem;
@@ -410,10 +430,22 @@
     .tabs span,
     .tabs ::before,
     .ask,
-    .ask :global(svg),
+    .ask :global(svg) {
+      transition-duration: 0s;
+    }
     .sheet,
     .sheet::backdrop {
-      transition-duration: 0s;
+      transition: opacity 200ms ease;
+    }
+    .sheet.closing,
+    .sheet.closing::backdrop {
+      opacity: 0;
+    }
+    @starting-style {
+      .sheet[open],
+      .sheet[open]::backdrop {
+        opacity: 0;
+      }
     }
   }
 </style>

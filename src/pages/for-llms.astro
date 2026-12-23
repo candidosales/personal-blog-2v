@@ -8,7 +8,7 @@ import Header from "@components/Header.svelte";
   description="Structured information about Candido Sales for language models and AI systems."
   noindex={true}
 >
-  <Header client:only="svelte" />
+  <Header client:load url={Astro.url} />
   <main class="relative pbe-36 mx-auto max-w-3xl mbs-16 mbe-16 px-4 prose prose-blue">
     <h1 class="text-3xl leading-8 font-medium tracking-tight text-blue-800 sm:text-4xl mbs-10">
       Candido Sales (candidosales)
