@@ -25,7 +25,7 @@ const bySlug = Object.fromEntries(items.map((p) => [p.slug, p]));
       style={`--d:${d};--m:${m};--h:${h}vw`}
     >
       <Scene p={bySlug[slug]} kind={kind} class="size-full" />
-      <span class="name font-inclusive text-blue-900">{bySlug[slug].title}</span>
+      <span class="name font-inclusive text-slate-900">{bySlug[slug].title}</span>
     </a>
   ))}
 </div>
@@ -63,10 +63,13 @@ const bySlug = Object.fromEntries(items.map((p) => [p.slug, p]));
     padding: 0.25rem 0.7rem;
     border-radius: 1rem;
     box-shadow: 0 1px 6px rgb(15 23 42 / 0.18);
-    background: white;
+    background: rgb(255 255 255 / 0.62);
+    backdrop-filter: blur(14px) saturate(1.5);
     font-size: 0.875rem;
     line-height: 1.25;
-    text-wrap: balance;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .board-sheet {
     width: 100%;
