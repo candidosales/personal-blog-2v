@@ -1,7 +1,10 @@
 <script lang="ts">
   import Home from './icons/Home.svelte';
+  import HomeSolid from './icons/HomeSolid.svelte';
   import User from './icons/User.svelte';
+  import UserSolid from './icons/UserSolid.svelte';
   import PencilSquare from './icons/PencilSquare.svelte';
+  import PencilSquareSolid from './icons/PencilSquareSolid.svelte';
   import AdpList from './icons/AdpList.svelte';
   import Presentation from './icons/Presentation.svelte';
   import Sparkles from './icons/Sparkles.svelte';
@@ -17,9 +20,9 @@
   const translatePath = useTranslatedPath(lang);
 
   const tabs = [
-    { href: translatePath('/'), label: t('menu.home'), targetBlank: false, icon: Home },
-    { href: translatePath('/blog'), label: t('menu.blog'), targetBlank: false, icon: PencilSquare },
-    { href: translatePath('/about'), label: t('menu.about'), targetBlank: false, icon: User },
+    { href: translatePath('/'), label: t('menu.home'), targetBlank: false, icon: Home, activeIcon: HomeSolid },
+    { href: translatePath('/blog'), label: t('menu.blog'), targetBlank: false, icon: PencilSquare, activeIcon: PencilSquareSolid },
+    { href: translatePath('/about'), label: t('menu.about'), targetBlank: false, icon: User, activeIcon: UserSolid },
   ];
   const more = [
     { href: translatePath('/ui-lab'), label: t('menu.lab'), targetBlank: false, icon: Sparkles },
@@ -44,5 +47,6 @@
   {tabs}
   {more}
   moreLabel={t('menu.more')}
-  chat={{ href: translatePath('/chat'), label: t('menu.chat'), placeholder: t('chat.placeholder') }}
+  expandLabel={t('menu.expand')}
+  chat={{ href: translatePath('/chat'), label: t('chat.title') }}
 />
