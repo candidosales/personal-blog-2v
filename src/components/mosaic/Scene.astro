@@ -42,16 +42,11 @@ const wall = [first, second, second, first, first, second];
     position: relative;
     display: block;
     overflow: hidden;
-    background: radial-gradient(
-      120% 120% at 25% 0%,
-      color-mix(in oklab, var(--deep) 72%, white),
-      var(--deep) 60%,
-      color-mix(in oklab, var(--deep) 78%, black)
+    background: linear-gradient(
+      135deg,
+      color-mix(in oklab, var(--tint) 70%, white) 15%,
+      color-mix(in oklab, var(--deep) 34%, white)
     );
-  }
-  .scene.inner,
-  .scene.phone {
-    background: linear-gradient(160deg, color-mix(in oklab, var(--tint) 55%, white), var(--tint));
   }
   .shot {
     position: absolute;
@@ -62,7 +57,7 @@ const wall = [first, second, second, first, first, second];
     max-width: 84cqw;
     max-height: 82cqh;
     border-radius: 1.6cqmin;
-    box-shadow: 0 3cqmin 8cqmin rgb(15 23 42 / 0.3);
+    box-shadow: 0 2cqmin 6cqmin rgb(15 23 42 / 0.14);
   }
   .logo {
     position: absolute;
