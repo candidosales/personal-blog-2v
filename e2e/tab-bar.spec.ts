@@ -15,7 +15,9 @@ test("tab bar marks the current page, opens More, and shrinks on scroll", async 
     return box.x + box.width;
   };
   expect(await right("Ask about Candido")).toBeLessThanOrEqual(390);
-  expect((await nav.boundingBox())!.x).toBeGreaterThan(0);
+  const openLeft = (await nav.boundingBox())!.x;
+  const openRight = await right("Ask about Candido");
+  expect(openLeft).toBeGreaterThan(0);
 
   await nav.getByRole("button", { name: "More" }).click();
   const sheet = page.getByRole("dialog", { name: "More" });
@@ -30,6 +32,10 @@ test("tab bar marks the current page, opens More, and shrinks on scroll", async 
   await expect(expand).toBeVisible();
   await expect(nav.locator("a:not([inert])")).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Ask about Candido" })).toBeVisible();
+  // The two buttons stay at the edges instead of meeting in the middle.
+  await expect.poll(async () => (await nav.boundingBox())!.width).toBeLessThan(60);
+  expect((await nav.boundingBox())!.x).toBeCloseTo(openLeft, 0);
+  expect(await right("Ask about Candido")).toBeCloseTo(openRight, 0);
   await page.screenshot({ path: "e2e/artifacts/tab-bar-min.png" });
 
   // Tapping the shrunken bar reopens it in place, with focus on the current tab.

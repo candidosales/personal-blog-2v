@@ -45,12 +45,11 @@
 <svelte:window onscroll={onScroll} />
 
 <div class="fade" aria-hidden="true"></div>
-<div class="bar-wrap font-inclusive">
+<div class="bar-wrap font-inclusive" style:--n={tabs.length + 1}>
   <nav
     bind:this={nav}
     class="tabs glass"
     class:min={minimized}
-    style:--n={tabs.length + 1}
     aria-label="navigation"
   >
     {#each tabs as m}
@@ -132,9 +131,12 @@
     inset-block-end: max(1.375rem, env(safe-area-inset-bottom));
     z-index: 40;
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
     gap: 0.75rem;
+    /* Keep the open bar's width when shrunken, so each button stays at its own edge. */
+    max-inline-size: calc(var(--n) * 5.25rem + 10px + 0.75rem + 4rem + 2.75rem);
+    margin-inline: auto;
     padding-inline: 1.375rem;
     pointer-events: none;
   }
