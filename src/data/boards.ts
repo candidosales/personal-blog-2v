@@ -85,18 +85,16 @@ export const extrasBoards = (t: any) =>
   ]);
 
 export const projectTiles: Tile[] = [
-  ["turismo-piaui", "phones", 6, 6, 112],
-  ["converte-extrato", "window", 11, 6, 58],
-  ["megui", "phone", 7, 3, 66],
-  ["novelo", "inner", 9, 3, 66],
-  ["tatu", "phone", 5, 6, 112],
-  ["geleia-total", "wall", 10, 6, 62],
-  ["mapa-aborto-legal", "window", 11, 6, 58],
-  ["receituario", "phones", 6, 3, 66],
-  ["celpip", "phone", 7, 3, 66],
   ["turismo-piaui", "wall", 10, 6, 62],
-  ["novelo", "phones", 5, 3, 66],
-  ["tatu", "window", 9, 3, 66],
+  ["converte-extrato", "window", 9, 6, 58],
+  ["megui", "phone", 5, 3, 66],
+  ["novelo", "window", 10, 3, 66],
+  ["tatu", "phone", 5, 6, 112],
+  ["geleia-total", "wall", 9, 6, 62],
+  ["mapa-aborto-legal", "window", 14, 6, 58],
+  ["receituario", "phones", 10, 3, 66],
+  ["celpip", "phone", 10, 3, 66],
+  ["tatu", "window", 14, 6, 58],
 ];
 
 export const openSourceTiles: Tile[] = [
@@ -115,10 +113,7 @@ export const openSourceTiles: Tile[] = [
 ];
 
 export const extrasTiles: Tile[] = [
-  ["dyky", "window", 11, 6, 62],
-  ["social-templates", "phones", 6, 3, 66],
+  ["dyky", "phones", 7, 3, 66],
   ["agenda-cultural", "phone", 7, 3, 66],
   ["social-templates", "inner", 10, 6, 62],
-  ["dyky", "phones", 5, 3, 66],
-  ["agenda-cultural", "window", 9, 3, 66],
 ];
