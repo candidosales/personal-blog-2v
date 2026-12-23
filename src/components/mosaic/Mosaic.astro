@@ -16,20 +16,22 @@ const bySlug = Object.fromEntries(items.map((p) => [p.slug, p]));
 
 <div class="mosaic mbe-16">
   {tiles.map(([slug, kind, d, m, h]) => (
-    <button
-      type="button"
+    <a
+      href={bySlug[slug].url}
+      target="_blank"
       data-open={slug}
+      aria-haspopup="dialog"
       class="tile focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700"
       style={`--d:${d};--m:${m};--h:${h}vw`}
     >
       <Scene p={bySlug[slug]} kind={kind} class="size-full" />
       <span class="name font-inclusive text-blue-900">{bySlug[slug].title}</span>
-    </button>
+    </a>
   ))}
 </div>
 
 {items.map((p) => (
-  <dialog id={`board-${p.slug}`} aria-label={p.title} class="sheet">
+  <dialog id={`board-${p.slug}`} aria-label={p.title} class="board-sheet">
     <form method="dialog" class="close">
       <button aria-label={close} class="grid size-10 place-items-center rounded-full glass text-blue-900 cursor-pointer">
         <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
@@ -58,15 +60,15 @@ const bySlug = Object.fromEntries(items.map((p) => [p.slug, p]));
     bottom: 0.5rem;
     left: 0.5rem;
     max-width: calc(100% - 1rem);
-    overflow: hidden;
-    padding: 0.15rem 0.7rem;
-    border-radius: 99px;
+    padding: 0.25rem 0.7rem;
+    border-radius: 1rem;
     box-shadow: 0 1px 6px rgb(15 23 42 / 0.18);
     background: white;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    font-size: 0.875rem;
+    line-height: 1.25;
+    text-wrap: balance;
   }
-  .sheet {
+  .board-sheet {
     width: 100%;
     max-width: 76rem;
     max-height: calc(100dvh - 3rem);
@@ -76,7 +78,7 @@ const bySlug = Object.fromEntries(items.map((p) => [p.slug, p]));
     border-radius: 1.5rem 1.5rem 0 0;
     background: #fff8f1;
   }
-  .sheet::backdrop {
+  .board-sheet::backdrop {
     background: rgb(23 37 84 / 0.45);
   }
   .close {
@@ -96,7 +98,10 @@ const bySlug = Object.fromEntries(items.map((p) => [p.slug, p]));
       grid-column: span var(--d);
       height: 18rem;
     }
-    .sheet {
+    .name {
+      font-size: 1rem;
+    }
+    .board-sheet {
       margin: auto;
       padding: 0.75rem;
       border-radius: 1.75rem;
@@ -111,7 +116,7 @@ const bySlug = Object.fromEntries(items.map((p) => [p.slug, p]));
         scale: 1.04;
       }
     }
-    .sheet[open] {
+    .board-sheet[open] {
       transition:
         opacity 250ms var(--ease-out),
         translate 250ms var(--ease-out);
@@ -124,22 +129,19 @@ const bySlug = Object.fromEntries(items.map((p) => [p.slug, p]));
 </style>
 
 <style is:global>
-  html:has(dialog.sheet[open]) {
+  html:has(dialog.board-sheet[open]) {
     overflow: hidden;
   }
 </style>
 
 <script>
-  document.addEventListener("astro:page-load", () => {
-    document.querySelectorAll<HTMLElement>("[data-open]").forEach((tile) => {
-      tile.addEventListener("click", () => {
-        document.querySelector<HTMLDialogElement>(`#board-${tile.dataset.open}`)!.showModal();
-      });
-    });
-    document.querySelectorAll<HTMLDialogElement>("dialog.sheet").forEach((dialog) => {
-      dialog.addEventListener("click", (e) => {
-        if (e.target === dialog) dialog.close();
-      });
-    });
+  document.addEventListener("click", (e) => {
+    const target = e.target as Element;
+    if (target.matches("dialog.board-sheet")) (target as HTMLDialogElement).close();
+
+    const tile = target.closest<HTMLElement>("[data-open]");
+    if (!tile || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    document.querySelector<HTMLDialogElement>(`#board-${tile.dataset.open}`)!.showModal();
   });
 </script>

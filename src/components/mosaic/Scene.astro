@@ -6,9 +6,10 @@ import type { Board, SceneKind } from "@data/boards";
 interface Props {
   p: Board;
   kind: SceneKind;
+  alt?: string;
   class?: string;
 }
-const { p, kind, class: cls = "" } = Astro.props;
+const { p, kind, alt = "", class: cls = "" } = Astro.props;
 const [first, second = first] = p.desktop;
 const wall = [first, second, second, first, first, second];
 ---
@@ -18,7 +19,7 @@ const wall = [first, second, second, first, first, second];
   style={`--deep:${p.deep};--tint:${p.tint}`}
 >
   {(kind === "window" || kind === "inner") && (
-    <img class="shot" src={kind === "window" ? first : second} alt="" loading="lazy" />
+    <img class="shot" src={kind === "window" ? first : second} alt={alt} loading="lazy" />
   )}
   {kind === "window" && p.logo && <img class="logo" src={p.logo} alt="" loading="lazy" />}
   {kind === "phone" && <PhoneFrame src={p.phones[0]} alt="" device="iphone" class="one" />}

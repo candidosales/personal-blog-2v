@@ -8,6 +8,7 @@ interface Props {
   link: string;
 }
 const { p, link } = Astro.props;
+const swipes = p.phones.length > 0 || p.desktop.length > 1;
 ---
 
 <div class="board">
@@ -16,7 +17,7 @@ const { p, link } = Astro.props;
     <p class="mbs-2 lg:mbs-4 lg:text-xl text-balance">{p.description}</p>
     <div class="mbs-4 lg:mbs-6 flex flex-wrap gap-2">
       {p.techs.map((t) => (
-        <img class="h-5 w-auto" src={`/devicon/${t.icon}.svg`} title={t.name} alt={t.name} height="20" />
+        <img class="h-5 w-auto" src={`/devicon/${t.icon}.svg`} title={t.name} alt={t.name} height="20" loading="lazy" />
       ))}
     </div>
     <a
@@ -27,8 +28,8 @@ const { p, link } = Astro.props;
       {link}
     </a>
   </div>
-  <div class="rail" tabindex="0" role="group" aria-label={p.title}>
-    <Scene p={p} kind="window" class="tile a" />
+  <div class="rail" tabindex={swipes ? 0 : undefined} role="group" aria-label={p.title}>
+    <Scene p={p} kind="window" alt={p.title} class="tile a" />
     {p.phones.length > 0 && <Scene p={p} kind="phones" class="tile b" />}
     {p.desktop.length > 1 && <Scene p={p} kind="inner" class="tile c" />}
     {p.desktop.length > 1 && p.phones.length > 0 && <Scene p={p} kind="wall" class="tile d" />}
