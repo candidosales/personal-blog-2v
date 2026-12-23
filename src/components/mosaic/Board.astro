@@ -15,9 +15,12 @@ const swipes = p.phones.length > 0 || p.desktop.length > 1;
   <div class="info text-blue-900">
     <h3 class="font-inclusive text-3xl lg:text-5xl text-blue-800 pe-12 md:pe-0">{p.title}</h3>
     <p class="mbs-2 lg:mbs-4 lg:text-xl text-balance">{p.description}</p>
-    <div class="mbs-4 lg:mbs-6 flex flex-wrap gap-2">
+    <div class="mbs-3 lg:mbs-5 -mx-1 flex flex-wrap">
       {p.techs.map((t) => (
-        <img class="h-5 w-auto" src={`/devicon/${t.icon}.svg`} title={t.name} alt={t.name} height="20" loading="lazy" />
+        <span class="tech rounded-md p-1 focus-visible:outline-2 focus-visible:outline-blue-700" tabindex="0">
+          <img class="h-5 w-auto" src={`/devicon/${t.icon}.svg`} alt={t.name} height="20" loading="lazy" />
+          <span class="tip" aria-hidden="true">{t.name}</span>
+        </span>
       ))}
     </div>
     <a
@@ -40,6 +43,28 @@ const swipes = p.phones.length > 0 || p.desktop.length > 1;
   .info {
     display: flex;
     flex-direction: column;
+  }
+  .tech {
+    position: relative;
+  }
+  .tip {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1;
+    padding: 0.2rem 0.6rem;
+    border-radius: 0.5rem;
+    background: var(--color-blue-950);
+    color: white;
+    font-size: 0.875rem;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 120ms;
+  }
+  .tech:hover .tip,
+  .tech:focus .tip {
+    opacity: 1;
   }
   .rail {
     display: flex;
