@@ -2,7 +2,7 @@
   let { human, agent }: { human: string; agent: string } = $props();
 
   // ASCII only: monospace keeps every glyph the same width, so decoding never shifts layout.
-  const GLYPHS = '!<>-_\\/[]{}=+*^?#01$%&';
+  const GLYPHS = "!<>-_\\/[]{}=+*^?#01$%&";
   let on = $state(false);
   let glitching = $state(false);
   let text = $state(agent);
@@ -16,8 +16,8 @@
       const p = Math.min((now - start) / 450, 1);
       const settled = Math.floor(p * agent.length);
       text = [...agent]
-        .map((c, i) => (i < settled || c === ' ' ? c : GLYPHS[(Math.random() * GLYPHS.length) | 0]))
-        .join('');
+        .map((c, i) => (i < settled || c === " " ? c : GLYPHS[(Math.random() * GLYPHS.length) | 0]))
+        .join("");
       if (p < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
@@ -26,7 +26,7 @@
   const set = (next: boolean) => {
     if (next === on) return;
     on = next;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     glitching = true;
     clearTimeout(timer);
     timer = setTimeout(() => (glitching = false), 280);
@@ -40,9 +40,9 @@
   class="swap"
   class:on
   class:glitching
-  onpointerenter={(e) => e.pointerType === 'mouse' && set(true)}
-  onpointerleave={(e) => e.pointerType === 'mouse' && set(false)}
-  onclick={(e) => (e as PointerEvent).pointerType !== 'mouse' && set(!on)}
+  onpointerenter={(e) => e.pointerType === "mouse" && set(true)}
+  onpointerleave={(e) => e.pointerType === "mouse" && set(false)}
+  onclick={(e) => (e as PointerEvent).pointerType !== "mouse" && set(!on)}
 >
   <span class="human font-newsreader italic tracking-normal">{human}</span>
   <span class="agent font-mono" aria-hidden="true">{text}<span class="cursor">_</span></span>
