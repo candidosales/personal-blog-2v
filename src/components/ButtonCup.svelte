@@ -1,5 +1,5 @@
 <script lang="ts">
-  import CheckmarkSolid from './icons/CheckmarkSolid.svelte';
+  import CheckmarkSolid from "./icons/CheckmarkSolid.svelte";
 
   interface Props {
     label?: string;
@@ -10,9 +10,9 @@
   }
 
   let {
-    label = 'button',
-    info = 'info',
-    color = 'blue',
+    label = "button",
+    info = "info",
+    color = "blue",
     selected = false,
     onclick,
   }: Props = $props();

@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { tick } from 'svelte';
-  import type { MenuItem } from '../env';
-  import ChatBubble from './icons/ChatBubble.svelte';
-  import { links as contactLinks } from './Contact.svelte';
+  import { tick } from "svelte";
+  import type { MenuItem } from "../env";
+  import ChatBubble from "./icons/ChatBubble.svelte";
+  import { links as contactLinks } from "./Contact.svelte";
 
   interface Props {
     path: string;
-    tabs: (MenuItem & { activeIcon: MenuItem['icon'] })[];
+    tabs: (MenuItem & { activeIcon: MenuItem["icon"] })[];
     more: MenuItem[];
     chat: { href: string; label: string };
     moreLabel: string;
@@ -15,12 +15,13 @@
 
   let { path: pathname, tabs, more, chat, moreLabel, expandLabel }: Props = $props();
 
-  const trim = (href: string) => href.replace(/\/$/, '') || '/';
+  const trim = (href: string) => href.replace(/\/$/, "") || "/";
   const path = trim(pathname);
-  const isActive = (href: string) => path === trim(href) || path.startsWith(trim(href) + '/');
+  const isActive = (href: string) => path === trim(href) || path.startsWith(trim(href) + "/");
   // Home (tabs[0]) is a prefix of every localized path, so it only matches exactly.
   const activeTab =
-    tabs.slice(1).find((m) => isActive(m.href)) ?? (path === trim(tabs[0].href) ? tabs[0] : undefined);
+    tabs.slice(1).find((m) => isActive(m.href)) ??
+    (path === trim(tabs[0].href) ? tabs[0] : undefined);
   const moreActive = more.some((m) => !m.targetBlank && isActive(m.href));
 
   let minimized = $state(false);
@@ -40,7 +41,7 @@
   async function expand() {
     minimized = false;
     await tick();
-    nav.querySelector<HTMLElement>('a[aria-current], button')?.focus({ preventScroll: true });
+    nav.querySelector<HTMLElement>("a[aria-current], button")?.focus({ preventScroll: true });
   }
 
   // The dialog stays open until the exit ends: Safari drops it and its backdrop as soon as it closes.
@@ -57,12 +58,7 @@
 
 <div class="fade" aria-hidden="true"></div>
 <div class="bar-wrap font-inclusive" style:--n={tabs.length + 1}>
-  <nav
-    bind:this={nav}
-    class="tabs"
-    class:min={minimized}
-    aria-label="navigation"
-  >
+  <nav bind:this={nav} class="tabs" class:min={minimized} aria-label="navigation">
     <div class="surface pill glass"></div>
     <div class="surface dot glass"></div>
     {#each tabs as m, i}
@@ -72,7 +68,7 @@
         style:--i={i}
         class:hidden-tab={minimized && m !== activeTab}
         inert={minimized}
-        aria-current={m === activeTab ? 'page' : undefined}
+        aria-current={m === activeTab ? "page" : undefined}
       >
         <Icon />
         <span>{m.label}</span>
@@ -86,8 +82,19 @@
       aria-haspopup="dialog"
       onclick={() => dialog.showModal()}
     >
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width={moreActive ? 2.5 : 1.5} class="size-6" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM12.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM18.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width={moreActive ? 2.5 : 1.5}
+        class="size-6"
+        aria-hidden="true"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M6.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM12.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM18.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"
+        />
       </svg>
       <span>{moreLabel}</span>
     </button>
@@ -116,8 +123,8 @@
   {#each more as m}
     <a
       href={m.href}
-      target={m.targetBlank ? '_blank' : undefined}
-      aria-current={!m.targetBlank && isActive(m.href) ? 'page' : undefined}
+      target={m.targetBlank ? "_blank" : undefined}
+      aria-current={!m.targetBlank && isActive(m.href) ? "page" : undefined}
     >
       <span class="size-6"><m.icon /></span>
       {m.label}
@@ -253,13 +260,13 @@
       clip-path: inset(50%);
     }
   }
-  .tabs [aria-current='page'],
+  .tabs [aria-current="page"],
   .tabs .current {
     color: var(--color-blue-700);
   }
-  .tabs [aria-current='page']::before,
+  .tabs [aria-current="page"]::before,
   .tabs .current::before {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     z-index: -1;
@@ -273,7 +280,7 @@
     scale: 0.96;
   }
   @media (hover: hover) and (pointer: fine) {
-    .tabs a:not([aria-current='page']):hover,
+    .tabs a:not([aria-current="page"]):hover,
     .tabs button:not(.current):hover {
       background: rgb(15 23 42 / 0.04);
     }
@@ -387,7 +394,7 @@
     font-size: 17px;
     color: var(--color-slate-700);
   }
-  .sheet a[aria-current='page'] {
+  .sheet a[aria-current="page"] {
     background: rgb(15 23 42 / 0.05);
   }
   @media (hover: hover) and (pointer: fine) {

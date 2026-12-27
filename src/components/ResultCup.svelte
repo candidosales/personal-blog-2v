@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
-  import type { VoteResult } from 'src/env';
-  import { Toaster, toast } from 'svelte-sonner';
+  import { onMount } from "svelte";
+  import type { VoteResult } from "src/env";
+  import { Toaster, toast } from "svelte-sonner";
 
   let okBar: HTMLElement | undefined = $state();
   let uncertainBar: HTMLElement | undefined = $state();
@@ -15,19 +15,19 @@
 
   async function result() {
     const urlParams = new URLSearchParams(window.location.search);
-    console.log('urlParams', urlParams.get('delete'));
+    console.log("urlParams", urlParams.get("delete"));
 
-    const url = urlParams.get('delete')
-      ? `/api/result?delete=${urlParams.get('delete')}`
-      : '/api/result';
+    const url = urlParams.get("delete")
+      ? `/api/result?delete=${urlParams.get("delete")}`
+      : "/api/result";
 
     const res = await fetch(url, {
-      method: 'GET',
+      method: "GET",
     });
 
     if (!res.ok) {
       const data = await res.json();
-      toast.error(data.error || 'Erro ao carregar resultados');
+      toast.error(data.error || "Erro ao carregar resultados");
       return;
     }
 
@@ -78,9 +78,7 @@
       <div class="value" bind:this={stopBarLabel}>0</div>
     </div>
   </div>
-  <p class="text-sm text-center">
-    Total {count?.total}
-  </p>
+  <p class="text-sm text-center">Total {count?.total}</p>
   <Toaster richColors position="bottom-center" />
 </div>
 
