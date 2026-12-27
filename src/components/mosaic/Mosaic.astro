@@ -34,8 +34,23 @@ const bySlug = Object.fromEntries(items.map((p) => [p.slug, p]));
   <dialog id={`board-${p.slug}`} aria-label={p.title} class="board-sheet">
     <div class="grabber" aria-hidden="true"></div>
     <div class="close">
-      <button type="button" data-close aria-label={close} class="grid size-10 place-items-center rounded-full glass text-blue-900 cursor-pointer">
-        <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      <button
+        type="button"
+        data-close
+        aria-label={close}
+        class="grid size-10 place-items-center rounded-full glass text-blue-900 cursor-pointer"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          class="size-5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
       </button>
     </div>
     <BoardView p={p} link={link} />
@@ -101,7 +116,12 @@ const bySlug = Object.fromEntries(items.map((p) => [p.slug, p]));
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.55) 50%, transparent 70%);
+    background: linear-gradient(
+      100deg,
+      transparent 30%,
+      rgb(255 255 255 / 0.55) 50%,
+      transparent 70%
+    );
     translate: -100% 0;
   }
   /* Images fade in every time the panel opens, also when already loaded. The delay lets the panel rise first. */
@@ -246,6 +266,8 @@ const bySlug = Object.fromEntries(items.map((p) => [p.slug, p]));
 </style>
 
 <script>
+  import { playSound } from "@lib/sound";
+
   const SHEET = "dialog.board-sheet";
 
   // Lazy images in a closed dialog never load. Start them as soon as a tile is pointed at or touched.
@@ -258,7 +280,8 @@ const bySlug = Object.fromEntries(items.map((p) => [p.slug, p]));
     }
   }
 
-  const sheetOf = (tile: HTMLElement) => document.querySelector<HTMLDialogElement>(`#board-${tile.dataset.open}`)!;
+  const sheetOf = (tile: HTMLElement) =>
+    document.querySelector<HTMLDialogElement>(`#board-${tile.dataset.open}`)!;
 
   document.addEventListener("pointerover", (e) => {
     const tile = (e.target as Element).closest<HTMLElement>("[data-open]");
@@ -268,6 +291,7 @@ const bySlug = Object.fromEntries(items.map((p) => [p.slug, p]));
   // The dialog stays open until the exit ends: Safari drops it and its backdrop as soon as it closes.
   async function dismiss(sheet: HTMLDialogElement) {
     sheet.dataset.closing = "";
+    playSound("open", { transpose: -5 });
     await Promise.allSettled(sheet.getAnimations().map((a) => a.finished));
     sheet.close();
     delete sheet.dataset.closing;
@@ -286,6 +310,7 @@ const bySlug = Object.fromEntries(items.map((p) => [p.slug, p]));
     const sheet = sheetOf(tile);
     load(sheet);
     sheet.showModal();
+    playSound("open");
   });
 
   // Escape and the Android back gesture. "cancel" does not bubble.
@@ -302,7 +327,14 @@ const bySlug = Object.fromEntries(items.map((p) => [p.slug, p]));
 
   // Phones: pull the sheet down to close it, from anywhere while its content is at the top.
   const phone = matchMedia("(width < 48rem)");
-  let swipe: { sheet: HTMLDialogElement; x: number; y: number; dy: number; at: number; speed: number } | null = null;
+  let swipe: {
+    sheet: HTMLDialogElement;
+    x: number;
+    y: number;
+    dy: number;
+    at: number;
+    speed: number;
+  } | null = null;
 
   document.addEventListener("touchstart", (e) => {
     const sheet = (e.target as Element).closest<HTMLDialogElement>(SHEET);

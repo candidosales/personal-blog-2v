@@ -7,6 +7,7 @@
   import * as Message from "@components/ui/message";
   import * as Bubble from "@components/ui/bubble";
   import * as InputGroup from "@components/ui/input-group";
+  import { playSound } from "@lib/sound";
   import { MODE_FRAMES, paintFrame, resolvePreset } from "thinking-orbs/engine";
 
   type Props = {
@@ -23,7 +24,13 @@
   };
   let { initialQuestion, starters, labels }: Props = $props();
 
-  const chat = new Chat({ transport: new DefaultChatTransport({ api: "/api/chat" }) });
+  const chat = new Chat({
+    transport: new DefaultChatTransport({ api: "/api/chat" }),
+    onError: () => playSound("failure"),
+    onFinish: ({ isAbort, isError }) => {
+      if (!isAbort && !isError) playSound("receive");
+    },
+  });
   const busy = $derived(chat.status === "submitted" || chat.status === "streaming");
   let input = $state("");
   // Shimmer until the first answer token lands.
@@ -80,7 +87,11 @@
     if (busy || last?.role !== "assistant") return [];
     return splitAnswer(last.parts.map((p) => (p.type === "text" ? p.text : "")).join(""))[1];
   });
-  const ask = (text: string) => !busy && chat.sendMessage({ text });
+  const ask = (text: string) => {
+    if (busy) return;
+    chat.sendMessage({ text });
+    playSound("send");
+  };
 
   const URL_RE = /(https?:\/\/[^\s)]+[^\s).,;:!?])/g;
 

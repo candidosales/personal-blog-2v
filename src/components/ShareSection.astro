@@ -94,6 +94,8 @@ const links = [
 </div>
 
 <script>
+  import { playSound } from "@lib/sound";
+
   const btn = document.getElementById("copy-link-btn");
   const label = document.getElementById("copy-link-label");
 
@@ -122,5 +124,6 @@ const links = [
         }, 2000);
       }
     }
+    playSound("copy");
   });
 </script>
