@@ -114,3 +114,44 @@ test("the site is silent until Sound is turned on in More, then sounds on each a
   expect(await heard(page, async () => respond())).toBeGreaterThan(0);
   await expect(page.getByRole("alert")).toBeVisible();
 });
+
+test("with site storage blocked, projects still open and close and Sound still works", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "localStorage", {
+      get() {
+        throw new DOMException("Access is denied for this document.", "SecurityError");
+      },
+    });
+    (window as any).__started = 0;
+    for (const node of [AudioScheduledSourceNode, AudioBufferSourceNode]) {
+      const start = Reflect.get(node.prototype, "start") as (...args: unknown[]) => void;
+      node.prototype.start = function (...args: unknown[]) {
+        (window as any).__started++;
+        return start.apply(this, args);
+      };
+    }
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/", { waitUntil: "networkidle" });
+  await page.addStyleTag({ content: "astro-dev-toolbar { display: none }" });
+  const tile = page.locator("[data-open]").first();
+  const board = page.locator("dialog.board-sheet[open]");
+
+  await tile.click();
+  await expect(board).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(board).toBeHidden();
+  expect(await started(page)).toBe(0);
+
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.getByRole("button", { name: "More", exact: true }).click();
+  const sound = page.getByRole("switch", { name: "Sound" });
+  expect(await heard(page, () => sound.click())).toBeGreaterThan(0);
+  await expect(sound).toHaveAttribute("aria-checked", "true");
+  await page.screenshot({ path: "e2e/artifacts/sound-storage-blocked.png" });
+  expect(errors).toEqual([]);
+});
