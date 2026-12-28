@@ -76,5 +76,6 @@
   {more}
   moreLabel={t("menu.more")}
   expandLabel={t("menu.expand")}
+  soundLabel={t("menu.sound")}
   chat={{ href: translatePath("/chat"), label: t("chat.title") }}
 />

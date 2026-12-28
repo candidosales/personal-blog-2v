@@ -1,8 +1,10 @@
 <script lang="ts">
-  import { tick } from "svelte";
+  import { onMount, tick } from "svelte";
   import type { MenuItem } from "../env";
   import ChatBubble from "./icons/ChatBubble.svelte";
+  import Speaker from "./icons/Speaker.svelte";
   import { links as contactLinks } from "./Contact.svelte";
+  import { isSoundOn, playSound, setSoundOn } from "@lib/sound";
 
   interface Props {
     path: string;
@@ -11,9 +13,10 @@
     chat: { href: string; label: string };
     moreLabel: string;
     expandLabel: string;
+    soundLabel: string;
   }
 
-  let { path: pathname, tabs, more, chat, moreLabel, expandLabel }: Props = $props();
+  let { path: pathname, tabs, more, chat, moreLabel, expandLabel, soundLabel }: Props = $props();
 
   const trim = (href: string) => href.replace(/\/$/, "") || "/";
   const path = trim(pathname);
@@ -26,8 +29,19 @@
 
   let minimized = $state(false);
   let closing = $state(false);
+  let soundOn = $state(false);
   let dialog: HTMLDialogElement;
   let nav: HTMLElement;
+
+  onMount(() => {
+    soundOn = isSoundOn();
+  });
+
+  function toggleSound() {
+    soundOn = !soundOn;
+    setSoundOn(soundOn);
+    playSound("toggle");
+  }
 
   // iOS 26 tab bar behavior: shrink while scrolling down, restore on scroll up.
   let lastY = 0;
@@ -130,6 +144,11 @@
       {m.label}
     </a>
   {/each}
+  <button class="sound" role="switch" aria-checked={soundOn} onclick={toggleSound}>
+    <Speaker />
+    {soundLabel}
+    <span class="switch" aria-hidden="true"></span>
+  </button>
   <div class="contact">
     {#each contactLinks as c}
       <a href={c.href} target="_blank" aria-label={c.label} title={c.label}>
@@ -385,7 +404,8 @@
       }
     }
   }
-  .sheet a {
+  .sheet a,
+  .sheet .sound {
     display: flex;
     align-items: center;
     gap: 0.75rem;
@@ -398,9 +418,39 @@
     background: rgb(15 23 42 / 0.05);
   }
   @media (hover: hover) and (pointer: fine) {
-    .sheet a:hover {
+    .sheet a:hover,
+    .sheet .sound:hover {
       background: rgb(15 23 42 / 0.05);
     }
+  }
+  .sound {
+    inline-size: 100%;
+    cursor: pointer;
+  }
+  .switch {
+    inline-size: 2.75rem;
+    block-size: 1.625rem;
+    padding: 2px;
+    margin-inline-start: auto;
+    border-radius: 1rem;
+    background: var(--color-slate-500);
+    transition: background-color 0.2s ease;
+  }
+  .switch::before {
+    content: "";
+    display: block;
+    block-size: 100%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px rgb(15 23 42 / 0.25);
+    transition: translate 0.2s ease;
+  }
+  [aria-checked="true"] .switch {
+    background: var(--color-blue-700);
+  }
+  [aria-checked="true"] .switch::before {
+    translate: 1.125rem;
   }
   .grabber {
     inline-size: 2.25rem;

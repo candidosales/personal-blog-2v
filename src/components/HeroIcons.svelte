@@ -4,6 +4,7 @@
   import IconAt from "./icons/IconAt.svelte";
   import Mcp from "./icons/Mcp.svelte";
   import CheckmarkSolid from "./icons/CheckmarkSolid.svelte";
+  import { playSound } from "@lib/sound";
 
   const MCP_COMMAND =
     "claude mcp add --transport http candidosales https://www.candidosales.me/mcp";
@@ -11,6 +12,7 @@
   const copyMcp = async () => {
     await navigator.clipboard.writeText(MCP_COMMAND);
     copied = true;
+    playSound("copy");
     setTimeout(() => (copied = false), 2000);
   };
 

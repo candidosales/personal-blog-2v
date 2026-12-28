@@ -44,6 +44,7 @@
         "tailwind-merge": "3.7.0",
         "tailwindcss": "4.3.4",
         "thinking-orbs": "0.3.2",
+        "tonette": "0.1.6",
         "usehooks-ts": "3.1.1",
         "zod": "4.6.7",
       },
@@ -1612,6 +1613,8 @@
     "to-regex-range": ["to-regex-range@5.0.1", "", { "dependencies": { "is-number": "^7.0.0" } }, "sha512-65P7iz6X5yEr1cwcgvQxbbIw7Uk3gOy5dIdtZ4rDveLqhrdJP+Li/Hx6tyK0NEb+2GCyneCMJiGqrADCSNk8sQ=="],
 
     "toidentifier": ["toidentifier@1.0.1", "", {}, "sha512-o5sSPKEkg/DIQNmH43V0/uerLrpzVedkUh8tGNvaeXpfpuwjKenlSox/2O/BTlZUtEe+JG7s5YhEz608PlAHRA=="],
+
+    "tonette": ["tonette@0.1.6", "", { "peerDependencies": { "react": ">=18", "react-dom": ">=18" }, "optionalPeers": ["react", "react-dom"], "bin": { "tonette": "cli.js" } }, "sha512-D4/SBbpZX26xjRMq6VPjbXHqTztw6vE5NMfJeVPUF8/wJyHn/h1FlVE/Ot0rOp90bmsfuMer8cc7l49oY8ykHw=="],
 
     "totalist": ["totalist@3.0.1", "", {}, "sha512-sf4i37nQ2LBx4m3wB74y+ubopq6W/dIzXg0FDGjsYnZHVa1Da8FH853wlL2gtUhg+xJXjfk3kUZS3BRoQeoQBQ=="],
 
