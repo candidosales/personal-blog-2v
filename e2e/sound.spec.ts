@@ -111,13 +111,17 @@ test("the site is silent until Sound is turned on in More, then sounds on each a
   gate = hold();
   answer = { status: 500, body: "down" };
   await heard(page, () => send("Fail"));
-  expect(await heard(page, async () => respond())).toBeGreaterThan(0);
+  const failed = await heard(page, async () => respond());
+  expect(failed).toBeGreaterThan(0);
+  expect(failed).not.toBe(received);
   await expect(page.getByRole("alert")).toBeVisible();
 });
 
 test("with site storage blocked, projects still open and close and Sound still works", async ({
   page,
 }) => {
+  // Astro's dev toolbar reads localStorage unguarded. Visitors never get it.
+  await page.route(/dev-toolbar/, (route) => route.abort());
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.addInitScript(() => {

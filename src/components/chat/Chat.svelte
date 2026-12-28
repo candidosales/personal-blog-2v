@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onDestroy } from "svelte";
   import { Chat } from "@ai-sdk/svelte";
   import { DefaultChatTransport } from "ai";
   import ArrowUp from "@lucide/svelte/icons/arrow-up";
@@ -31,6 +32,8 @@
       if (!isAbort && !isError) playSound("receive");
     },
   });
+  // Leaving the page keeps the document, so an open request would finish, and sound, on the next page.
+  onDestroy(() => chat.stop());
   const busy = $derived(chat.status === "submitted" || chat.status === "streaming");
   let input = $state("");
   // Shimmer until the first answer token lands.

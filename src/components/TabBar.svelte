@@ -433,7 +433,7 @@
     padding: 2px;
     margin-inline-start: auto;
     border-radius: 1rem;
-    background: var(--color-slate-300);
+    background: var(--color-slate-500);
     transition: background-color 0.2s ease;
   }
   .switch::before {

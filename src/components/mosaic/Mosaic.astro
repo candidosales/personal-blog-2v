@@ -290,6 +290,7 @@ const bySlug = Object.fromEntries(items.map((p) => [p.slug, p]));
 
   // The dialog stays open until the exit ends: Safari drops it and its backdrop as soon as it closes.
   async function dismiss(sheet: HTMLDialogElement) {
+    if ("closing" in sheet.dataset) return;
     sheet.dataset.closing = "";
     playSound("open", { transpose: -5 });
     await Promise.allSettled(sheet.getAnimations().map((a) => a.finished));
