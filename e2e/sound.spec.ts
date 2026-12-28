@@ -9,10 +9,20 @@ const heard = async (page: Page, action: () => Promise<unknown>) => {
   // Let the tail of the previous sound finish scheduling.
   await page.waitForTimeout(400);
   const before = await started(page);
+  await page.evaluate(() => ((window as any).__pitches = []));
   await action();
   await page.waitForTimeout(700);
   return (await started(page)) - before;
 };
+/** Direction of the last sound: above 0 it rises, below 0 it falls. Only pitches exceed 20, gains do not. */
+const melody = (page: Page) =>
+  page.evaluate(() => {
+    const pitches = (window as any).__pitches as { hz: number; at: number }[];
+    const lowestAt = (at: number) =>
+      Math.min(...pitches.filter((p) => p.at === at).map((p) => p.hz));
+    const times = pitches.map((p) => p.at);
+    return Math.sign(lowestAt(Math.max(...times)) - lowestAt(Math.min(...times)));
+  });
 const reply = (...chunks: object[]) => ({
   headers: { "content-type": "text/event-stream", "x-vercel-ai-ui-message-stream": "v1" },
   body: chunks.map((c) => `data: ${JSON.stringify(c)}\n\n`).join("") + "data: [DONE]\n\n",
@@ -35,6 +45,11 @@ test("the site is silent until Sound is turned on in More, then sounds on each a
     AudioBufferSourceNode.prototype.start = function (...args) {
       (window as any).__started++;
       return bufferStart.apply(this, args);
+    };
+    const { setValueAtTime } = AudioParam.prototype;
+    AudioParam.prototype.setValueAtTime = function (hz, at) {
+      if (hz > 20) (window as any).__pitches?.push({ hz, at });
+      return setValueAtTime.call(this, hz, at);
     };
   });
   await page.setViewportSize({ width: 390, height: 844 });
@@ -99,8 +114,8 @@ test("the site is silent until Sound is turned on in More, then sounds on each a
     await route.fulfill(answer).catch(() => {}); // a stopped request is already gone
   });
   expect(await heard(page, () => send("Hi"))).toBeGreaterThan(0);
-  const received = await heard(page, async () => respond());
-  expect(received).toBeGreaterThan(0);
+  expect(await heard(page, async () => respond())).toBeGreaterThan(0);
+  expect(await melody(page)).toBe(1);
   await expect(page.getByText("Hello")).toBeVisible();
 
   gate = hold();
@@ -111,9 +126,8 @@ test("the site is silent until Sound is turned on in More, then sounds on each a
   gate = hold();
   answer = { status: 500, body: "down" };
   await heard(page, () => send("Fail"));
-  const failed = await heard(page, async () => respond());
-  expect(failed).toBeGreaterThan(0);
-  expect(failed).not.toBe(received);
+  expect(await heard(page, async () => respond())).toBeGreaterThan(0);
+  expect(await melody(page)).toBe(-1);
   await expect(page.getByRole("alert")).toBeVisible();
 });
 

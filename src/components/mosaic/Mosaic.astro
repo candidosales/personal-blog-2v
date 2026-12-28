@@ -292,7 +292,7 @@ const bySlug = Object.fromEntries(items.map((p) => [p.slug, p]));
   async function dismiss(sheet: HTMLDialogElement) {
     if ("closing" in sheet.dataset) return;
     sheet.dataset.closing = "";
-    playSound("open", { transpose: -5 });
+    playSound("close");
     await Promise.allSettled(sheet.getAnimations().map((a) => a.finished));
     sheet.close();
     delete sheet.dataset.closing;
